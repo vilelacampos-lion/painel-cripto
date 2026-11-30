@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel cripto — leitura de mercado</title>
+<meta name="description" content="Leitura técnica, de derivativos, sentimento e on-chain de BTC, ETH, SOL e XRP, com dados públicos atualizados no seu navegador.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="pc">
+
+<header id="topo">
+  <h1>Painel cripto — leitura de mercado</h1>
+  <div class="sel">
+    <div><span class="sel-l">Moeda</span>
+      <span class="seg" role="group" aria-label="Moeda"><button type="button" data-ativo="BTC">BTC</button><button type="button" data-ativo="ETH">ETH</button><button type="button" data-ativo="SOL">SOL</button><button type="button" data-ativo="XRP">XRP</button></span>
+    </div>
+    <div><span class="sel-l">Período</span>
+      <span class="seg" role="group" aria-label="Período da análise"><button type="button" data-periodo="D">Diário</button><button type="button" data-periodo="W">Semanal</button><button type="button" data-periodo="M">Mensal</button></span>
+    </div>
+    <button type="button" class="btn" id="atualizar">Atualizar</button>
+  </div>
+  <p class="lead"><b id="lead-nome">—</b>, gráfico <b id="lead-per">—</b>: Viés Curto Prazo <b id="lead-curto">—</b> e Viés Médio/Longo Prazo <b id="lead-longo">—</b>.</p>
+  <p class="aviso"><b>Não é recomendação de investimento.</b> Leitura de dados públicos por regras fixas, para estudo. Criptoativos são voláteis e podem perder valor rapidamente; decida com base no seu perfil e, se for o caso, com um profissional.</p>
+  <p class="muted" id="status">Carregando dados…</p>
+</header>
+
+<section class="grid">
+  <div class="card">
+    <h3>Preço do <span id="px-ativo">—</span></h3>
+    <div class="big" id="px-usd">—</div>
+    <div class="big" id="px-brl">—</div>
+    <div class="chg">
+      <span>24h <b id="v24">—</b></span><span>7d <b id="v7">—</b></span><span>30d <b id="v30">—</b></span><span>No ano <b id="vytd">—</b></span>
+    </div>
+    <p class="note">Em reais pelo dólar comercial de <b id="usdbrl">—</b> (AwesomeAPI). Preço da Coinbase; variações da CoinGecko.</p>
+  </div>
+  <div class="card">
+    <h3>Viés Curto Prazo</h3>
+    <div class="verdict" id="curto-lab">—</div>
+    <svg class="gauge" id="g-curto" role="img" aria-label="Viés Curto Prazo de −1 a +1"></svg>
+    <p class="muted">Média de <span id="n-blocos">—</span> blocos, gráfico <span id="curto-per">—</span>: <b id="curto-val">—</b> (−1 negativo, +1 positivo). Horizonte de semanas.</p>
+  </div>
+  <div class="card">
+    <h3>Viés Médio/Longo Prazo</h3>
+    <div class="verdict" id="longo-lab">—</div>
+    <svg class="gauge" id="g-longo" role="img" aria-label="Viés Médio/Longo Prazo de −1 a +1"></svg>
+    <p class="muted">Média de <span id="longo-base">—</span>: <b id="longo-val">—</b>. Horizonte de 3 anos ou mais.</p>
+  </div>
+</section>
+
+<section class="card" id="placar">
+  <h2>Placar por bloco</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Bloco</th><th>Sinal</th><th>Leitura agora</th><th>Válido para</th></tr></thead>
+    <tbody id="t-placar"></tbody>
+  </table></div>
+  <p class="note">Os dois blocos técnicos seguem o período escolhido. Bloco sem dado para a moeda fica fora da média. Regras em “Como o placar é calculado”.</p>
+</section>
+
+<section class="card" id="grafico">
+  <h2>Preço e médias simples</h2>
+  <p class="muted">Escala logarítmica no semanal e no mensal. As etiquetas à direita mostram o último valor de cada linha.</p>
+  <div class="legend" id="leg"></div>
+  <div class="chart" id="chart"></div>
+</section>
+
+<section class="card" id="gatilhos">
+  <h2>Gatilhos: o que mudaria a leitura</h2>
+  <p class="muted">Comparados com o preço agora, nas médias do período escolhido. Para valer, confirme no fechamento do candle.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Gatilho</th><th>Nível</th><th>Agora</th></tr></thead>
+    <tbody id="t-gat"></tbody>
+  </table></div>
+</section>
+
+<section class="card" id="niveis">
+  <h2>Mapa de níveis: distância do preço atual</h2>
+  <p class="muted">À esquerda, abaixo do preço; à direita, acima. Passe o mouse ou toque para ver fonte e data.</p>
+  <div class="levels" id="levels"></div>
+</section>
+
+<section class="grid-w">
+  <div class="card">
+    <h3>Técnico (gráfico <span id="tec-per">—</span>)</h3>
+    <div class="tiles" id="tiles-tec"></div>
+  </div>
+  <div class="card">
+    <h3>Derivativos, demanda e sentimento</h3>
+    <div class="tiles" id="tiles-der"></div>
+    <p class="note">Open interest e funding da Bybit (contrato perpétuo em USDT). Prêmio Coinbase: preço na Coinbase (US$) contra a OKX (USDT).</p>
+  </div>
+  <div class="card">
+    <h3>On-chain (só BTC)</h3>
+    <div class="tiles" id="tiles-onc"></div>
+    <p class="note" id="onc-nota">—</p>
+  </div>
+</section>
+
+<section class="card" id="metodo">
+  <details>
+    <summary>Como o placar é calculado</summary>
+    <ul>
+      <li><b>Técnico (média curta):</b> −1 com o preço abaixo da média simples e da EMA curtas do período (200 dias, 200 semanas ou 20 meses); +1 acima das duas; 0 entre elas.</li>
+      <li><b>Técnico (média longa):</b> mesma regra com 300 dias, 300 semanas ou 50 meses.</li>
+      <li><b>Derivativos:</b> compara a variação de 7 dias do preço e do open interest. Preço caindo com open interest subindo (vendidos pressionando) ou caindo (comprados saindo): −1. Preço subindo com open interest caindo (vendidos recomprando) ou subindo (comprados entrando): +1.</li>
+      <li><b>Demanda nos EUA:</b> prêmio da Coinbase sobre a OKX. Acima de +0,02%: +1; abaixo de −0,02%: −1; entre os dois: 0.</li>
+      <li><b>Sentimento (contrário):</b> Fear &amp; Greed da alternative.me. 20 ou menos: +1; 80 ou mais: −1; entre os dois: 0.</li>
+      <li><b>Valuation on-chain (só BTC):</b> MVRV abaixo de 1: +1; STH-MVRV abaixo de 0,9: +0,5; STH-MVRV acima de 1,3: −0,5; MVRV acima de 2,5: −1; demais: 0. Usa o preço ao vivo e custos on-chain de uma referência datada.</li>
+      <li><b>Viés Curto Prazo</b> é a média dos blocos com dado; <b>Viés Médio/Longo Prazo</b> é a média de sentimento e valuation on-chain (só sentimento fora do BTC, quando aparece como inconclusivo). Faixas: até −0,33 negativo; entre −0,33 e +0,33 neutro; acima de +0,33 positivo. No médio/longo prazo, a partir de +0,5: descontado; abaixo de 0: esticado.</li>
+      <li><b>Médias:</b> histórico semanal e mensal da Binance (até nov/2026) e candles diários ao vivo da Coinbase; a semana começa na segunda (UTC). As EMAs partem da média simples dos primeiros candles. O candle em formação entra com o preço atual.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Fontes</summary>
+    <ul>
+      <li>Coinbase Exchange: preço e candles diários. OKX: preço em USDT para o prêmio Coinbase.</li>
+      <li>CoinGecko: variações de 24 horas, 7 e 30 dias.</li>
+      <li>Bybit: open interest e funding dos perpétuos.</li>
+      <li>alternative.me: índice Fear &amp; Greed.</li>
+      <li>AwesomeAPI: dólar comercial em reais.</li>
+      <li>Binance: histórico semanal e mensal (cópia de 30/11/2026).</li>
+      <li>On-chain do BTC (Realized Price, custos de holders, oferta): Glassnode, MacroMicro e Maketo, em referência datada e atualizada semanalmente.</li>
+    </ul>
+    <p>Tudo é buscado pelo seu próprio navegador, direto nas fontes. Nenhum dado seu é coletado.</p>
+  </details>
+</section>
+
+<footer class="muted">Leitura informativa baseada em regras fixas e dados públicos; não constitui recomendação, oferta ou análise de valores mobiliários.</footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

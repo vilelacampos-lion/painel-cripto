@@ -1,0 +1,161 @@
+{
+ "atualizado": "2026-11-30",
+ "rows": [
+  {
+   "grupo": "nivel",
+   "id": "sth_rp",
+   "rotulo": "Custo médio holders de curto prazo (<155d)",
+   "valor": 71804,
+   "unidade": "USD",
+   "data": "2026-11-29",
+   "fonte": "MacroMicro (ChartInspect 71.657; Maketo 71.953)",
+   "nota": "STH realized price",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "nivel",
+   "id": "tmm",
+   "rotulo": "True Market Mean (estimado)",
+   "valor": 73000,
+   "unidade": "USD",
+   "data": "2026-11-25",
+   "fonte": "Estimativa: AVIV ≈ 0,8 com preço ~58,5 mil (CryptoBriefing)",
+   "nota": "Aproximado; Glassnode não publica o valor aberto",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "nivel",
+   "id": "jun_close",
+   "rotulo": "Fechamento de 30/06 (menor fechamento do ano)",
+   "valor": 58559,
+   "unidade": "USD",
+   "data": "2026-06-30",
+   "fonte": "TokenPost / Glassnode",
+   "nota": "Fundo de junho em fechamento diário",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "nivel",
+   "id": "rp",
+   "rotulo": "Realized Price (custo médio de toda a oferta)",
+   "valor": 52978,
+   "unidade": "USD",
+   "data": "2026-11-28",
+   "fonte": "Maketo (Glassnode 53,2 mil em 24/11; Bitfinex 53,1 mil)",
+   "nota": "Fundos de ciclo vieram abaixo dele",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "nivel",
+   "id": "lth_rp",
+   "rotulo": "Custo médio holders de longo prazo (>155d)",
+   "valor": 48217,
+   "unidade": "USD",
+   "data": "2026-11-29",
+   "fonte": "MacroMicro (Maketo 48.223)",
+   "nota": "LTH realized price",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "nivel",
+   "id": "bear2020",
+   "rotulo": "Equivalente ao fundo de 2020 (aplicado ao RP)",
+   "valor": 45000,
+   "unidade": "USD",
+   "data": "2026-11-24",
+   "fonte": "Glassnode Week On-chain #47",
+   "nota": "",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "nivel",
+   "id": "bear2022",
+   "rotulo": "Equivalente ao fundo de 2022 (aplicado ao RP)",
+   "valor": 41000,
+   "unidade": "USD",
+   "data": "2026-11-24",
+   "fonte": "Glassnode Week On-chain #47",
+   "nota": "",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "nivel",
+   "id": "bear2018",
+   "rotulo": "Equivalente ao fundo de 2018 (aplicado ao RP)",
+   "valor": 37000,
+   "unidade": "USD",
+   "data": "2026-11-24",
+   "fonte": "Glassnode Week On-chain #47",
+   "nota": "",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "metrica",
+   "id": "hodl_1y",
+   "rotulo": "Oferta parada há mais de 1 ano",
+   "valor": 68.51,
+   "unidade": "%",
+   "data": "2026-11-23",
+   "fonte": "CoinGlass (via KuCoin/CryptoBriefing)",
+   "nota": "~62% em julho",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "metrica",
+   "id": "supply_loss",
+   "rotulo": "Oferta em prejuízo",
+   "valor": 56,
+   "unidade": "%",
+   "data": "2026-11-28",
+   "fonte": "CryptoQuant (via NewsBTC/Coinpedia)",
+   "nota": "",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "metrica",
+   "id": "lth_sopr",
+   "rotulo": "LTH-SOPR (venda dos holders longos)",
+   "valor": 0.76,
+   "unidade": "x",
+   "data": "2026-11-24",
+   "fonte": "CryptoBriefing / KuCoin",
+   "nota": "<1 = vendendo no prejuízo",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "metrica",
+   "id": "stable_now",
+   "rotulo": "Oferta de stablecoins",
+   "valor": 282.17,
+   "unidade": "US$ bi",
+   "data": "2026-11-30",
+   "fonte": "DefiLlama (via StablecoinInsider)",
+   "nota": "−0,8% na semana",
+   "faixa_min": null,
+   "faixa_max": null
+  },
+  {
+   "grupo": "metrica",
+   "id": "stable_peak",
+   "rotulo": "Pico de stablecoins em 2026",
+   "valor": 315.54,
+   "unidade": "US$ bi",
+   "data": "2026-05-17",
+   "fonte": "DefiLlama (via GN Crypto)",
+   "nota": "",
+   "faixa_min": null,
+   "faixa_max": null
+  }
+ ]
+}
