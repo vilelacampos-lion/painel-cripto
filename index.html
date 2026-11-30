@@ -106,7 +106,7 @@
       <li><b>Técnico (média longa):</b> mesma regra com 300 dias, 300 semanas ou 50 meses.</li>
       <li><b>Derivativos:</b> compara a variação de 7 dias do preço e do open interest. Preço caindo com open interest subindo (vendidos pressionando) ou caindo (comprados saindo): −1. Preço subindo com open interest caindo (vendidos recomprando) ou subindo (comprados entrando): +1.</li>
       <li><b>Demanda nos EUA:</b> prêmio da Coinbase sobre a OKX. Acima de +0,02%: +1; abaixo de −0,02%: −1; entre os dois: 0.</li>
-      <li><b>Sentimento (contrário):</b> Fear &amp; Greed da alternative.me. 20 ou menos: +1; 80 ou mais: −1; entre os dois: 0.</li>
+      <li><b>Sentimento (contrário):</b> Fear &amp; Greed do CoinMarketCap (leitura diária). 20 ou menos: +1; 80 ou mais: −1; entre os dois: 0.</li>
       <li><b>Valuation on-chain (só BTC):</b> MVRV abaixo de 1: +1; STH-MVRV abaixo de 0,9: +0,5; STH-MVRV acima de 1,3: −0,5; MVRV acima de 2,5: −1; demais: 0. Usa o preço ao vivo e custos on-chain de uma referência datada.</li>
       <li><b>Viés Curto Prazo</b> é a média dos blocos com dado; <b>Viés Médio/Longo Prazo</b> é a média de sentimento e valuation on-chain (só sentimento fora do BTC, quando aparece como inconclusivo). Faixas: até −0,33 negativo; entre −0,33 e +0,33 neutro; acima de +0,33 positivo. No médio/longo prazo, a partir de +0,5: descontado; abaixo de 0: esticado.</li>
       <li><b>Médias:</b> histórico semanal e mensal da Binance (até nov/2026) e candles diários ao vivo da Coinbase; a semana começa na segunda (UTC). As EMAs partem da média simples dos primeiros candles. O candle em formação entra com o preço atual.</li>
@@ -118,12 +118,12 @@
       <li>Coinbase Exchange: preço e candles diários. OKX: preço em USDT para o prêmio Coinbase.</li>
       <li>CoinGecko: variações de 24 horas, 7 e 30 dias.</li>
       <li>Bybit: open interest e funding dos perpétuos.</li>
-      <li>alternative.me: índice Fear &amp; Greed.</li>
+      <li>CoinMarketCap: índice Fear &amp; Greed, copiado uma vez por dia para o site.</li>
       <li>AwesomeAPI: dólar comercial em reais.</li>
       <li>Binance: histórico semanal e mensal (cópia de 30/11/2026).</li>
       <li>On-chain do BTC (Realized Price, custos de holders, oferta): Glassnode, MacroMicro e Maketo, em referência datada e atualizada semanalmente.</li>
     </ul>
-    <p>Tudo é buscado pelo seu próprio navegador, direto nas fontes. Nenhum dado seu é coletado.</p>
+    <p>Os dados ao vivo são buscados pelo seu próprio navegador, direto nas fontes; o Fear &amp; Greed e a referência on-chain vêm de arquivos do próprio site, atualizados automaticamente. Nenhum dado seu é coletado.</p>
   </details>
 </section>
 

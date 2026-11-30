@@ -50,14 +50,14 @@
     var ids = Object.keys(ATIVOS).map(function (k) { return ATIVOS[k].cg; }).join(",");
     var reqs = [
       j("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + ids + "&price_change_percentage=24h,7d,30d", true),
-      j("https://api.alternative.me/fng/?limit=31", true),
+      j("data/cmc.json", true),
       j("https://economia.awesomeapi.com.br/json/last/USD-BRL", true)
     ];
     if (primeira) reqs.push(j("data/hist.json"), j("data/ref.json"));
     return Promise.allSettled(reqs).then(function (r) {
       base.erros = [];
       if (r[0].status === "fulfilled") { base.mk = {}; r[0].value.forEach(function (m) { base.mk[m.id] = m; }); } else base.erros.push("CoinGecko");
-      if (r[1].status === "fulfilled") base.fng = r[1].value.data; else base.erros.push("Fear & Greed");
+      if (r[1].status === "fulfilled" && r[1].value.fear_greed) base.fng = r[1].value; else base.erros.push("Fear & Greed (CoinMarketCap)");
       if (r[2].status === "fulfilled") base.fx = +r[2].value.USDBRL.bid; else base.erros.push("dólar");
       if (primeira) {
         if (r[3].status === "fulfilled") base.hist = expandeHist(r[3].value); else base.erros.push("histórico");
@@ -123,11 +123,12 @@
     var ano = new Date().getUTCFullYear() + "-01-01", antes = dia.filter(function (r) { return r.data < ano; }), fimAno = antes.length ? antes[antes.length - 1].c : null;
     var px7 = dia.length > 7 ? (p / dia[dia.length - 8].c - 1) * 100 : mk.price_change_percentage_7d_in_currency;
     var prem = ok(o.preco) && ok(o.okx) ? (o.preco / o.okx - 1) * 100 : null;
-    var fg = base.fng ? +base.fng[0].value : null, fgLab = base.fng ? base.fng[0].value_classification : "", fgMes = base.fng && base.fng[30] ? +base.fng[30].value : null;
+    var F = base.fng ? base.fng.fear_greed : null, fg = F ? +F.atual : null, fgLab = F ? F.rotulo : "", fgMes = F && F.mes != null ? +F.mes : null;
+    var fgData = base.fng ? base.fng.referente.split("-").reverse().join("/") : "";
     var v = {};
     if (a === "BTC" && base.ref) { var rp = refv("rp"), sth = refv("sth_rp"), lth = refv("lth_rp"); v = { mvrv: p / rp, sth: p / sth, lth: p / lth, drp: (p / rp - 1) * 100 }; }
 
-    var dados = { a: a, A: A, cfg: cfg, p: p, s: s, t: t, o: o, mk: mk, px7: px7, prem: prem, fg: fg, fgLab: fgLab, fgMes: fgMes, v: v,
+    var dados = { a: a, A: A, cfg: cfg, p: p, s: s, t: t, o: o, mk: mk, px7: px7, prem: prem, fg: fg, fgLab: fgLab, fgMes: fgMes, fgData: fgData, v: v,
       ytd: ok(fimAno) ? (p / fimAno - 1) * 100 : null, brl: ok(base.fx) && ok(p) ? p * base.fx : null };
     dados.placar = placar(dados); dados.vies = vies(dados.placar);
     return dados;
@@ -152,7 +153,7 @@
     rows.push({ bloco: "Demanda nos EUA", sinal: ok(d.prem) ? (d.prem > 0.02 ? 1 : d.prem < -0.02 ? -1 : 0) : null, h: cp,
       leitura: ok(d.prem) ? itens(["Prêmio Coinbase de " + pct(d.prem, 3), d.prem < -0.02 ? "Compradores dos EUA pagando menos que o resto do mercado" : d.prem > 0.02 ? "Compradores dos EUA pagando mais que o resto do mercado" : "Sem diferença relevante"]) : "Sem dado" });
     rows.push({ bloco: "Sentimento (contrário)", sinal: ok(d.fg) ? (d.fg <= 20 ? 1 : d.fg >= 80 ? -1 : 0) : null, h: ml,
-      leitura: ok(d.fg) ? itens(["Fear & Greed em " + d.fg + " (" + d.fgLab + ")", ok(d.fgMes) ? "Há um mês: " + d.fgMes : null]) : "Sem dado" });
+      leitura: ok(d.fg) ? itens(["Fear & Greed do CoinMarketCap em " + d.fg + " (" + d.fgLab + "), leitura de " + d.fgData, ok(d.fgMes) ? "Há um mês: " + d.fgMes : null]) : "Sem dado" });
     var m = d.v.mvrv, sm = d.v.sth;
     rows.push({ bloco: "Valuation on-chain", sinal: ok(m) ? (m < 1 ? 1 : m > 2.5 ? -1 : sm < 0.9 ? 0.5 : sm > 1.3 ? -0.5 : 0) : null, h: ml,
       leitura: ok(m) ? itens(["MVRV " + dc(m, 2), "STH-MVRV " + dc(sm, 2), "LTH-MVRV " + dc(d.v.lth, 2)]) : d.a === "BTC" ? "Sem dado" : "MVRV acompanhado só para o BTC; fora da média" });
@@ -314,7 +315,7 @@
       ["Média simples de " + t.rc, usd(t.smc)], ["EMA de " + t.rc, usd(t.emc)], ["Média simples de " + t.rl, usd(t.sml)], ["EMA de " + t.rl, usd(t.eml)],
       ["Preço ÷ média curta", ok(t.smc) ? n2(d.p / t.smc) : "—"], ["Mínima de " + t.rj, usd(t.min)]]);
     tiles("tiles-der", [["Posicionamento em perpétuos", d.perp || "—"], ["Open interest em 7 dias", pct(d.o.oi7), tone(d.o.oi7)], ["Funding por período", ok(d.o.funding) ? dc(d.o.funding, 4) + "%" : "—"],
-      ["Prêmio Coinbase", pct(d.prem, 3), tone(d.prem)], ["Fear & Greed", ok(d.fg) ? String(d.fg) : "—"], ["Fear & Greed há 1 mês", ok(d.fgMes) ? String(d.fgMes) : "—"]]);
+      ["Prêmio Coinbase", pct(d.prem, 3), tone(d.prem)], ["Fear & Greed (CoinMarketCap)", ok(d.fg) ? String(d.fg) : "—"], ["Fear & Greed há 1 mês", ok(d.fgMes) ? String(d.fgMes) : "—"]]);
     if (d.a === "BTC" && base.ref) {
       tiles("tiles-onc", [["MVRV (preço ÷ Realized Price)", dc(d.v.mvrv, 2)], ["STH-MVRV (holders curtos)", dc(d.v.sth, 2)], ["LTH-MVRV (holders longos)", dc(d.v.lth, 2)],
         ["Distância do Realized Price", pct(d.v.drp)], ["Oferta parada há mais de 1 ano", ok(refv("hodl_1y")) ? n1(refv("hodl_1y")) + "%" : "—"], ["Oferta em prejuízo", ok(refv("supply_loss")) ? n0(refv("supply_loss")) + "%" : "—"]]);
