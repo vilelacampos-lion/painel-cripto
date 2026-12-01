@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
@@ -23,6 +23,14 @@
     <div class="hero-tit">
       <p class="kicker"><span class="dot"></span>Ao vivo · dados públicos no seu navegador</p>
       <h1>Painel cripto <span>leitura de mercado</span></h1>
+    </div>
+    <div class="idioma">
+      <button type="button" class="idioma-bt" id="idioma-bt" aria-haspopup="true" aria-expanded="false" aria-controls="idioma-menu" title="Idioma · Language · Idioma"><span class="idioma-atual"><svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#009c3b"/><path d="M14 2.6 25.4 10 14 17.4 2.6 10z" fill="#ffdf00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.5 9.3c3-1 6.4-.6 9 1.1" stroke="#fff" stroke-width=".9" fill="none"/></svg><span>PT</span></span><span class="idioma-seta" aria-hidden="true">▾</span></button>
+      <div class="idioma-menu" id="idioma-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" aria-checked="true" data-lang="pt" data-curto="PT"><svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#009c3b"/><path d="M14 2.6 25.4 10 14 17.4 2.6 10z" fill="#ffdf00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.5 9.3c3-1 6.4-.6 9 1.1" stroke="#fff" stroke-width=".9" fill="none"/></svg><span>Português (Brasil)</span></button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-lang="en" data-curto="EN"><svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#fff"/><path d="M0 .77h28M0 3.85h28M0 6.92h28M0 10h28M0 13.08h28M0 16.15h28M0 19.23h28" stroke="#b22234" stroke-width="1.54"/><rect width="12" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".55"/><circle cx="5" cy="2" r=".55"/><circle cx="8" cy="2" r=".55"/><circle cx="11" cy="2" r=".55"/><circle cx="3.5" cy="4" r=".55"/><circle cx="6.5" cy="4" r=".55"/><circle cx="9.5" cy="4" r=".55"/><circle cx="2" cy="6" r=".55"/><circle cx="5" cy="6" r=".55"/><circle cx="8" cy="6" r=".55"/><circle cx="11" cy="6" r=".55"/><circle cx="3.5" cy="8" r=".55"/><circle cx="6.5" cy="8" r=".55"/><circle cx="9.5" cy="8" r=".55"/></g></svg><span>English (US)</span></button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-lang="es" data-curto="ES"><svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#aa151b"/><rect y="5" width="28" height="10" fill="#f1bf00"/><rect x="6" y="7.5" width="3" height="5" rx=".6" fill="#aa151b" opacity=".85"/></svg><span>Español</span></button>
+      </div>
     </div>
   </div>
   <div class="hero-sel">
@@ -52,15 +60,13 @@
 </header>
 <div class="ticker" aria-label="Cotações ao vivo"><div class="ticker-track" id="ticker-track"></div></div>
 
-<section class="grid">
+<section class="grid grid-topo">
   <div class="card" id="card-preco">
     <h3>Preço do <span id="px-ativo">—</span></h3>
-    <div class="big" id="px-usd">—</div>
-    <div class="big" id="px-brl">—</div>
-    <div class="chg">
-      <span>24h <b id="v24">—</b></span><span>7d <b id="v7">—</b></span><span>30d <b id="v30">—</b></span><span>No ano <b id="vytd">—</b></span>
-    </div>
-    <p class="note">Em reais pelo dólar comercial de <b id="usdbrl">—</b> (AwesomeAPI). Preço da Coinbase; variações da CoinGecko.</p>
+    <div class="cot"><span class="moeda-tag">USD</span><div class="big" id="px-usd">—</div><div class="vars" id="var-usd"></div></div>
+    <div class="cot"><span class="moeda-tag">EUR</span><div class="big" id="px-eur">—</div><div class="vars" id="var-eur"></div></div>
+    <div class="cot"><span class="moeda-tag">BRL</span><div class="big" id="px-brl">—</div><div class="vars" id="var-brl"></div></div>
+    <p class="note">Preço e candles da Coinbase. Euro e real pelo câmbio comercial da AwesomeAPI (US$ 1 = <b id="usdbrl">—</b>; € 1 = <b id="eurusd">—</b>). 4h usa o câmbio de agora; D = 24 horas, S = 7 dias, M = 30 dias, YTD = desde 31/12.</p>
   </div>
   <div class="card" id="card-curto">
     <h3>Viés Curto Prazo</h3>
@@ -200,7 +206,8 @@
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script src="fx.js?v=1"></script>
+<script src="i18n.js?v=1"></script>
 </body>
 </html>

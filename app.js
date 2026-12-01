@@ -30,7 +30,7 @@
   var COR = ["var(--c0)", "var(--c1)", "var(--c2)"], CORHEX = ["#f7931a", "#ffffff", "#8c8c8c"];
 
   var st = (function () { var m = (location.hash || "").match(/^#(BTC|ETH|SOL|XRP)-(D|W|M)$/); return { ativo: m ? m[1] : "BTC", periodo: m ? m[2] : "D" }; })();
-  var base = { hist: [], ref: null, topos: null, mk: {}, fng: null, fx: null, erros: [] };
+  var base = { hist: [], ref: null, topos: null, mk: {}, fng: null, fx: null, eurusd: null, fxh: { brl: [], eur: [] }, erros: [] };
   var porAtivo = {};
 
   // ---------- Busca ----------
@@ -51,18 +51,20 @@
     var reqs = [
       j("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + ids + ",pax-gold&price_change_percentage=24h,7d,30d", true),
       j("data/cmc.json", true),
-      j("https://economia.awesomeapi.com.br/json/last/USD-BRL", true)
+      j("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-USD", true)
     ];
-    if (primeira) reqs.push(j("data/hist.json"), j("data/ref.json"), j("data/topos.json"));
+    if (primeira) reqs.push(j("data/hist.json"), j("data/ref.json"), j("data/topos.json"), j("https://economia.awesomeapi.com.br/json/daily/USD-BRL/360", true), j("https://economia.awesomeapi.com.br/json/daily/EUR-USD/360", true));
     return Promise.allSettled(reqs).then(function (r) {
       base.erros = [];
       if (r[0].status === "fulfilled") { base.mk = {}; r[0].value.forEach(function (m) { base.mk[m.id] = m; }); } else base.erros.push("CoinGecko");
       if (r[1].status === "fulfilled" && r[1].value.fear_greed) base.fng = r[1].value; else base.erros.push("Fear & Greed (CoinMarketCap)");
-      if (r[2].status === "fulfilled") base.fx = +r[2].value.USDBRL.bid; else base.erros.push("dólar");
+      if (r[2].status === "fulfilled") { base.fx = +r[2].value.USDBRL.bid; base.eurusd = r[2].value.EURUSD ? +r[2].value.EURUSD.bid : null; } else base.erros.push("dólar");
       if (primeira) {
         if (r[3].status === "fulfilled") base.hist = expandeHist(r[3].value); else base.erros.push("histórico");
         if (r[4].status === "fulfilled") base.ref = r[4].value; else base.erros.push("referência on-chain");
         if (r[5].status === "fulfilled") base.topos = r[5].value; else base.erros.push("topos históricos");
+        function serieFx(x) { return x.status === "fulfilled" && Array.isArray(x.value) ? x.value.map(function (q) { return [+q.timestamp * 1000, +q.bid]; }).sort(function (a, b) { return a[0] - b[0]; }) : []; }
+        base.fxh = { brl: serieFx(r[6]), eur: serieFx(r[7]) };
       }
     });
   }
@@ -75,7 +77,8 @@
       j(cb + "/ticker", true),
       j("https://www.okx.com/api/v5/market/ticker?instId=" + A.okx, true),
       j("https://api.bybit.com/v5/market/open-interest?category=linear&symbol=" + A.by + "&intervalTime=1d&limit=8", true),
-      j("https://api.bybit.com/v5/market/tickers?category=linear&symbol=" + A.by, true)
+      j("https://api.bybit.com/v5/market/tickers?category=linear&symbol=" + A.by, true),
+      j(cb + "/candles?granularity=3600", true)
     ]).then(function (r) {
       var o = { t: Date.now(), erros: [] }, m = new Map();
       [r[0], r[1]].forEach(function (x) { if (x.status === "fulfilled" && Array.isArray(x.value)) x.value.forEach(function (k) { m.set(new Date(k[0] * 1000).toISOString().slice(0, 10), +k[4]); }); });
@@ -89,6 +92,7 @@
         var l = r[4].value.result.list; o.oi7 = (+l[0].openInterest / +l[7].openInterest - 1) * 100;
       } else { o.oi7 = null; o.erros.push("Bybit (open interest)"); }
       o.funding = r[5].status === "fulfilled" && r[5].value.result && r[5].value.result.list && r[5].value.result.list[0] ? +r[5].value.result.list[0].fundingRate * 100 : null;
+      o.horas = r[6].status === "fulfilled" && Array.isArray(r[6].value) ? r[6].value.map(function (k) { return [k[0] * 1000 + 3600e3, +k[4]]; }).sort(function (x, y) { return x[0] - y[0]; }) : [];
       porAtivo[a] = o;
     });
   }
@@ -132,6 +136,7 @@
     var dados = { a: a, A: A, cfg: cfg, p: p, s: s, t: t, o: o, mk: mk, px7: px7, prem: prem, fg: fg, fgLab: fgLab, fgMes: fgMes, fgData: fgData, v: v,
       ytd: ok(fimAno) ? (p / fimAno - 1) * 100 : null, brl: ok(base.fx) && ok(p) ? p * base.fx : null };
     dados.ci = ciclo(a, p, dados.brl, dia);
+    dados.vars = variacoes(p, o, dia);
     dados.placar = placar(dados); dados.vies = vies(dados.placar);
     return dados;
   }
@@ -166,6 +171,26 @@
       ma2a: s730, m2: m2, m2Zona: m2 == null ? null : m2 < 1 ? "abaixo da média de 2 anos" : m2 >= 5 ? "acima de 5× a média" : l5 >= 0.5 ? "metade de cima do canal" : "metade de baixo do canal", m2Nota: m2 == null ? null : m2 < 1 ? 1 : m2 >= 5 ? -1 : l5 >= 0.5 ? -0.5 : 0, usd: topo(ath.usd, ath.usd_data, p), brl: topo(ath.brl, ath.brl_data, pBrl), ouro: ouro, ouroTopo: topo(au.usd, au.usd_data, ouro),
       oz: oz, ozAth: ozAth, ozData: ok(oz) ? br(oz > +bo.oz ? hoje : bo.data) : "", ozDd: ok(ozAth) ? (oz / ozAth - 1) * 100 : null, eqUsd: ok(ozAth) ? ozAth * ouro : null, eqAlta: ok(ozAth) ? (ozAth / oz - 1) * 100 : null,
       dom: dom.atual, domOntem: dom.ontem, domSem: dom.semana, domMes: dom.mes, dom3m: dom.tres_meses, dom3mData: dom.tres_meses_data ? br(dom.tres_meses_data) : "", dom3mFonte: dom.tres_meses_fonte || "" };
+  }
+  // Variações 4h, dia, semana, mês e no ano em US$, € e R$ (euro e real pelo câmbio histórico da AwesomeAPI)
+  function antes(serie, ts) { var v = null; for (var i = 0; i < serie.length && serie[i][0] <= ts; i++) v = serie[i][1]; return v; }
+  function variacoes(p, o, dia) {
+    var agora = Date.now(), h = o.horas || [], fxB = base.fx, fxE = ok(base.eurusd) ? 1 / base.eurusd : null;
+    function diaEm(iso) { var v = null; for (var i = 0; i < dia.length && dia[i].data <= iso; i++) v = dia[i].c; return v; }
+    function isoMenos(n) { return new Date(agora - n * 864e5).toISOString().slice(0, 10); }
+    var fimAno = (new Date().getUTCFullYear() - 1) + "-12-31", tsAno = Date.parse(fimAno + "T23:59:59Z");
+    var janelas = [["4h", antes(h, agora - 4 * 3600e3), agora - 4 * 3600e3, true], ["D", antes(h, agora - 24 * 3600e3), agora - 24 * 3600e3], ["S", diaEm(isoMenos(7)), agora - 7 * 864e5],
+      ["M", diaEm(isoMenos(30)), agora - 30 * 864e5], ["YTD", diaEm(fimAno), tsAno]];
+    function moeda(fxAgora, serieFx, inv) {
+      return janelas.map(function (j) {
+        var pu = j[1], fx = j[3] ? fxAgora : antes(serieFx, j[2]);
+        if (serieFx && !j[3] && fx != null && inv) fx = 1 / fx;
+        if (!ok(pu) || !ok(p) || (serieFx && !ok(fx))) return [j[0], null];
+        var agoraM = p * (serieFx ? fxAgora : 1), antesM = pu * (serieFx ? fx : 1);
+        return [j[0], (agoraM / antesM - 1) * 100];
+      });
+    }
+    return { usd: moeda(1, null), eur: ok(fxE) ? moeda(fxE, base.fxh.eur, true) : null, brl: ok(fxB) ? moeda(fxB, base.fxh.brl) : null, eur_preco: ok(fxE) && ok(p) ? p * fxE : null };
   }
   function itens(a) { return a.filter(Boolean).map(function (x) { return "• " + x; }).join("\n"); }
   function placar(d) {
@@ -352,11 +377,16 @@
     document.querySelectorAll("[data-ativo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ativo === st.ativo)); });
     document.querySelectorAll("[data-periodo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.periodo === st.periodo)); });
     txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); ["lead-curto", "lead-longo"].forEach(function (id, i) { var v = i ? d.vies.longo : d.vies.curto; var e = $(id); if (e) e.dataset.tom = !ok(v) ? "" : v <= -0.33 ? "neg" : v >= 0.33 ? "pos" : "neu"; }); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);
-    txt("px-ativo", d.a); txt("px-usd", usd(d.p)); txt("px-brl", brl(d.brl)); txt("usdbrl", ok(base.fx) ? "R$ " + n3(base.fx) : "—");
-    txt("v24", pct(d.mk.price_change_percentage_24h_in_currency), tone(d.mk.price_change_percentage_24h_in_currency));
-    txt("v7", pct(d.mk.price_change_percentage_7d_in_currency), tone(d.mk.price_change_percentage_7d_in_currency));
-    txt("v30", pct(d.mk.price_change_percentage_30d_in_currency), tone(d.mk.price_change_percentage_30d_in_currency));
-    txt("vytd", pct(d.ytd), tone(d.ytd));
+    txt("px-ativo", d.a); txt("px-usd", usd(d.p)); txt("px-brl", brl(d.brl)); txt("usdbrl", ok(base.fx) ? "R$ " + n3(base.fx) : "—"); txt("eurusd", ok(base.eurusd) ? "US$ " + n3(base.eurusd) : "—");
+    txt("px-eur", ok(d.vars.eur_preco) ? "€ " + px(d.vars.eur_preco) : "—");
+    [["var-usd", d.vars.usd], ["var-eur", d.vars.eur], ["var-brl", d.vars.brl]].forEach(function (x) {
+      var box = $(x[0]); if (!box) return; box.replaceChildren();
+      (x[1] || []).forEach(function (v) {
+        var c = document.createElement("span"), l = document.createElement("i"), b = document.createElement("b");
+        c.className = "var"; l.textContent = v[0]; b.textContent = pct(v[1]); var tm = tone(v[1]); if (tm) b.className = tm;
+        c.append(l, b); box.appendChild(c);
+      });
+    });
     txt("curto-lab", d.vies.curtoLab); txt("n-blocos", String(d.vies.n)); txt("curto-per", d.cfg.nome); txt("curto-val", ok(d.vies.curto) ? sign(d.vies.curto) + n2(Math.abs(d.vies.curto)) : "—");
     txt("longo-lab", d.vies.longoLab); txt("longo-base", d.vies.longoBase); txt("longo-val", ok(d.vies.longo) ? sign(d.vies.longo) + n2(Math.abs(d.vies.longo)) : "—");
     gauge("g-curto", d.vies.curto); gauge("g-longo", d.vies.longo);
