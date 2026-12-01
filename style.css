@@ -219,3 +219,21 @@ details ul { padding-left: 1.2em; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .revela { opacity: 1; --ty: 0px; }
 }
+
+/* Moeda grande ao lado da leitura, com órbita em 3D */
+.hero-mid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; border-top: 1.5px dashed rgba(10,10,10,.35); }
+.hero-mid .hero-read { border-top: 0; padding-top: 24px; padding-bottom: 8px; }
+.hero-mid .coin-wrap { position: relative; z-index: 1; width: 200px; height: 200px; margin: 6px 40px 0 0; }
+.hero-mid .face { font-size: 112px; box-shadow: inset 0 0 0 10px #e08410, inset 0 0 0 13px #ffd08a, inset 0 0 0 17px #c96a00, inset 0 -12px 26px rgba(0,0,0,.3); }
+.hero-mid .face.front { transform: translateZ(10px); } .hero-mid .face.back { transform: rotateY(180deg) translateZ(10px); }
+.orbita { position: absolute; right: -6px; top: 50%; width: 300px; height: 300px; margin-top: -144px; border-radius: 50%; pointer-events: none;
+  border: 1.5px dashed rgba(10,10,10,.45); transform: rotateX(74deg) rotateZ(0deg); animation: orbita 14s linear infinite; }
+.orbita::before, .orbita::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 3px; background: #0a0a0a; top: -7px; left: 50%; margin-left: -7px; box-shadow: 0 0 0 3px rgba(255,255,255,.6); }
+.orbita::after { top: auto; bottom: -7px; background: #fff; box-shadow: 0 0 0 3px rgba(10,10,10,.6); }
+@keyframes orbita { to { transform: rotateX(74deg) rotateZ(360deg); } }
+@media (max-width: 760px) {
+  .hero-mid { grid-template-columns: 1fr; }
+  .hero-mid .coin-wrap { position: absolute; right: 0; top: 18px; width: 86px; height: 86px; margin: 0; }
+  .hero-mid .face { font-size: 48px; }
+  .orbita { width: 130px; height: 130px; right: -20px; top: 60px; margin-top: 0; }
+}
