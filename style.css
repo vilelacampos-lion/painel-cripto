@@ -369,3 +369,18 @@ details ul { padding-left: 1.2em; }
 .blk-h, .blk-prev { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 @media (max-width: 1100px) { .grid-topo { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) { .grid-topo { grid-template-columns: 1fr; } }
+
+/* Cadeia de miniblocos no rodapé do cabeçalho (substitui a faixa xadrez) */
+#topo.hero::after { display: none; }
+#topo.hero { padding-bottom: 52px; }
+.cadeia { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; overflow: hidden; z-index: 0; pointer-events: none; background: #0a0a0a; box-shadow: 0 -1px 0 rgba(255,255,255,.25); }
+.cadeia-trilha { display: flex; align-items: center; height: 100%; width: max-content; animation: cadeia-anda 40s linear infinite; }
+.cadeia .mb { display: block; flex: none; width: 26px; height: 12px; border-radius: 3px; background: #fff; border-top: 3px solid #f7931a; box-shadow: 0 0 8px rgba(247,147,26,.45); }
+.cadeia .mb:nth-child(4n+3) { background: #f7931a; border-top-color: #fff; }
+.cadeia .me { position: relative; display: block; flex: none; width: 22px; height: 8px; }
+.cadeia .me u { position: absolute; top: 0; width: 12px; height: 8px; box-sizing: border-box; border: 2px solid #fff; border-radius: 5px; }
+.cadeia .me u:first-child { left: 2px; }
+.cadeia .me u:last-child { left: 8px; border-color: #f7931a; }
+.cadeia .me::after { content: ""; position: absolute; left: 10px; top: 2.5px; width: 3px; height: 3px; border-radius: 50%; background: #f7931a; }
+@keyframes cadeia-anda { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .cadeia-trilha { animation: none; } }
