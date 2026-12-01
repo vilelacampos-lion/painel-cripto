@@ -402,7 +402,7 @@ details ul { padding-left: 1.2em; }
 
 /* Efeito caça-níquel nos números */
 .slot-on { position: relative; color: transparent !important; -webkit-text-fill-color: transparent; }
-.slot-on::after { content: attr(data-slot); position: absolute; inset: 0; box-sizing: border-box; padding: inherit; text-align: inherit; white-space: nowrap; pointer-events: none;
+.slot-on::after { content: var(--slot, ""); position: absolute; inset: 0; box-sizing: border-box; padding: inherit; text-align: inherit; white-space: nowrap; pointer-events: none;
   color: var(--slot-c); -webkit-text-fill-color: var(--slot-c); font-variant-numeric: tabular-nums; filter: blur(.4px); text-shadow: 0 -2px 0 rgba(247,147,26,.35), 0 2px 0 rgba(247,147,26,.35); }
 .slot-fim { animation: slot-clack .45s ease-out; }
 @keyframes slot-clack { 0% { filter: brightness(1.9) drop-shadow(0 0 6px rgba(247,147,26,.9)); } 100% { filter: none; } }
