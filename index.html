@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
@@ -63,6 +63,7 @@
 
 <div class="rede" id="rede-bar" aria-live="polite"><span class="rede-dot"></span><b>Rede Bitcoin ao vivo</b><span class="rede-sep">·</span><span>último bloco</span> <b class="rede-h" id="rede-h">—</b><span class="rede-sep">·</span><span>minerado há</span> <b id="rede-min">—</b> <span>min</span><span class="rede-sep">·</span><code id="rede-hash">—</code></div>
 <div class="rede halv" id="halving-bar"><span class="rede-dot"></span><b>Próximo halving</b><span class="rede-sep">·</span><span>bloco</span> <b class="rede-h">#1.050.000</b><span class="rede-sep">·</span><span>faltam</span> <b id="hv-blocos">—</b> <span>blocos</span><span class="rede-sep">·</span><span>≈</span> <b id="hv-dias">—</b> <span id="hv-dias-u">dias e</span> <b id="hv-horas">—</b> <span id="hv-horas-u">horas</span><span class="rede-sep">·</span><span>previsão</span> <b id="hv-data">—</b><span class="hv-fim"><span class="hv-barra" aria-hidden="true"><i id="hv-prog"></i></span><b id="hv-pct">—</b> <span>da época concluída</span><span class="rede-sep">·</span><span>recompensa</span> <b>3,125 → 1,5625 BTC</b></span></div>
+<div class="rede mcap" id="mcap-bar"><span class="rede-dot"></span><b>Market cap</b> <b class="rede-h" id="mc-ativo">—</b><span class="rede-sep">·</span><b id="mc-usd">—</b><span class="rede-sep">·</span><b id="mc-brl">—</b><span class="rede-sep">·</span><span>24h</span> <b id="mc-var">—</b><span class="rede-sep">·</span><span>ranking</span> <b id="mc-rank">—</b><span class="hv-fim"><span class="hv-barra" aria-hidden="true"><i id="mc-prog"></i></span><b id="mc-pct">—</b> <span>do mercado total de cripto</span><span class="rede-sep">·</span><span>mercado total</span> <b id="mc-total">—</b> <b id="mc-total-var"></b><span class="rede-sep">·</span><span>fonte: CoinGecko</span></span></div>
 <section class="grid grid-topo">
   <div class="card bloco" id="card-preco">
     <div class="blk-head"><span class="blk-n">Bloco 1</span><span class="blk-h"><code id="h1">—</code></span><span class="blk-prev"><i>anterior</i> <code id="p1">—</code></span></div>
@@ -216,8 +217,8 @@
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 <script src="fx.js?v=2"></script>
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
 </body>
 </html>

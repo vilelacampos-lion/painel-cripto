@@ -393,3 +393,9 @@ details ul { padding-left: 1.2em; }
 .hv-barra i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(90deg, #f7931a 0 6px, #ffb347 6px 8px); transition: width 1s ease-out; }
 @media (max-width: 900px) { .hv-fim { margin-left: 0; } }
 .hv-fim { margin-left: 0; flex-basis: 100%; padding-left: 18px; }
+
+/* Market cap da moeda e participação no mercado total */
+.mcap { margin-top: -10px; }
+.mcap .rede-dot { background: #3ccf8e; box-shadow: 0 0 10px #3ccf8e; }
+.mcap b.good { color: var(--ok, #3ccf8e); } .mcap b.bad { color: var(--bad, #ff5c5c); }
+.mcap .hv-barra i { background: repeating-linear-gradient(90deg, #fff 0 6px, #cfcfcf 6px 8px); }

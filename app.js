@@ -54,9 +54,11 @@
       j("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-USD,EUR-BRL", true)
     ];
     if (primeira) reqs.push(j("data/hist.json"), j("data/ref.json"), j("data/topos.json"), j("https://economia.awesomeapi.com.br/json/daily/USD-BRL/360", true), j("https://economia.awesomeapi.com.br/json/daily/EUR-USD/360", true));
+    var iGl = reqs.push(j("https://api.coingecko.com/api/v3/global", true)) - 1;
     var iUsdt = reqs.push(j("https://api.binance.com/api/v3/ticker/24hr?symbol=USDTBRL", true)) - 1;
     return Promise.allSettled(reqs).then(function (r) {
       base.erros = [];
+      if (r[iGl].status === "fulfilled" && r[iGl].value.data && r[iGl].value.data.total_market_cap) { var G = r[iGl].value.data; base.glob = { v: +G.total_market_cap.usd, p: +G.market_cap_change_percentage_24h_usd }; }
       base.usdt = r[iUsdt].status === "fulfilled" && r[iUsdt].value.lastPrice ? { v: +r[iUsdt].value.lastPrice, p: +r[iUsdt].value.priceChangePercent } : null;
       if (r[0].status === "fulfilled") { base.mk = {}; r[0].value.forEach(function (m) { base.mk[m.id] = m; }); } else base.erros.push("CoinGecko");
       if (r[1].status === "fulfilled" && r[1].value.fear_greed) base.fng = r[1].value; else base.erros.push("Fear & Greed (CoinMarketCap)");
@@ -412,6 +414,18 @@
       blocos(ultimo); halving();
     }).catch(function () { txt("rede-h", "—"); });
   }
+  // Market cap da moeda escolhida e participação no mercado total de cripto (CoinGecko)
+  function abv(v, pre) { if (!ok(v)) return "—"; var a = Math.abs(v); return pre + (a >= 1e12 ? n2(v / 1e12) + " tri" : a >= 1e9 ? n1(v / 1e9) + " bi" : n0(v / 1e6) + " mi"); }
+  function mcap(d) {
+    var m = base.mk && d.A ? base.mk[d.A.cg] : null, mc = m ? +m.market_cap : null, g = base.glob || null;
+    var tot = g && ok(g.v) ? g.v : null, sh = ok(mc) && tot ? mc / tot * 100 : null;
+    txt("mc-ativo", d.a); txt("mc-usd", abv(mc, "US$ ")); txt("mc-brl", abv(ok(mc) && ok(base.fx) ? mc * base.fx : null, "R$ "));
+    var ch = m ? +m.market_cap_change_percentage_24h : null; txt("mc-var", pct(ch), tone(ch));
+    txt("mc-rank", m && m.market_cap_rank ? "#" + m.market_cap_rank : "—");
+    txt("mc-pct", ok(sh) ? L.format(",.1f")(sh) + "%" : "—");
+    txt("mc-total", abv(tot, "US$ ")); txt("mc-total-var", g && ok(g.p) ? pct(g.p) : "", g ? tone(g.p) : null);
+    var b = $("mc-prog"); if (b) b.style.width = ok(sh) ? Math.min(100, sh).toFixed(2) + "%" : "0";
+  }
   // Próximo halving: bloco 1.050.000; tempo pelo intervalo médio recente dos blocos (mempool.space), 10 min se faltar
   var HALV = 1050000, EPOCA = 210000, tMedio = 600, tMedioEm = 0;
   function halving() {
@@ -436,7 +450,7 @@
 
   function desenha() {
     var d = calcula(), A = d.A, t = d.t;
-    ultimo = d; blocos(d);
+    ultimo = d; blocos(d); mcap(d);
     document.querySelectorAll("[data-ativo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ativo === st.ativo)); });
     document.querySelectorAll("[data-periodo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.periodo === st.periodo)); });
     txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); ["lead-curto", "lead-longo"].forEach(function (id, i) { var v = i ? d.vies.longo : d.vies.curto; var e = $(id); if (e) e.dataset.tom = !ok(v) ? "" : v <= -0.33 ? "neg" : v >= 0.33 ? "pos" : "neu"; }); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);
