@@ -99,3 +99,6 @@ tbody tr:hover td { background: rgba(247,147,26,.06); }
 summary { color: var(--btc); }
 .tip { border-color: var(--btc); }
 button:focus-visible { outline-color: #fff; }
+#ciclo .card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) minmax(0, 2fr); gap: 0 14px; align-items: center; }
+#ciclo .card:last-child h3, #ciclo .card:last-child .tiles, #ciclo .card:last-child .note { margin: 0; }
+@media (max-width: 760px) { #ciclo .card:last-child { display: block; } #ciclo .card:last-child .tiles, #ciclo .card:last-child .note { margin-top: 8px; } }
