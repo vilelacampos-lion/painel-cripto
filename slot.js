@@ -1,11 +1,11 @@
-/* Efeito caça-níquel nos números: quando um número aparece ou muda, e também depois de rolar a página mais de 5 linhas,
+/* Efeito caça-níquel nos números: quando um número aparece ou muda, e também depois de rolar a página mais de 15 linhas,
    os dígitos giram e travam da esquerda para a direita. O texto real fica no lugar (invisível durante o giro);
    por cima, o ::after mostra os dígitos sorteados, passados pela variável --slot. */
 (function () {
   "use strict";
   if (!("MutationObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var PULA = "script,style,svg,canvas,textarea,input,select,option,.cadeia,.satoshi,.idioma-menu";
-  var DIG = /\d/, LINHAS5 = 100, ult = new WeakMap(), ativos = new Map(), pend = new Set(), ag = false, uq = 0;
+  var DIG = /\d/, LINHAS15 = 300, ult = new WeakMap(), ativos = new Map(), pend = new Set(), ag = false, uq = 0;
 
   function alvo(no) {
     var el = no.nodeType === 3 ? no.parentElement : no;
@@ -24,7 +24,7 @@
     if (forca && ativos.has(el)) return;
     var nd = (f.match(/\d/g) || []).length;
     if (!ativos.has(el)) { el.style.setProperty("--slot-c", getComputedStyle(el).color); poe(el, sorteia(f, 0)); el.classList.add("slot-on"); }
-    ativos.set(el, { f: f, nd: nd, t0: performance.now() + Math.random() * 200, dur: 1500 + nd * 110 });
+    ativos.set(el, { f: f, nd: nd, t0: performance.now() + Math.random() * 200, dur: 1500 });
   }
   function fim(el) {
     ativos.delete(el); el.classList.remove("slot-on"); el.style.removeProperty("--slot"); el.style.removeProperty("--slot-c");
@@ -48,7 +48,7 @@
     if (pend.size && !ag) { ag = true; requestAnimationFrame(inicia); }
   }).observe(base, { childList: true, characterData: true, subtree: true });
 
-  // Rolagem: depois de andar mais de 5 linhas (para cima ou para baixo), gira de novo os números visíveis quando a rolagem para
+  // Rolagem: depois de andar mais de 15 linhas (para cima ou para baixo), gira de novo os números visíveis quando a rolagem para
   var pos = new WeakMap(), acum = 0, espera = 0, se = document.scrollingElement || document.documentElement;
   pos.set(se, se.scrollTop);
   function visiveis() {
@@ -61,7 +61,7 @@
     if (!t || t.scrollTop == null) return;
     var y = t.scrollTop, a = pos.has(t) ? pos.get(t) : y; pos.set(t, y); acum += Math.abs(y - a);
     clearTimeout(espera);
-    espera = setTimeout(function () { if (acum > LINHAS5) visiveis(); acum = 0; }, 180);
+    espera = setTimeout(function () { if (acum > LINHAS15) visiveis(); acum = 0; }, 180);
   }, { capture: true, passive: true });
 
   coleta(base, pend); if (pend.size) { ag = true; requestAnimationFrame(inicia); }
