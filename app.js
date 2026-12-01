@@ -165,7 +165,7 @@
       s111: s111, s2x350: ok(s350) ? 2 * s350 : null, pi: pi, piStatus: pi == null ? null : pi >= 1 ? "acionado (sinal de topo)" : pi >= 0.9 ? "perto do sinal de topo" : "longe do sinal de topo", piNota: pi == null ? null : pi >= 1 ? -1 : pi >= 0.9 ? -0.5 : null,
       ma2a: s730, m2: m2, m2Zona: m2 == null ? null : m2 < 1 ? "abaixo da média de 2 anos" : m2 >= 5 ? "acima de 5× a média" : l5 >= 0.5 ? "metade de cima do canal" : "metade de baixo do canal", m2Nota: m2 == null ? null : m2 < 1 ? 1 : m2 >= 5 ? -1 : l5 >= 0.5 ? -0.5 : 0, usd: topo(ath.usd, ath.usd_data, p), brl: topo(ath.brl, ath.brl_data, pBrl), ouro: ouro, ouroTopo: topo(au.usd, au.usd_data, ouro),
       oz: oz, ozAth: ozAth, ozData: ok(oz) ? br(oz > +bo.oz ? hoje : bo.data) : "", ozDd: ok(ozAth) ? (oz / ozAth - 1) * 100 : null, eqUsd: ok(ozAth) ? ozAth * ouro : null, eqAlta: ok(ozAth) ? (ozAth / oz - 1) * 100 : null,
-      dom: dom.atual, domSem: dom.semana, domMes: dom.mes };
+      dom: dom.atual, domOntem: dom.ontem, domSem: dom.semana, domMes: dom.mes, dom3m: dom.tres_meses, dom3mData: dom.tres_meses_data ? br(dom.tres_meses_data) : "", dom3mFonte: dom.tres_meses_fonte || "" };
   }
   function itens(a) { return a.filter(Boolean).map(function (x) { return "• " + x; }).join("\n"); }
   function placar(d) {
@@ -282,7 +282,8 @@
     var box = $(id); box.replaceChildren();
     list.forEach(function (x) {
       var d = document.createElement("div"), l = document.createElement("span"), v = document.createElement("span");
-      d.className = "tile"; l.className = "l"; v.className = "v" + (x[2] ? " " + x[2] : "");
+      var tom = x[2] || (/^(tiles-ath|tiles-ouro|tiles-ciclo|tiles-modelos)$/.test(id) && /^[+−-]\d/.test(x[1]) ? (x[1].charAt(0) === "+" ? "good" : "bad") : "");
+      d.className = "tile"; l.className = "l"; v.className = "v" + (tom ? " " + tom : "");
       l.textContent = x[0]; v.textContent = x[1]; d.append(l, v); box.appendChild(d);
     });
   }
@@ -370,7 +371,7 @@
       function (td, r) { chip(td, r.tipo, r.tipo === "Alta" ? "good" : r.tipo === "Baixa" ? "bad" : "warn"); },
       function (td, r) { td.textContent = r.g; },
       function (td, r) { td.textContent = ok(r.nivel) ? usd(r.nivel) : "—"; },
-      function (td, r) { chip(td, r.st, r.st === "Ativo" ? "good" : ""); }
+      function (td, r) { chip(td, r.st, r.st === "Ativo" ? "good" : r.st === "Não" ? "bad" : ""); }
     ]);
     mapa(d);
     txt("tec-per", d.cfg.nome);
@@ -400,7 +401,16 @@
     tiles("tiles-modelos", ci.arco && ci.pl ? [["Arco-Íris: faixa", ci.arco.faixa], ["Distância da linha do Arco-Íris", pct(ci.arco.pos)], ["Linha do Arco-Íris hoje", usd(ci.arco.centro)],
       ["Power Law: valor justo", usd(ci.pl.justo)], ["Distância do valor justo", pct(ci.pl.dist)], ["Posição no corredor", n0(ci.pl.pos) + "%"], ["Power Law: suporte", usd(ci.pl.sup)], ["Power Law: resistência", usd(ci.pl.res)], ["Arco-Íris: linha valia este preço em", ci.arco.dataEq]] : []);
     txt("modelos-nota", BTC ? "Os dois modelos dividem o peso no placar. Power Law de Giovanni Santostasi (suporte e resistência proporcionais aos do Bitbo); preço abaixo do suporte invalidaria o modelo. Arco-Íris com calibração própria. Preço perto do piso dos dois pode ser fundo histórico ou sinal de que os modelos estão perdendo aderência." : "Arco-Íris e Power Law existem só para o BTC.");
-    tiles("tiles-dom", [["Agora", ok(ci.dom) ? n1(ci.dom) + "%" : "—"], ["Há 1 semana", ok(ci.domSem) ? n1(ci.domSem) + "%" : "—"], ["Há 1 mês", ok(ci.domMes) ? n1(ci.domMes) + "%" : "—"]]);
+    var dbox = $("tiles-dom"); dbox.replaceChildren();
+    [["Agora", ci.dom, ci.domOntem, "desde ontem"], ["Há 1 semana", ci.domSem, ci.domSem, "até hoje"], ["Há 1 mês", ci.domMes, ci.domMes, "até hoje"], ["Há 3 meses" + (ci.dom3mData ? " (" + ci.dom3mData + ")" : ""), ci.dom3m, ci.dom3m, "até hoje"]].forEach(function (x) {
+      var t = document.createElement("div"), l = document.createElement("span"), v = document.createElement("span"), a = document.createElement("span"), rf = document.createElement("span");
+      t.className = "tile dom-t"; l.className = "l"; v.className = "v"; a.className = "dom-seta"; rf.className = "dom-ref";
+      l.textContent = x[0]; v.textContent = ok(x[1]) ? n1(x[1]) + "%" : "—";
+      var dl = ok(ci.dom) && ok(x[2]) ? Math.round((ci.dom - x[2]) * 10) / 10 : null;
+      a.textContent = dl == null ? "—" : (dl > 0 ? "▲ +" : dl < 0 ? "▼ −" : "● ") + n1(Math.abs(dl)) + " p.p."; if (dl) a.classList.add(dl > 0 ? "good" : "bad");
+      rf.textContent = x[3]; t.append(l, v, a, rf); dbox.appendChild(t);
+    });
+    txt("dom-3m-fonte", ci.dom3mFonte ? "Há 3 meses: " + ci.dom3mFonte + "." : "");
     try { window.dispatchEvent(new CustomEvent("painel:dados", { detail: { mk: base.mk, fx: base.fx, ativo: d.a, preco: d.p, ids: Object.keys(ATIVOS).map(function (k) { return [k, ATIVOS[k].cg]; }) } })); } catch (e) {}
     var erros = base.erros.concat((porAtivo[d.a] || {}).erros || []);
     txt("status", "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) + " (Brasília)." + (erros.length ? " Não carregou: " + erros.join(", ") + "." : ""), erros.length ? "warn" : null);

@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
+<div class="satoshi" aria-hidden="true"><svg viewBox="0 0 100 120"><rect x="45" y="2" width="10" height="96" rx="2"/><rect x="18" y="22" width="64" height="10" rx="2"/><rect x="18" y="45" width="64" height="10" rx="2"/><rect x="18" y="68" width="64" height="10" rx="2"/><text x="50" y="116" text-anchor="middle">SATOSHI</text></svg></div>
 <canvas id="rede" aria-hidden="true"></canvas>
 <div class="grade" aria-hidden="true"></div>
 <div class="luz" id="luz" aria-hidden="true"></div>
@@ -61,13 +62,13 @@
     </div>
     <p class="note">Em reais pelo dólar comercial de <b id="usdbrl">—</b> (AwesomeAPI). Preço da Coinbase; variações da CoinGecko.</p>
   </div>
-  <div class="card">
+  <div class="card" id="card-curto">
     <h3>Viés Curto Prazo</h3>
     <div class="verdict" id="curto-lab">—</div>
     <svg class="gauge" id="g-curto" role="img" aria-label="Viés Curto Prazo de −1 a +1"></svg>
     <p class="muted">Média de <span id="n-blocos">—</span> blocos, gráfico <span id="curto-per">—</span>: <b id="curto-val">—</b> (−1 negativo, +1 positivo). Horizonte de semanas.</p>
   </div>
-  <div class="card">
+  <div class="card" id="card-longo">
     <h3>Viés Médio/Longo Prazo</h3>
     <div class="verdict" id="longo-lab">—</div>
     <svg class="gauge" id="g-longo" role="img" aria-label="Viés Médio/Longo Prazo de −1 a +1"></svg>
@@ -81,6 +82,12 @@
   <div class="verdict" id="comb-lab">—</div>
   <p id="comb-txt">—</p>
   <p class="note">Cruza o Viés Curto Prazo (tendência, semanas) com o Viés Médio/Longo Prazo (valor, 3 anos ou mais) e descreve o padrão histórico de cada combinação. Não é recomendação de compra ou venda.</p>
+</section>
+
+<section class="card" id="dominancia">
+  <h2>Dominância do BTC</h2>
+  <div class="dom-linha" id="tiles-dom"></div>
+  <p class="note">Participação do BTC no valor de mercado total (CoinMarketCap, leitura diária). As setas mostram quanto a dominância andou de cada data até agora, em pontos percentuais. Subindo, costuma indicar fuga para o BTC e altcoins mais fracas; caindo, apetite maior por risco. <span id="dom-3m-fonte"></span> Não entra no placar.</p>
 </section>
 
 <section class="card" id="placar">
@@ -112,11 +119,6 @@
     <h3>Modelos de longo prazo: Arco-Íris e Power Law</h3>
     <div class="tiles" id="tiles-modelos"></div>
     <p class="note" id="modelos-nota">—</p>
-  </div>
-  <div class="card">
-    <h3>Dominância do BTC</h3>
-    <div class="tiles" id="tiles-dom"></div>
-    <p class="note">Participação do BTC no valor de mercado total (CoinMarketCap, leitura diária). Subindo, costuma indicar fuga para o BTC; caindo, apetite maior por risco. Não entra no placar.</p>
   </div>
 </section>
 
@@ -198,7 +200,7 @@
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script src="fx.js?v=1"></script>
 </body>
 </html>

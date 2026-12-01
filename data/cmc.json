@@ -10,8 +10,12 @@
   "mes": 36
  },
  "dominancia_btc": {
-  "atual": 58.6,
+  "atual": 58.7,
+  "ontem": 58.7,
   "semana": 58.9,
-  "mes": 59.8
+  "mes": 59.8,
+  "tres_meses": 57.7,
+  "tres_meses_data": "2026-08-31",
+  "tres_meses_fonte": "valor aproximado da Mudrex (fim de ago/2026), até o site completar 90 dias de leituras diárias do CoinMarketCap"
  }
 }

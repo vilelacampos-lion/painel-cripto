@@ -189,8 +189,6 @@ td.lst { white-space: pre-line; line-height: 1.55; }
 .tile:hover { transform: translateY(-3px) translateZ(20px); border-color: rgba(247,147,26,.45); box-shadow: 0 10px 22px -12px rgba(247,147,26,.5); }
 .tile .l { color: var(--muted); font-size: 12px; display: block; margin-bottom: 4px; }
 .tile .v { font: 600 18px/1.25 var(--mono); display: block; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-#ciclo .card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr) minmax(0, 2fr); gap: 0 20px; align-items: center; }
-#ciclo .card:last-child h3, #ciclo .card:last-child .tiles, #ciclo .card:last-child .note { margin: 0; }
 details { font-size: 13px; line-height: 1.6; }
 details + details { margin-top: 14px; }
 summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--btc); }
@@ -212,7 +210,7 @@ details ul { padding-left: 1.2em; }
   .read-row { grid-template-columns: 1fr; gap: 6px; }
   .hero-sel { flex-direction: column; align-items: stretch; } .sel-g { justify-content: space-between; }
   .hero-bot { flex-direction: column; align-items: stretch; } .btn-at { align-self: flex-end; }
-  #ciclo .card:last-child { display: block; } #ciclo .card:last-child .tiles, #ciclo .card:last-child .note { margin-top: 10px; }
+  .dom-linha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grade { opacity: .35; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -237,3 +235,36 @@ details ul { padding-left: 1.2em; }
   .hero-mid .face { font-size: 48px; }
   .orbita { width: 130px; height: 130px; right: -20px; top: 60px; margin-top: 0; }
 }
+
+/* Dominância: uma linha só, com setas */
+.dom-linha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 6px; }
+.dom-t { display: flex; flex-direction: column; gap: 4px; }
+.dom-t .v { font-size: 26px; }
+.dom-seta { font: 600 14px/1.2 var(--mono); color: var(--muted); }
+.dom-ref { font-size: 11px; color: var(--muted); }
+#dominancia .note { margin-top: 18px; }
+
+/* Vieses no mesmo bloco branco extrudado do preço; explicação embaixo */
+#card-curto, #card-longo { background: #fff; color: #0a0a0a; border: 0; --muted: #555; --ok: #0e8a52; --bad: #d12f35; --fg: #0a0a0a; --ref: #d9d9d9;
+  box-shadow: 4px 4px 0 #f7931a, 8px 8px 0 #0a0a0a, 12px 12px 0 #f7931a, 0 30px 50px -20px rgba(247,147,26,.55); }
+#card-curto:hover, #card-longo:hover { box-shadow: 5px 5px 0 #f7931a, 10px 10px 0 #0a0a0a, 15px 15px 0 #f7931a, 0 40px 60px -20px rgba(247,147,26,.6); }
+#card-curto::before, #card-longo::before { background: linear-gradient(90deg, transparent, #0a0a0a, transparent); }
+#card-curto h3, #card-longo h3 { color: var(--btc-escuro); }
+#card-preco, #card-curto, #card-longo { display: flex; flex-direction: column; }
+#card-preco > .note, #card-curto > .muted, #card-longo > .muted { margin-top: auto; padding-top: 20px; border-top: 1px dashed rgba(10,10,10,.18); }
+#card-preco .chg { margin-bottom: 20px; }
+#card-curto .gauge, #card-longo .gauge { margin-bottom: 20px; }
+
+/* Marca d'água do símbolo do satoshi, sempre visível e deslizando */
+.satoshi { position: fixed; z-index: 60; left: 0; top: 0; width: 150px; height: 180px; pointer-events: none; opacity: .09; color: #f7931a;
+  filter: drop-shadow(0 0 10px rgba(247,147,26,.6)); animation: satoshi 60s ease-in-out infinite alternate; }
+.satoshi svg { width: 100%; height: 100%; fill: currentColor; }
+.satoshi text { font: 700 14px var(--mono); letter-spacing: .3em; }
+@keyframes satoshi {
+  0% { transform: translate(4vw, 16vh) rotate(-10deg); }
+  25% { transform: translate(calc(86vw - 150px), 6vh) rotate(8deg); }
+  50% { transform: translate(calc(90vw - 150px), calc(88vh - 180px)) rotate(-6deg); }
+  75% { transform: translate(8vw, calc(84vh - 180px)) rotate(10deg); }
+  100% { transform: translate(calc(46vw - 75px), calc(46vh - 90px)) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .satoshi { transform: translate(calc(100vw - 180px), calc(100vh - 210px)); } }
+@media (max-width: 760px) { .dom-linha { grid-template-columns: repeat(2, minmax(0, 1fr)); } .satoshi { width: 100px; height: 120px; } }
