@@ -534,3 +534,10 @@ details ul { padding-left: 1.2em; }
 @media (prefers-reduced-motion: reduce) { #topo.hx .coin, .hx-orbita, .hx-sombra { animation: none !important; } }
 .rodape .direitos { margin-top: 6px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,.12); font-size: 11px; opacity: .85; }
 .rodape .links-rodape { font-size: 13px; } .rodape .links-rodape a { color: var(--btc); font-weight: 600; }
+/* Fale conosco no rodapé */
+.rodape .fale { display: flex; justify-content: center; margin: 4px 0 6px; }
+.btn-fale { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 14px; text-decoration: none; font: 600 14px/1 var(--sans); color: #1c1106;
+  background: linear-gradient(180deg, #ffb75a, #f7931a); box-shadow: 0 14px 28px -14px rgba(247,147,26,.9), inset 0 1px 0 rgba(255,255,255,.5); transition: transform .25s, box-shadow .25s; }
+.btn-fale:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -14px rgba(247,147,26,1), inset 0 1px 0 rgba(255,255,255,.55); }
+.btn-fale:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.fale-ic { font-size: 16px; }

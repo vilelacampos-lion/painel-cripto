@@ -49,6 +49,13 @@
   if ("MutationObserver" in window) new MutationObserver(ajustaSeg).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
   addEventListener("resize", ajustaSeg); if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustaSeg); setTimeout(ajustaSeg, 400);
 
+  // ---------- Fale conosco: monta o e-mail só no clique (dificulta a coleta por robôs de spam) ----------
+  var fale = $("fale-conosco");
+  if (fale) {
+    var montaMail = function () { fale.href = "mailto:" + fale.dataset.u + "@" + fale.dataset.d + "?subject=" + encodeURIComponent("Painel cripto"); };
+    fale.addEventListener("pointerdown", montaMail); fale.addEventListener("focus", montaMail); fale.addEventListener("click", montaMail);
+  }
+
   // ---------- Luz que segue o cursor ----------
   var luz = $("luz");
   addEventListener("pointermove", function (e) {

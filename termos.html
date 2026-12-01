@@ -93,7 +93,7 @@
     <ul>
       <li>Estes termos podem ser atualizados a qualquer momento; a versão em vigor é sempre a publicada nesta página, com a data acima.</li>
       <li>Aplica-se a legislação brasileira. Fica eleito o foro da comarca de Goiânia (GO), ressalvado o direito do consumidor de demandar no foro do seu domicílio.</li>
-      <li>Contato e pedidos de autorização: pelo perfil <a href="https://github.com/vilelacampos-lion" target="_blank" rel="noopener">github.com/vilelacampos-lion</a>.</li>
+      <li>Contato e pedidos de autorização: <a href="#" class="mail">Fale conosco</a> (e-mail).</li>
     </ul>
     <p>Ao usar o site, você declara ter lido e concordado com estes termos.</p>
   </article>
@@ -149,7 +149,7 @@
     <ul>
       <li>These terms may be updated at any time; the version in force is always the one published on this page, with the date above.</li>
       <li>Brazilian law applies. The courts of Goiânia (GO), Brazil, have jurisdiction, without prejudice to a consumer's right to sue where they live.</li>
-      <li>Contact and permission requests: via <a href="https://github.com/vilelacampos-lion" target="_blank" rel="noopener">github.com/vilelacampos-lion</a>.</li>
+      <li>Contact and permission requests: <a href="#" class="mail">Contact us</a> (email).</li>
     </ul>
     <p>By using the site, you confirm you have read and agree to these terms. The Portuguese version prevails in case of discrepancy.</p>
   </article>
@@ -205,7 +205,7 @@
     <ul>
       <li>Estos términos pueden actualizarse en cualquier momento; la versión vigente es siempre la publicada en esta página, con la fecha indicada arriba.</li>
       <li>Se aplica la legislación brasileña. Son competentes los tribunales de Goiânia (GO), Brasil, sin perjuicio del derecho del consumidor a demandar en su domicilio.</li>
-      <li>Contacto y solicitudes de autorización: a través de <a href="https://github.com/vilelacampos-lion" target="_blank" rel="noopener">github.com/vilelacampos-lion</a>.</li>
+      <li>Contacto y solicitudes de autorización: <a href="#" class="mail">Contáctenos</a> (correo electrónico).</li>
     </ul>
     <p>Al usar el sitio, usted declara haber leído y aceptado estos términos. En caso de discrepancia, prevalece la versión en portugués.</p>
   </article>
@@ -225,6 +225,7 @@
     if (location.hash !== "#" + l) history.replaceState(null, "", "#" + l);
   }
   document.querySelectorAll("[data-set]").forEach(function (b) { b.addEventListener("click", function () { mostra(b.getAttribute("data-set")); }); });
+  document.querySelectorAll("a.mail").forEach(function (a) { function m() { a.href = "mailto:" + "vilelacampos" + "@" + "gmail.com" + "?subject=" + encodeURIComponent("Painel cripto"); } a.addEventListener("pointerdown", m); a.addEventListener("focus", m); a.addEventListener("click", m); });
   mostra((location.hash || "#pt").slice(1));
 })();
 </script>
