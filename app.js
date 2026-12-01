@@ -426,7 +426,7 @@
     var dias = Math.floor(seg / 86400), horas = Math.floor((seg % 86400) / 3600);
     var quando = new Date(tip.timestamp * 1000 + seg * 1000);
     var feito = (EPOCA - falta) / EPOCA * 100;
-    txt("hv-blocos", n0(falta)); txt("hv-dias", n0(dias)); txt("hv-horas", String(horas));
+    txt("hv-blocos", n0(falta)); txt("hv-dias", n0(dias)); txt("hv-horas", String(horas)); txt("hv-dias-u", dias === 1 ? "dia e" : "dias e"); txt("hv-horas-u", horas === 1 ? "hora" : "horas");
     txt("hv-data", ("0" + (quando.getMonth() + 1)).slice(-2) + "/" + quando.getFullYear());
     txt("hv-pct", feito.toFixed(1).replace(".", ",") + "%");
     var pr = $("hv-prog"); if (pr) pr.style.width = Math.min(100, Math.max(0, feito)).toFixed(2) + "%";
