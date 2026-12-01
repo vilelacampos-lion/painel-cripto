@@ -350,7 +350,7 @@
     var d = calcula(), A = d.A, t = d.t;
     document.querySelectorAll("[data-ativo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ativo === st.ativo)); });
     document.querySelectorAll("[data-periodo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.periodo === st.periodo)); });
-    txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);
+    txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); ["lead-curto", "lead-longo"].forEach(function (id, i) { var v = i ? d.vies.longo : d.vies.curto; var e = $(id); if (e) e.dataset.tom = !ok(v) ? "" : v <= -0.33 ? "neg" : v >= 0.33 ? "pos" : "neu"; }); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);
     txt("px-ativo", d.a); txt("px-usd", usd(d.p)); txt("px-brl", brl(d.brl)); txt("usdbrl", ok(base.fx) ? "R$ " + n3(base.fx) : "—");
     txt("v24", pct(d.mk.price_change_percentage_24h_in_currency), tone(d.mk.price_change_percentage_24h_in_currency));
     txt("v7", pct(d.mk.price_change_percentage_7d_in_currency), tone(d.mk.price_change_percentage_7d_in_currency));
@@ -401,6 +401,7 @@
       ["Power Law: valor justo", usd(ci.pl.justo)], ["Distância do valor justo", pct(ci.pl.dist)], ["Posição no corredor", n0(ci.pl.pos) + "%"], ["Power Law: suporte", usd(ci.pl.sup)], ["Power Law: resistência", usd(ci.pl.res)], ["Arco-Íris: linha valia este preço em", ci.arco.dataEq]] : []);
     txt("modelos-nota", BTC ? "Os dois modelos dividem o peso no placar. Power Law de Giovanni Santostasi (suporte e resistência proporcionais aos do Bitbo); preço abaixo do suporte invalidaria o modelo. Arco-Íris com calibração própria. Preço perto do piso dos dois pode ser fundo histórico ou sinal de que os modelos estão perdendo aderência." : "Arco-Íris e Power Law existem só para o BTC.");
     tiles("tiles-dom", [["Agora", ok(ci.dom) ? n1(ci.dom) + "%" : "—"], ["Há 1 semana", ok(ci.domSem) ? n1(ci.domSem) + "%" : "—"], ["Há 1 mês", ok(ci.domMes) ? n1(ci.domMes) + "%" : "—"]]);
+    try { window.dispatchEvent(new CustomEvent("painel:dados", { detail: { mk: base.mk, fx: base.fx, ativo: d.a, preco: d.p, ids: Object.keys(ATIVOS).map(function (k) { return [k, ATIVOS[k].cg]; }) } })); } catch (e) {}
     var erros = base.erros.concat((porAtivo[d.a] || {}).erros || []);
     txt("status", "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) + " (Brasília)." + (erros.length ? " Não carregou: " + erros.join(", ") + "." : ""), erros.length ? "warn" : null);
   }

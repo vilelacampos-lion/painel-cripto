@@ -5,26 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel cripto — leitura de mercado</title>
 <meta name="description" content="Leitura técnica, de derivativos, sentimento e on-chain de BTC, ETH, SOL e XRP, com dados públicos atualizados no seu navegador.">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
+<meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
+<canvas id="rede" aria-hidden="true"></canvas>
+<div class="grade" aria-hidden="true"></div>
+<div class="luz" id="luz" aria-hidden="true"></div>
 <main class="pc">
 
-<header id="topo">
-  <h1>Painel cripto — leitura de mercado</h1>
-  <div class="sel">
-    <div><span class="sel-l">Moeda</span>
+<header id="topo" class="hero" data-tilt-off>
+  <div class="hero-top">
+    <div class="hero-tit">
+      <p class="kicker"><span class="dot"></span>Ao vivo · dados públicos no seu navegador</p>
+      <h1>Painel cripto <span>leitura de mercado</span></h1>
+    </div>
+    <button type="button" class="coin-wrap" id="coin-wrap" aria-label="Moeda de bitcoin em 3D: clique para girar">
+      <span class="coin" id="coin"><span class="face front">₿</span><span class="face back">₿</span></span>
+    </button>
+  </div>
+  <div class="hero-sel">
+    <div class="sel-g"><span class="sel-l">Moeda</span>
       <span class="seg" role="group" aria-label="Moeda"><button type="button" data-ativo="BTC">BTC</button><button type="button" data-ativo="ETH">ETH</button><button type="button" data-ativo="SOL">SOL</button><button type="button" data-ativo="XRP">XRP</button></span>
     </div>
-    <div><span class="sel-l">Período</span>
+    <div class="sel-g sel-dir"><span class="sel-l">Período</span>
       <span class="seg" role="group" aria-label="Período da análise"><button type="button" data-periodo="D">Diário</button><button type="button" data-periodo="W">Semanal</button><button type="button" data-periodo="M">Mensal</button></span>
     </div>
-    <button type="button" class="btn" id="atualizar">Atualizar</button>
   </div>
-  <p class="lead"><b id="lead-nome">—</b>, gráfico <b id="lead-per">—</b>: Viés Curto Prazo <b id="lead-curto">—</b> e Viés Médio/Longo Prazo <b id="lead-longo">—</b>. Leitura combinada: <b id="lead-comb">—</b>.</p>
-  <p class="aviso"><b>Não é recomendação de investimento.</b> Leitura de dados públicos por regras fixas, para estudo. Criptoativos são voláteis e podem perder valor rapidamente; decida com base no seu perfil e, se for o caso, com um profissional.</p>
-  <p class="muted" id="status">Carregando dados…</p>
+  <div class="hero-read">
+    <p class="hero-ativo"><b id="lead-nome">—</b> · gráfico <b id="lead-per">—</b></p>
+    <div class="read-row"><span class="read-l">Viés Curto Prazo</span><b class="pill" id="lead-curto">—</b></div>
+    <div class="read-row"><span class="read-l">Viés Médio/Longo Prazo</span><b class="pill" id="lead-longo">—</b></div>
+    <div class="read-row"><span class="read-l">Leitura combinada</span><b class="pill pill-forte" id="lead-comb">—</b></div>
+  </div>
+  <div class="hero-bot">
+    <p class="muted" id="status">Carregando dados…</p>
+    <button type="button" class="btn btn-at" id="atualizar"><span class="btn-ic" aria-hidden="true">↻</span>Atualizar</button>
+  </div>
 </header>
+<div class="ticker" aria-label="Cotações ao vivo"><div class="ticker-track" id="ticker-track"></div></div>
 
 <section class="grid">
   <div class="card" id="card-preco">
@@ -51,6 +73,7 @@
 </section>
 
 <section class="card" id="combinada">
+  <span class="marca" aria-hidden="true">₿</span>
   <h2>Leitura combinada</h2>
   <div class="verdict" id="comb-lab">—</div>
   <p id="comb-txt">—</p>
@@ -165,10 +188,14 @@
   </details>
 </section>
 
-<footer class="muted">Leitura informativa baseada em regras fixas e dados públicos; não constitui recomendação, oferta ou análise de valores mobiliários.</footer>
+<footer class="rodape">
+  <p><b>Não é recomendação de investimento.</b> Leitura de dados públicos por regras fixas, para estudo. Criptoativos são voláteis e podem perder valor rapidamente; decida com base no seu perfil e, se for o caso, com um profissional.</p>
+  <p>Leitura informativa baseada em regras fixas e dados públicos; não constitui recomendação, oferta ou análise de valores mobiliários.</p>
+</footer>
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
+<script src="fx.js?v=1"></script>
 </body>
 </html>
