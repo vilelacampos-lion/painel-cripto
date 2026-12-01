@@ -316,6 +316,27 @@
       l.textContent = x[0]; v.textContent = x[1]; d.append(l, v); box.appendChild(d);
     });
   }
+  // Gráfico desenhado em movimento: as linhas avançam da esquerda para a direita sempre que o quadro entra na tela
+  var animRaf = 0, grafVisivel = false, chaveG = "", calmoG = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animaGrafico() {
+    var el = $("chart"), a = el && el._anim; if (!a || calmoG) return;
+    cancelAnimationFrame(animRaf);
+    var t0 = performance.now(), dur = 2400;
+    function ease(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+    a.etqs.style("opacity", 0); a.scan.style("opacity", 1);
+    (function quadro(t) {
+      var p = Math.min(1, (t - t0) / dur), e = ease(p), xx = a.x0 + (a.x1 - a.x0) * e;
+      a.clip.attr("width", p >= 1 ? a.w : xx);
+      a.scan.attr("x1", xx).attr("x2", xx).style("opacity", p < 0.92 ? 0.85 : Math.max(0, (1 - p) / 0.08 * 0.85));
+      a.etqs.style("opacity", p < 0.85 ? 0 : (p - 0.85) / 0.15);
+      if (p < 1) animRaf = requestAnimationFrame(quadro);
+    })(t0);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting && !grafVisivel) { grafVisivel = true; animaGrafico(); } else if (!en.isIntersecting) grafVisivel = false; });
+    }, { threshold: 0.35 }).observe(document.getElementById("grafico"));
+  }
   function grafico(d) {
     var el = $("chart"), leg = $("leg"); el.replaceChildren(); leg.replaceChildren();
     var cfg = d.cfg, c = d.s.map(function (r) { return r.c; }), a = smaS(c, cfg.curta), b = smaS(c, cfg.longa), ini = Math.max(0, d.s.length - cfg.max);
@@ -334,16 +355,22 @@
     svg.append("g").attr("transform", "translate(" + m.l + ",0)").call(ay).call(function (g) { g.select(".domain").remove(); g.selectAll("line").style("stroke", "var(--line)"); });
     svg.append("g").attr("transform", "translate(0," + (h - m.b) + ")").call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 110))).tickFormat(function (v) { return st.periodo === "D" ? d3.utcFormat("%m/%y")(v) : d3.utcFormat("%Y")(v); }))
       .call(function (g) { g.selectAll("line,.domain").style("stroke", "var(--ref)"); });
+    var cid = "clip-linhas-" + Date.now();
+    var clipR = svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("x", 0).attr("y", 0).attr("width", w).attr("height", h);
+    var linhas = svg.append("g").attr("class", "linhas").attr("clip-path", "url(#" + cid + ")");
     series.forEach(function (s, i) {
       var ln = d3.line().defined(function (r) { return ok(r[s[0]]) && r[s[0]] > 0; }).x(function (r) { return x(r.dt); }).y(function (r) { return y(r[s[0]]); });
-      svg.append("path").datum(rows).attr("d", ln).style("fill", "none").style("stroke", COR[i]).style("stroke-width", i ? 1.4 : 1.7).style("stroke-dasharray", i === 0 ? null : i === 1 ? "5 3" : "2 3");
+      linhas.append("path").datum(rows).attr("d", ln).style("fill", "none").style("stroke", COR[i]).style("stroke-width", i ? 1.4 : 1.7).style("stroke-dasharray", i === 0 ? null : i === 1 ? "5 3" : "2 3");
     });
     var last = rows[rows.length - 1], tags = [];
     series.forEach(function (s, i) { var v = last[s[0]]; if (ok(v) && v > 0) tags.push({ v: v, y: y(v), cor: CORHEX[i] }); });
     tags.sort(function (p, q) { return p.y - q.y; });
     for (var k = 1; k < tags.length; k++) if (tags[k].y - tags[k - 1].y < 19) tags[k].y = tags[k - 1].y + 19;
+    var etqs = svg.append("g").attr("class", "etqs");
+    var scan = svg.append("line").attr("class", "scan").attr("y1", m.t).attr("y2", h - m.b).style("stroke", "#f7931a").style("stroke-width", 2).style("opacity", 0);
+    el._anim = { clip: clipR, etqs: etqs, scan: scan, x0: m.l, x1: w - m.r, w: w };
     tags.forEach(function (tt) {
-      var g = svg.append("g").attr("transform", "translate(" + (w - m.r + 4) + "," + tt.y + ")");
+      var g = etqs.append("g").attr("transform", "translate(" + (w - m.r + 4) + "," + tt.y + ")");
       g.append("rect").attr("y", -9).attr("width", m.r - 6).attr("height", 18).attr("rx", 3).style("fill", tt.cor);
       g.append("text").attr("x", 6).attr("y", 4).style("fill", tt.cor === "#ffffff" ? "#0a0a0a" : "#fff").style("font-size", "11px").style("font-weight", "600").text("US$ " + px(tt.v));
     });
@@ -473,7 +500,7 @@
       function (td, r) { td.className = "lst"; td.textContent = r.leitura; },
       function (td, r) { td.textContent = r.h; }
     ]);
-    grafico(d);
+    grafico(d); var kG = st.ativo + st.periodo; if (grafVisivel && kG !== chaveG) animaGrafico(); chaveG = kG;
     tabela("t-gat", gatilhos(d), [
       function (td, r) { chip(td, r.tipo, r.tipo === "Alta" ? "good" : r.tipo === "Baixa" ? "bad" : "warn"); },
       function (td, r) { td.textContent = r.g; },
