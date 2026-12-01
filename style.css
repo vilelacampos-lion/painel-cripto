@@ -392,3 +392,4 @@ details ul { padding-left: 1.2em; }
 .hv-barra { position: relative; width: 120px; height: 8px; border-radius: 4px; background: #1f1f1f; border: 1px solid rgba(247,147,26,.35); overflow: hidden; }
 .hv-barra i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(90deg, #f7931a 0 6px, #ffb347 6px 8px); transition: width 1s ease-out; }
 @media (max-width: 900px) { .hv-fim { margin-left: 0; } }
+.hv-fim { margin-left: 0; flex-basis: 100%; padding-left: 18px; }
