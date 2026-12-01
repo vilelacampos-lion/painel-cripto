@@ -1,0 +1,52 @@
+# Prova de autoria contínua: toda segunda-feira completa os carimbos pendentes (ancorando-os na blockchain do Bitcoin)
+# e, na primeira segunda-feira de cada mês, gera um manifesto novo com o hash de cada arquivo e o carimba no OpenTimestamps.
+name: Carimbo de autoria
+on:
+  schedule:
+    - cron: "23 11 * * 1"
+  workflow_dispatch:
+    inputs:
+      novo:
+        description: "Gerar e carimbar um manifesto novo agora"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+jobs:
+  carimbo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar cliente OpenTimestamps
+        run: pip install opentimestamps-client
+      - name: Completar carimbos pendentes
+        run: |
+          for f in autoria/*.ots; do [ -e "$f" ] && (ots upgrade "$f" || true); done
+          rm -f autoria/*.ots.bak
+      - name: Gerar e carimbar manifesto do mês
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.novo || github.event_name == 'schedule' }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%d)" -gt 7 ]; then echo "Fora da primeira semana do mês"; exit 0; fi
+          m="autoria/manifesto-$(date -u +%Y-%m-%d).txt"
+          [ -e "$m" ] && { echo "Manifesto de hoje já existe"; exit 0; }
+          {
+            echo "Painel cripto — prova de autoria e data"
+            echo "Titular: Rafael Vilela (github.com/vilelacampos-lion)"
+            echo "Commit: $(git rev-parse HEAD)"
+            echo "Data (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "SHA-256 de cada arquivo do repositório neste commit:"
+            git ls-files | grep -v '^autoria/' | sort | xargs sha256sum
+          } > "$m"
+          ots stamp "$m"
+      - name: Salvar no repositório
+        run: |
+          git config user.name "carimbo-autoria"
+          git config user.email "actions@users.noreply.github.com"
+          git add autoria
+          git diff --cached --quiet && { echo "Nada a salvar"; exit 0; }
+          git commit -m "Carimbo de autoria $(date -u +%Y-%m-%d)"
+          git push
