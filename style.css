@@ -533,3 +533,4 @@ details ul { padding-left: 1.2em; }
 }
 @media (prefers-reduced-motion: reduce) { #topo.hx .coin, .hx-orbita, .hx-sombra { animation: none !important; } }
 .rodape .direitos { margin-top: 6px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,.12); font-size: 11px; opacity: .85; }
+.rodape .links-rodape { font-size: 13px; } .rodape .links-rodape a { color: var(--btc); font-weight: 600; }

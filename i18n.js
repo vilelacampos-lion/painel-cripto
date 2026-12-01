@@ -174,7 +174,7 @@
     ["ranking", "rank", "ranking"], ["horizonte de semanas", "weeks horizon", "horizonte de semanas"], ["horizonte de 3 anos ou mais", "3+ years horizon", "horizonte de 3 años o más"], ["curto × médio/longo", "short × medium/long", "corto × medio/largo"], ["do mercado total de cripto", "of the total crypto market", "del mercado cripto total"], ["mercado total", "total market", "mercado total"], ["fonte: CoinGecko", "source: CoinGecko", "fuente: CoinGecko"], ["tri", "T", "bill."], ["bi", "B", "mil M"],
     ["Transações deste bloco", "Transactions in this block", "Transacciones de este bloque"], ["anterior", "prev", "anterior"], ["Bloco", "Block", "Bloque"],
     // Rodapé
-    ["Não é recomendação de investimento.", "Not investment advice.", "No es una recomendación de inversión."],
+    ["Não é recomendação de investimento.", "Not investment advice.", "No es una recomendación de inversión."], ["Termos de uso e privacidade", "Terms of use and privacy", "Términos de uso y privacidad"], ["Dados de mercado fornecidos por", "Market data provided by", "Datos de mercado proporcionados por"],
     ["© 2026 Rafael Vilela. Todos os direitos reservados. É proibida a reprodução, total ou parcial, do código, do layout, dos textos e das regras deste painel sem autorização prévia e por escrito (Leis 9.610/98 e 9.609/98).", "© 2026 Rafael Vilela. All rights reserved. Reproduction of this dashboard's code, layout, text or rules, in whole or in part, is prohibited without prior written permission (Brazilian Laws No. 9610/98 and 9609/98).", "© 2026 Rafael Vilela. Todos los derechos reservados. Se prohíbe la reproducción, total o parcial, del código, el diseño, los textos y las reglas de este panel sin autorización previa y por escrito (Leyes brasileñas 9.610/98 y 9.609/98)."],
     ["Leitura de dados públicos por regras fixas, para estudo. Criptoativos são voláteis e podem perder valor rapidamente; decida com base no seu perfil e, se for o caso, com um profissional.", "A reading of public data using fixed rules, for study. Crypto assets are volatile and can lose value quickly; decide based on your own profile and, if needed, with a professional.", "Lectura de datos públicos con reglas fijas, para estudio. Los criptoactivos son volátiles y pueden perder valor rápidamente; decide según tu perfil y, si corresponde, con un profesional."],
     ["Leitura informativa baseada em regras fixas e dados públicos; não constitui recomendação, oferta ou análise de valores mobiliários.", "Informational reading based on fixed rules and public data; it does not constitute a recommendation, offer or securities analysis.", "Lectura informativa basada en reglas fijas y datos públicos; no constituye recomendación, oferta ni análisis de valores."],
@@ -245,6 +245,7 @@
     var bt = document.getElementById("idioma-bt"), op = document.querySelector('#idioma-menu [data-lang="' + l + '"]');
     if (bt && op) { bt.querySelector(".idioma-atual").innerHTML = op.querySelector(".bandeira").outerHTML + "<span>" + op.dataset.curto + "</span>"; }
     document.querySelectorAll("#idioma-menu [data-lang]").forEach(function (b) { b.setAttribute("aria-checked", String(b.dataset.lang === l)); });
+    var lt = document.getElementById("link-termos"); if (lt) lt.href = "termos.html#" + l;
   }
   // Menu de idioma
   var bt = document.getElementById("idioma-bt"), menu = document.getElementById("idioma-menu");
@@ -256,4 +257,6 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { abre(false); bt.focus(); } });
   }
   window.painelIdioma = muda;
+  // Idioma pedido no endereço (?lang=en ou ?lang=es), por exemplo ao voltar da página de termos
+  try { var pl = new URLSearchParams(location.search).get("lang"); if (pl === "en" || pl === "es") muda(pl); } catch (e) {}
 })();

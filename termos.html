@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termos de uso e privacidade — Painel cripto</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root { --btc: #f7931a; --fg: #f4f4f4; --muted: #a3a3a3; --line: rgba(255,255,255,.1); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #050505; color: var(--fg); font: 400 16px/1.7 "Space Grotesk", system-ui, sans-serif; }
+  body { background: radial-gradient(900px 500px at 90% -10%, rgba(247,147,26,.16), transparent 60%), #050505; min-height: 100vh; }
+  main { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+  a { color: var(--btc); }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .voltar { font: 600 13px/1 "JetBrains Mono", monospace; text-decoration: none; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(247,147,26,.4); }
+  .langs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #141414; border: 1px solid var(--line); }
+  .langs button { font: 600 13px/1 "Space Grotesk", sans-serif; color: var(--muted); background: none; border: 0; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: #fff; color: #111; }
+  h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; }
+  .data { color: var(--muted); font: 500 13px/1.4 "JetBrains Mono", monospace; margin: 0 0 32px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h2 span { color: var(--btc); font-family: "JetBrains Mono", monospace; margin-right: 8px; }
+  p, li { color: #dcdcdc; }
+  ul { padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  .destaque { padding: 16px 18px; border-radius: 14px; background: rgba(247,147,26,.1); border: 1px solid rgba(247,147,26,.35); color: #fff; }
+  [data-l] { display: none; }
+  [data-l].on { display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <a class="voltar" href="./" id="voltar">← Painel cripto</a>
+    <div class="langs" role="group" aria-label="Idioma · Language · Idioma">
+      <button type="button" data-set="pt" aria-pressed="true">PT</button><button type="button" data-set="en" aria-pressed="false">EN</button><button type="button" data-set="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <!-- ============================== PORTUGUÊS ============================== -->
+  <article data-l="pt" class="on" lang="pt-BR">
+    <h1>Termos de uso e privacidade</h1>
+    <p class="data">Versão de 01/12/2026</p>
+    <p class="destaque"><b>Em resumo:</b> este site mostra uma leitura informativa de dados públicos de mercado, por regras fixas. Não é recomendação de investimento, não coleta dados pessoais e tem código e conteúdo protegidos por direitos autorais.</p>
+
+    <h2><span>1</span>O que é este site</h2>
+    <p>O Painel cripto organiza indicadores técnicos, de derivativos, de sentimento e on-chain de BTC, ETH, SOL e XRP e os combina em leituras de curto e de médio/longo prazo, sempre pelas mesmas regras, descritas na seção “Como o placar é calculado”. É um projeto pessoal, gratuito, de caráter informativo e educacional.</p>
+
+    <h2><span>2</span>Não é recomendação de investimento</h2>
+    <ul>
+      <li>Nada neste site é recomendação, oferta, solicitação ou análise de valores mobiliários, nem consultoria de investimento personalizada. As leituras não consideram seus objetivos, sua situação financeira ou seu perfil de investidor.</li>
+      <li>Expressões como “zona de acumulação”, “defensivo / venda” ou “compra” descrevem o resultado das regras fixas aplicadas aos dados naquele momento e o comportamento histórico de situações parecidas. Não são orientação para você comprar, vender ou manter qualquer ativo.</li>
+      <li>Criptoativos são voláteis e podem perder valor rapidamente, inclusive a totalidade. Resultados passados não garantem resultados futuros. Toda decisão é exclusivamente sua; se for o caso, procure um profissional habilitado.</li>
+    </ul>
+
+    <h2><span>3</span>Dados, fontes e limitação de responsabilidade</h2>
+    <ul>
+      <li>Os dados vêm de fontes públicas de terceiros e podem conter erros, atrasos, lacunas ou ficar indisponíveis. O site é oferecido “no estado em que se encontra”, sem garantia de exatidão, completude ou disponibilidade.</li>
+      <li>Na medida permitida pela lei, o autor não responde por perdas, danos ou decisões tomadas com base nas informações exibidas.</li>
+      <li>Os dados pertencem aos respectivos provedores e seu uso está sujeito aos termos de cada um. Fontes atuais:
+        <ul>
+          <li>Preços, variações, valor de mercado, ouro (PAX Gold) e topos históricos: dados fornecidos por <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a>.</li>
+          <li>Candles e preço ao vivo: Coinbase Exchange. Preço em USDT para o prêmio Coinbase: OKX. Open interest e funding: Bybit. Par USDT/BRL e histórico semanal e mensal: Binance.</li>
+          <li>Fear &amp; Greed e dominância do BTC: <a href="https://coinmarketcap.com/" target="_blank" rel="noopener">CoinMarketCap</a>.</li>
+          <li>Câmbio comercial (dólar e euro): <a href="https://awesomeapi.com.br/" target="_blank" rel="noopener">AwesomeAPI</a>.</li>
+          <li>Rede Bitcoin, blocos e halving: <a href="https://mempool.space/" target="_blank" rel="noopener">mempool.space</a>.</li>
+          <li>Referências on-chain do BTC: Glassnode, MacroMicro e Maketo, em resumo datado e atualizado semanalmente.</li>
+        </ul>
+      </li>
+      <li>Marcas e nomes citados pertencem aos seus titulares e aparecem apenas para identificar a origem dos dados, sem indicar parceria ou endosso.</li>
+    </ul>
+
+    <h2><span>4</span>Privacidade (LGPD)</h2>
+    <ul>
+      <li>Este site não pede cadastro, não usa cookies, não usa ferramentas de análise de visitantes e não coleta, armazena nem compartilha dados pessoais.</li>
+      <li>Para mostrar os números, o seu próprio navegador consulta diretamente as fontes listadas acima, e as fontes de texto vêm do Google Fonts. Como em qualquer acesso à internet, esses serviços e a hospedagem (GitHub Pages) podem registrar dados técnicos, como o endereço IP, conforme as políticas de privacidade de cada um.</li>
+      <li>A escolha de idioma vale só para a página aberta e não é guardada.</li>
+    </ul>
+
+    <h2><span>5</span>Propriedade intelectual</h2>
+    <ul>
+      <li>© 2026 Rafael Vilela. Todos os direitos reservados. O código-fonte, o layout, o design, os textos, as regras de pontuação e a seleção e organização dos indicadores são protegidos pela Lei nº 9.610/1998 e pela Lei nº 9.609/1998.</li>
+      <li>Nenhuma licença de uso é concedida. É proibido copiar, reproduzir, adaptar, distribuir ou publicar, no todo ou em parte, sem autorização prévia e por escrito. Poder ver ou baixar os arquivos não significa autorização de uso. Os detalhes estão no arquivo <a href="https://github.com/vilelacampos-lion/painel-cripto/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>, e a prova de autoria e data fica registrada em blockchain.</li>
+      <li>Indicadores e modelos de terceiros (como Mayer Multiple, Pi Cycle Top e Power Law) pertencem aos seus criadores e são citados com crédito.</li>
+    </ul>
+
+    <h2><span>6</span>Alterações e lei aplicável</h2>
+    <ul>
+      <li>Estes termos podem ser atualizados a qualquer momento; a versão em vigor é sempre a publicada nesta página, com a data acima.</li>
+      <li>Aplica-se a legislação brasileira. Fica eleito o foro da comarca de Goiânia (GO), ressalvado o direito do consumidor de demandar no foro do seu domicílio.</li>
+      <li>Contato e pedidos de autorização: pelo perfil <a href="https://github.com/vilelacampos-lion" target="_blank" rel="noopener">github.com/vilelacampos-lion</a>.</li>
+    </ul>
+    <p>Ao usar o site, você declara ter lido e concordado com estes termos.</p>
+  </article>
+
+  <!-- ============================== ENGLISH ============================== -->
+  <article data-l="en" lang="en">
+    <h1>Terms of use and privacy</h1>
+    <p class="data">Version of 12/01/2026</p>
+    <p class="destaque"><b>In short:</b> this site shows an informational reading of public market data, using fixed rules. It is not investment advice, it collects no personal data, and its code and content are protected by copyright.</p>
+
+    <h2><span>1</span>What this site is</h2>
+    <p>Painel cripto organizes technical, derivatives, sentiment and on-chain indicators for BTC, ETH, SOL and XRP and combines them into short-term and medium/long-term readings, always using the same rules, described in “How the scoreboard is calculated”. It is a personal, free, informational and educational project.</p>
+
+    <h2><span>2</span>Not investment advice</h2>
+    <ul>
+      <li>Nothing on this site is a recommendation, offer, solicitation, securities analysis or personalized investment advice. The readings do not take into account your goals, financial situation or investor profile.</li>
+      <li>Terms such as “accumulation zone”, “defensive / sell” or “buy” describe the result of fixed rules applied to the data at that moment and how similar situations behaved historically. They are not guidance to buy, sell or hold any asset.</li>
+      <li>Crypto assets are volatile and can lose value quickly, including all of it. Past performance does not guarantee future results. Every decision is yours alone; where appropriate, consult a licensed professional.</li>
+    </ul>
+
+    <h2><span>3</span>Data, sources and limitation of liability</h2>
+    <ul>
+      <li>Data comes from public third-party sources and may contain errors, delays or gaps, or be unavailable. The site is provided “as is”, with no warranty of accuracy, completeness or availability.</li>
+      <li>To the extent permitted by law, the author is not liable for losses, damages or decisions made based on the information shown.</li>
+      <li>Data belongs to its respective providers and its use is subject to each provider's terms. Current sources:
+        <ul>
+          <li>Prices, changes, market cap, gold (PAX Gold) and all-time highs: data provided by <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a>.</li>
+          <li>Candles and live price: Coinbase Exchange. USDT price for the Coinbase premium: OKX. Open interest and funding: Bybit. USDT/BRL pair and weekly and monthly history: Binance.</li>
+          <li>Fear &amp; Greed and BTC dominance: <a href="https://coinmarketcap.com/" target="_blank" rel="noopener">CoinMarketCap</a>.</li>
+          <li>Commercial exchange rates (dollar and euro): <a href="https://awesomeapi.com.br/" target="_blank" rel="noopener">AwesomeAPI</a>.</li>
+          <li>Bitcoin network, blocks and halving: <a href="https://mempool.space/" target="_blank" rel="noopener">mempool.space</a>.</li>
+          <li>BTC on-chain references: Glassnode, MacroMicro and Maketo, in a dated summary updated weekly.</li>
+        </ul>
+      </li>
+      <li>Brands and names mentioned belong to their owners and appear only to identify the data source, without implying partnership or endorsement.</li>
+    </ul>
+
+    <h2><span>4</span>Privacy</h2>
+    <ul>
+      <li>This site requires no sign-up, uses no cookies or visitor analytics, and does not collect, store or share personal data.</li>
+      <li>To display the numbers, your own browser queries the sources listed above directly, and fonts are loaded from Google Fonts. As with any internet access, these services and the host (GitHub Pages) may log technical data such as your IP address under their own privacy policies.</li>
+      <li>Your language choice applies only to the open page and is not stored.</li>
+    </ul>
+
+    <h2><span>5</span>Intellectual property</h2>
+    <ul>
+      <li>© 2026 Rafael Vilela. All rights reserved. The source code, layout, design, text, scoring rules and the selection and arrangement of indicators are protected under Brazilian Laws No. 9610/1998 and 9609/1998.</li>
+      <li>No license is granted. Copying, reproducing, adapting, distributing or publishing, in whole or in part, without prior written permission is prohibited. Being able to view or download the files does not grant any right to use them. See the <a href="https://github.com/vilelacampos-lion/painel-cripto/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> file; proof of authorship and date is recorded on a blockchain.</li>
+      <li>Third-party indicators and models (such as the Mayer Multiple, Pi Cycle Top and Power Law) belong to their creators and are credited.</li>
+    </ul>
+
+    <h2><span>6</span>Changes and governing law</h2>
+    <ul>
+      <li>These terms may be updated at any time; the version in force is always the one published on this page, with the date above.</li>
+      <li>Brazilian law applies. The courts of Goiânia (GO), Brazil, have jurisdiction, without prejudice to a consumer's right to sue where they live.</li>
+      <li>Contact and permission requests: via <a href="https://github.com/vilelacampos-lion" target="_blank" rel="noopener">github.com/vilelacampos-lion</a>.</li>
+    </ul>
+    <p>By using the site, you confirm you have read and agree to these terms. The Portuguese version prevails in case of discrepancy.</p>
+  </article>
+
+  <!-- ============================== ESPAÑOL ============================== -->
+  <article data-l="es" lang="es">
+    <h1>Términos de uso y privacidad</h1>
+    <p class="data">Versión del 01/12/2026</p>
+    <p class="destaque"><b>En resumen:</b> este sitio muestra una lectura informativa de datos públicos de mercado, con reglas fijas. No es una recomendación de inversión, no recopila datos personales y su código y contenido están protegidos por derechos de autor.</p>
+
+    <h2><span>1</span>Qué es este sitio</h2>
+    <p>Painel cripto organiza indicadores técnicos, de derivados, de sentimiento y on-chain de BTC, ETH, SOL y XRP y los combina en lecturas de corto y de medio/largo plazo, siempre con las mismas reglas, descritas en “Cómo se calcula el marcador”. Es un proyecto personal, gratuito, de carácter informativo y educativo.</p>
+
+    <h2><span>2</span>No es una recomendación de inversión</h2>
+    <ul>
+      <li>Nada en este sitio es una recomendación, oferta, solicitud o análisis de valores, ni asesoría de inversión personalizada. Las lecturas no consideran sus objetivos, su situación financiera ni su perfil de inversor.</li>
+      <li>Expresiones como “zona de acumulación”, “defensivo / venta” o “compra” describen el resultado de reglas fijas aplicadas a los datos en ese momento y cómo se comportaron históricamente situaciones parecidas. No son una orientación para comprar, vender o mantener ningún activo.</li>
+      <li>Los criptoactivos son volátiles y pueden perder valor rápidamente, incluso en su totalidad. Los resultados pasados no garantizan resultados futuros. Toda decisión es exclusivamente suya; si corresponde, consulte a un profesional habilitado.</li>
+    </ul>
+
+    <h2><span>3</span>Datos, fuentes y limitación de responsabilidad</h2>
+    <ul>
+      <li>Los datos provienen de fuentes públicas de terceros y pueden contener errores, retrasos o lagunas, o no estar disponibles. El sitio se ofrece “tal cual”, sin garantía de exactitud, integridad ni disponibilidad.</li>
+      <li>En la medida permitida por la ley, el autor no responde por pérdidas, daños o decisiones tomadas con base en la información mostrada.</li>
+      <li>Los datos pertenecen a sus respectivos proveedores y su uso está sujeto a los términos de cada uno. Fuentes actuales:
+        <ul>
+          <li>Precios, variaciones, capitalización, oro (PAX Gold) y máximos históricos: datos proporcionados por <a href="https://www.coingecko.com/" target="_blank" rel="noopener">CoinGecko</a>.</li>
+          <li>Velas y precio en vivo: Coinbase Exchange. Precio en USDT para la prima de Coinbase: OKX. Open interest y funding: Bybit. Par USDT/BRL e histórico semanal y mensual: Binance.</li>
+          <li>Fear &amp; Greed y dominancia de BTC: <a href="https://coinmarketcap.com/" target="_blank" rel="noopener">CoinMarketCap</a>.</li>
+          <li>Tipo de cambio comercial (dólar y euro): <a href="https://awesomeapi.com.br/" target="_blank" rel="noopener">AwesomeAPI</a>.</li>
+          <li>Red Bitcoin, bloques y halving: <a href="https://mempool.space/" target="_blank" rel="noopener">mempool.space</a>.</li>
+          <li>Referencias on-chain de BTC: Glassnode, MacroMicro y Maketo, en un resumen fechado y actualizado semanalmente.</li>
+        </ul>
+      </li>
+      <li>Las marcas y nombres citados pertenecen a sus titulares y aparecen solo para identificar el origen de los datos, sin indicar asociación ni respaldo.</li>
+    </ul>
+
+    <h2><span>4</span>Privacidad</h2>
+    <ul>
+      <li>Este sitio no pide registro, no usa cookies ni herramientas de análisis de visitantes y no recopila, almacena ni comparte datos personales.</li>
+      <li>Para mostrar los números, su propio navegador consulta directamente las fuentes indicadas arriba, y las tipografías se cargan desde Google Fonts. Como en cualquier acceso a internet, esos servicios y el alojamiento (GitHub Pages) pueden registrar datos técnicos, como la dirección IP, según sus propias políticas de privacidad.</li>
+      <li>La elección de idioma vale solo para la página abierta y no se guarda.</li>
+    </ul>
+
+    <h2><span>5</span>Propiedad intelectual</h2>
+    <ul>
+      <li>© 2026 Rafael Vilela. Todos los derechos reservados. El código fuente, el diseño, los textos, las reglas de puntuación y la selección y organización de los indicadores están protegidos por las Leyes brasileñas n.º 9.610/1998 y 9.609/1998.</li>
+      <li>No se concede ninguna licencia de uso. Se prohíbe copiar, reproducir, adaptar, distribuir o publicar, total o parcialmente, sin autorización previa y por escrito. Poder ver o descargar los archivos no implica autorización de uso. Más detalles en el archivo <a href="https://github.com/vilelacampos-lion/painel-cripto/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>; la prueba de autoría y fecha queda registrada en blockchain.</li>
+      <li>Los indicadores y modelos de terceros (como Mayer Multiple, Pi Cycle Top y Power Law) pertenecen a sus creadores y se citan con crédito.</li>
+    </ul>
+
+    <h2><span>6</span>Cambios y ley aplicable</h2>
+    <ul>
+      <li>Estos términos pueden actualizarse en cualquier momento; la versión vigente es siempre la publicada en esta página, con la fecha indicada arriba.</li>
+      <li>Se aplica la legislación brasileña. Son competentes los tribunales de Goiânia (GO), Brasil, sin perjuicio del derecho del consumidor a demandar en su domicilio.</li>
+      <li>Contacto y solicitudes de autorización: a través de <a href="https://github.com/vilelacampos-lion" target="_blank" rel="noopener">github.com/vilelacampos-lion</a>.</li>
+    </ul>
+    <p>Al usar el sitio, usted declara haber leído y aceptado estos términos. En caso de discrepancia, prevalece la versión en portugués.</p>
+  </article>
+
+  <footer>© 2026 Rafael Vilela. Todos os direitos reservados · All rights reserved · Todos los derechos reservados.</footer>
+</main>
+<script>
+(function () {
+  var TIT = { pt: "Termos de uso e privacidade — Painel cripto", en: "Terms of use and privacy — Painel cripto", es: "Términos de uso y privacidad — Painel cripto" };
+  var VOLTA = { pt: "← Painel cripto", en: "← Back to the dashboard", es: "← Volver al panel" };
+  function mostra(l) {
+    if (!TIT[l]) l = "pt";
+    document.querySelectorAll("[data-l]").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-l") === l); });
+    document.querySelectorAll("[data-set]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set") === l)); });
+    document.documentElement.lang = l === "pt" ? "pt-BR" : l; document.title = TIT[l];
+    var v = document.getElementById("voltar"); v.textContent = VOLTA[l]; v.href = "./" + (l === "pt" ? "" : "?lang=" + l);
+    if (location.hash !== "#" + l) history.replaceState(null, "", "#" + l);
+  }
+  document.querySelectorAll("[data-set]").forEach(function (b) { b.addEventListener("click", function () { mostra(b.getAttribute("data-set")); }); });
+  mostra((location.hash || "#pt").slice(1));
+})();
+</script>
+</body>
+</html>
