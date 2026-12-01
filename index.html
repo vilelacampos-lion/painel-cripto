@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
@@ -18,7 +18,29 @@
 <div class="luz" id="luz" aria-hidden="true"></div>
 <main class="pc">
 
-<header id="topo" class="hero" data-tilt-off>
+<header id="topo" class="hero hx" data-tilt-off>
+<svg class="hx-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="mc-aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6bd"/><stop offset=".32" stop-color="#f6a33f"/><stop offset=".68" stop-color="#b25800"/><stop offset="1" stop-color="#ffcf8a"/></linearGradient>
+<radialGradient id="mc-face" cx=".34" cy=".28" r=".92"><stop offset="0" stop-color="#ffd596"/><stop offset=".34" stop-color="#f8a640"/><stop offset=".66" stop-color="#ec8913"/><stop offset="1" stop-color="#b85d00"/></radialGradient>
+<linearGradient id="mc-glifo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#ffe0b3"/></linearGradient>
+<filter id="mc-relevo" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="bl"/>
+<feSpecularLighting in="bl" surfaceScale="5" specularConstant="1.1" specularExponent="26" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="42"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
+<feOffset in="SourceAlpha" dx="2.5" dy="3.5" result="of"/><feGaussianBlur in="of" stdDeviation="2.4" result="ofb"/>
+<feFlood flood-color="#6e3200" flood-opacity=".5"/><feComposite in2="ofb" operator="in" result="sombra"/>
+<feMerge><feMergeNode in="sombra"/><feMergeNode in="SourceGraphic"/><feMergeNode in="spi"/></feMerge>
+</filter>
+<g id="mc-face-g">
+<circle cx="100" cy="100" r="100" fill="url(#mc-aro)"/>
+<circle cx="100" cy="100" r="90" fill="url(#mc-face)"/>
+<g fill="none" stroke="#fff" stroke-opacity=".07" stroke-width=".7"><circle cx="100" cy="100" r="20"/><circle cx="100" cy="100" r="26"/><circle cx="100" cy="100" r="32"/><circle cx="100" cy="100" r="38"/><circle cx="100" cy="100" r="44"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="74"/></g>
+<circle cx="100" cy="100" r="82" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>
+<circle cx="100" cy="100" r="90" fill="none" stroke="#6e3200" stroke-opacity=".35" stroke-width="2"/>
+<g filter="url(#mc-relevo)"><g transform="rotate(14 100 100) translate(-7 0)" fill="none" stroke="url(#mc-glifo)" stroke-width="13" stroke-linejoin="round"><path d="M79 54 V146"/><path d="M72 56 H111 A21.5 21.5 0 0 1 111 99 H72"/><path d="M72 99 H117 A23.5 23.5 0 0 1 117 146 H72"/><path d="M89 40 V56 M107 40 V56 M89 146 V161 M107 146 V161" stroke-linecap="butt"/></g></g>
+</g>
+</defs></svg>
+  <div class="hx-luz" aria-hidden="true"></div>
   <div class="hero-top">
     <div class="hero-tit">
       <p class="kicker"><span class="dot"></span>Ao vivo · dados públicos no seu navegador</p>
@@ -33,25 +55,29 @@
       </div>
     </div>
   </div>
-  <div class="hero-sel">
+  <div class="hero-sel hx-barra">
     <div class="sel-g"><span class="sel-l">Moeda</span>
-      <span class="seg" role="group" aria-label="Moeda"><button type="button" data-ativo="BTC">BTC</button><button type="button" data-ativo="ETH">ETH</button><button type="button" data-ativo="SOL">SOL</button><button type="button" data-ativo="XRP">XRP</button></span>
+      <span class="seg" role="group" aria-label="Moeda"><span class="seg-ind" aria-hidden="true"></span><button type="button" data-ativo="BTC">BTC</button><button type="button" data-ativo="ETH">ETH</button><button type="button" data-ativo="SOL">SOL</button><button type="button" data-ativo="XRP">XRP</button></span>
     </div>
     <div class="sel-g sel-dir"><span class="sel-l">Período</span>
-      <span class="seg" role="group" aria-label="Período da análise"><button type="button" data-periodo="D">Diário</button><button type="button" data-periodo="W">Semanal</button><button type="button" data-periodo="M">Mensal</button></span>
+      <span class="seg" role="group" aria-label="Período da análise"><span class="seg-ind" aria-hidden="true"></span><button type="button" data-periodo="D">Diário</button><button type="button" data-periodo="W">Semanal</button><button type="button" data-periodo="M">Mensal</button></span>
     </div>
   </div>
-  <div class="hero-mid">
-  <div class="hero-read">
-    <p class="hero-ativo"><b id="lead-nome">—</b> · gráfico <b id="lead-per">—</b></p>
-    <div class="read-row"><span class="read-l">Viés Curto Prazo</span><b class="pill" id="lead-curto">—</b></div>
-    <div class="read-row"><span class="read-l">Viés Médio/Longo Prazo</span><b class="pill" id="lead-longo">—</b></div>
-    <div class="read-row"><span class="read-l">Leitura combinada</span><b class="pill pill-forte" id="lead-comb">—</b></div>
-  </div>
-    <div class="orbita" aria-hidden="true"></div>
-    <button type="button" class="coin-wrap" id="coin-wrap" aria-label="Moeda de bitcoin em 3D: clique para girar">
-      <span class="coin" id="coin"><span class="face front">₿</span><span class="face back">₿</span></span>
-    </button>
+  <div class="hx-corpo">
+    <section class="hx-leitura" aria-label="Leitura do momento">
+      <p class="hx-ctx"><b id="lead-nome">—</b><span class="hx-sep" aria-hidden="true"></span><span>gráfico</span> <b id="lead-per">—</b></p>
+      <div class="hx-linha"><div class="hx-rot"><span class="hx-l">Viés Curto Prazo</span><span class="hx-h">horizonte de semanas</span></div><b class="hx-v" id="lead-curto">—</b><span class="hx-med" aria-hidden="true"><i></i></span></div>
+      <div class="hx-linha"><div class="hx-rot"><span class="hx-l">Viés Médio/Longo Prazo</span><span class="hx-h">horizonte de 3 anos ou mais</span></div><b class="hx-v" id="lead-longo">—</b><span class="hx-med" aria-hidden="true"><i></i></span></div>
+      <div class="hx-linha hx-comb"><div class="hx-rot"><span class="hx-l">Leitura combinada</span><span class="hx-h">curto × médio/longo</span></div><b class="hx-v hx-forte" id="lead-comb">—</b></div>
+    </section>
+    <div class="hx-palco">
+      <button type="button" class="coin-wrap" id="coin-wrap" aria-label="Moeda de bitcoin em 3D: clique para girar">
+        <span class="hx-orbita" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="coin" id="coin"><span class="face front"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mc-face-g"/></svg><span class="brilho"></span></span><span class="face back"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mc-face-g"/></svg><span class="brilho"></span></span></span>
+      </button>
+      <span class="hx-sombra" aria-hidden="true"></span>
+      <p class="hx-cot"><span id="hx-ativo">—</span><b id="hx-preco">—</b><b id="hx-var">—</b><span class="hx-h">24h</span></p>
+    </div>
   </div>
   <div class="hero-bot">
     <p class="muted" id="status">Carregando dados…</p>
@@ -217,9 +243,9 @@
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=15"></script>
-<script src="fx.js?v=2"></script>
-<script src="i18n.js?v=6"></script>
+<script src="app.js?v=16"></script>
+<script src="fx.js?v=3"></script>
+<script src="i18n.js?v=7"></script>
 <script src="slot.js?v=3"></script>
 </body>
 </html>

@@ -39,6 +39,16 @@
     document.addEventListener("visibilitychange", function () { if (calmo) return; cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(quadro); });
   }
 
+  // ---------- Seletores: indicador que desliza até a opção ativa ----------
+  function ajustaSeg() {
+    document.querySelectorAll(".seg").forEach(function (sg) {
+      var ind = sg.querySelector(".seg-ind"), at = sg.querySelector('button[aria-pressed="true"]'); if (!ind || !at) return;
+      ind.style.width = at.offsetWidth + "px"; ind.style.transform = "translateX(" + at.offsetLeft + "px)";
+    });
+  }
+  if ("MutationObserver" in window) new MutationObserver(ajustaSeg).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+  addEventListener("resize", ajustaSeg); if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustaSeg); setTimeout(ajustaSeg, 400);
+
   // ---------- Luz que segue o cursor ----------
   var luz = $("luz");
   addEventListener("pointermove", function (e) {
@@ -50,20 +60,22 @@
   // ---------- Moeda 3D ----------
   var wrap = $("coin-wrap"), coin = $("coin"), hero = $("topo");
   if (coin) {
-    for (var k = 0; k < 14; k++) { var e = document.createElement("i"); e.style.transform = "translateZ(" + (-6.5 + k) + "px)"; coin.insertBefore(e, coin.firstChild); }
+    for (var k = 0; k < 25; k++) { var e = document.createElement("i"); e.style.transform = "translateZ(" + (-6.6 + k * 0.55).toFixed(2) + "px)"; coin.insertBefore(e, coin.firstChild); }
     if (hero && fino && !calmo) {
       hero.addEventListener("pointermove", function (ev) {
-        var r = hero.getBoundingClientRect(), dx = (ev.clientX - r.left) / r.width - .5, dy = (ev.clientY - r.top) / r.height - .5;
-        wrap.style.transform = "rotateX(" + (-dy * 28) + "deg) rotateY(" + (dx * 34) + "deg)";
+        var r = hero.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width, fy = (ev.clientY - r.top) / r.height, dx = fx - .5, dy = fy - .5;
+        wrap.style.transform = "rotateX(" + (-dy * 22) + "deg) rotateY(" + (dx * 30) + "deg)";
+        hero.style.setProperty("--hx", (fx * 100).toFixed(1) + "%"); hero.style.setProperty("--hy", (fy * 100).toFixed(1) + "%");
+        coin.style.setProperty("--sx", (30 + dx * 60).toFixed(1) + "%"); coin.style.setProperty("--sy", (24 + dy * 50).toFixed(1) + "%");
       });
-      hero.addEventListener("pointerleave", function () { wrap.style.transform = ""; });
-      wrap.style.transition = "transform .25s ease-out";
+      hero.addEventListener("pointerleave", function () { wrap.style.transform = ""; coin.style.removeProperty("--sx"); coin.style.removeProperty("--sy"); });
+      wrap.style.transition = "transform .45s cubic-bezier(.2,.8,.2,1)";
     }
     wrap.addEventListener("click", function () {
       if (!calmo) { coin.classList.remove("turbo"); void coin.offsetWidth; coin.classList.add("turbo"); }
       chuva();
     });
-    coin.addEventListener("animationend", function (ev) { if (ev.animationName === "turbo") coin.classList.remove("turbo"); });
+    coin.addEventListener("animationend", function (ev) { if (ev.animationName === "turbo" || ev.animationName === "hx-turbo") coin.classList.remove("turbo"); });
   }
   function chuva() {
     if (calmo || !wrap) return;

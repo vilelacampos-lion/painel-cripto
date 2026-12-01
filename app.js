@@ -480,7 +480,9 @@
     ultimo = d; blocos(d); mcap(d);
     document.querySelectorAll("[data-ativo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ativo === st.ativo)); });
     document.querySelectorAll("[data-periodo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.periodo === st.periodo)); });
-    txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); ["lead-curto", "lead-longo"].forEach(function (id, i) { var v = i ? d.vies.longo : d.vies.curto; var e = $(id); if (e) e.dataset.tom = !ok(v) ? "" : v <= -0.33 ? "neg" : v >= 0.33 ? "pos" : "neu"; }); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);
+    txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); ["lead-curto", "lead-longo"].forEach(function (id, i) { var v = i ? d.vies.longo : d.vies.curto; var e = $(id); if (e) { e.dataset.tom = !ok(v) ? "" : v <= -0.33 ? "neg" : v >= 0.33 ? "pos" : "neu"; var ln = e.closest(".hx-linha"); if (ln && ok(v)) ln.style.setProperty("--v", ((Math.max(-1, Math.min(1, v)) + 1) / 2).toFixed(3)); } }); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);
+    var v24 = null; (d.vars.usd || []).forEach(function (q) { if (q[0] === "D") v24 = q[1]; });
+    txt("hx-ativo", d.a); txt("hx-preco", usd(d.p)); txt("hx-var", pct(v24), tone(v24));
     txt("px-ativo", d.a); txt("px-usd", usd(d.p)); txt("px-brl", brl(d.brl)); txt("usdbrl", ok(base.fx) ? "R$ " + n3(base.fx) : "—"); txt("eurusd", ok(base.eurusd) ? "US$ " + n3(base.eurusd) : "—");
     txt("px-eur", ok(d.vars.eur_preco) ? "€ " + px(d.vars.eur_preco) : "—");
     [["var-usd", d.vars.usd], ["var-eur", d.vars.eur], ["var-brl", d.vars.brl]].forEach(function (x) {
