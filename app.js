@@ -407,8 +407,27 @@
       txt("rede-h", "#" + n0(b.height)); txt("rede-hash", curto(b.id));
       txt("rede-min", String(Math.max(0, Math.round((Date.now() / 1000 - b.timestamp) / 60))));
       var bar = $("rede-bar"); if (novo && bar) { bar.classList.remove("pulso"); void bar.offsetWidth; bar.classList.add("pulso"); }
-      blocos(ultimo);
+      blocos(ultimo); halving();
     }).catch(function () { txt("rede-h", "—"); });
+  }
+  // Próximo halving: bloco 1.050.000; tempo pelo intervalo médio recente dos blocos (mempool.space), 10 min se faltar
+  var HALV = 1050000, EPOCA = 210000, tMedio = 600, tMedioEm = 0;
+  function halving() {
+    if (!tip) return;
+    if (Date.now() - tMedioEm > 10 * 60e3) {
+      tMedioEm = Date.now();
+      j("https://mempool.space/api/v1/difficulty-adjustment", true).then(function (d) {
+        if (d && d.timeAvg > 60000 && d.timeAvg < 1800000) { tMedio = d.timeAvg / 1000; halving(); }
+      }).catch(function () {});
+    }
+    var falta = Math.max(0, HALV - tip.height), seg = falta * tMedio;
+    var dias = Math.floor(seg / 86400), horas = Math.floor((seg % 86400) / 3600);
+    var quando = new Date(tip.timestamp * 1000 + seg * 1000);
+    var feito = (EPOCA - falta) / EPOCA * 100;
+    txt("hv-blocos", n0(falta)); txt("hv-dias", n0(dias)); txt("hv-horas", String(horas));
+    txt("hv-data", ("0" + (quando.getMonth() + 1)).slice(-2) + "/" + quando.getFullYear());
+    txt("hv-pct", feito.toFixed(1).replace(".", ",") + "%");
+    var pr = $("hv-prog"); if (pr) pr.style.width = Math.min(100, Math.max(0, feito)).toFixed(2) + "%";
   }
   rede(); setInterval(function () { if (document.visibilityState === "visible") rede(); }, 60e3);
   setInterval(function () { if (tip) txt("rede-min", String(Math.max(0, Math.round((Date.now() / 1000 - tip.timestamp) / 60)))); }, 20e3);

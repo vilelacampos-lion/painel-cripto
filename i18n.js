@@ -170,6 +170,7 @@
     ["Preço e candles da Coinbase. Euro e real pelo câmbio comercial da AwesomeAPI (US$ 1 = ", "Price and candles from Coinbase. Euro and real at AwesomeAPI's commercial rate (US$ 1 = ", "Precio y velas de Coinbase. Euro y real al cambio comercial de AwesomeAPI (US$ 1 = "],
     ["). D = 24 horas, S = 7 dias, M = 30 dias, YTD = desde 31/12.", "). 1D = 24 hours, 1W = 7 days, 1M = 30 days, YTD = since Dec 31.", "). D = 24 horas, S = 7 días, M = 30 días, YTD = desde el 31/12."],
     ["Rede Bitcoin ao vivo", "Bitcoin network live", "Red Bitcoin en vivo"], ["último bloco", "latest block", "último bloque"], ["minerado há", "mined", "minado hace"],
+    ["Próximo halving", "Next halving", "Próximo halving"], ["bloco", "block", "bloque"], ["faltam", "remaining", "faltan"], ["blocos", "blocks", "bloques"], ["dias e", "days and", "días y"], ["horas", "hours", "horas"], ["previsão", "estimate", "previsión"], ["da época concluída", "of the epoch done", "de la época completada"], ["recompensa", "reward", "recompensa"],
     ["Transações deste bloco", "Transactions in this block", "Transacciones de este bloque"], ["anterior", "prev", "anterior"], ["Bloco", "Block", "Bloque"],
     // Rodapé
     ["Não é recomendação de investimento.", "Not investment advice.", "No es una recomendación de inversión."],
