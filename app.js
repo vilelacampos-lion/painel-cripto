@@ -172,14 +172,14 @@
       oz: oz, ozAth: ozAth, ozData: ok(oz) ? br(oz > +bo.oz ? hoje : bo.data) : "", ozDd: ok(ozAth) ? (oz / ozAth - 1) * 100 : null, eqUsd: ok(ozAth) ? ozAth * ouro : null, eqAlta: ok(ozAth) ? (ozAth / oz - 1) * 100 : null,
       dom: dom.atual, domOntem: dom.ontem, domSem: dom.semana, domMes: dom.mes, dom3m: dom.tres_meses, dom3mData: dom.tres_meses_data ? br(dom.tres_meses_data) : "", dom3mFonte: dom.tres_meses_fonte || "" };
   }
-  // Variações 4h, dia, semana, mês e no ano em US$, € e R$ (euro e real pelo câmbio histórico da AwesomeAPI)
+  // Variações dia, semana, mês e no ano em US$, € e R$ (euro e real pelo câmbio histórico da AwesomeAPI)
   function antes(serie, ts) { var v = null; for (var i = 0; i < serie.length && serie[i][0] <= ts; i++) v = serie[i][1]; return v; }
   function variacoes(p, o, dia) {
     var agora = Date.now(), h = o.horas || [], fxB = base.fx, fxE = ok(base.eurusd) ? 1 / base.eurusd : null;
     function diaEm(iso) { var v = null; for (var i = 0; i < dia.length && dia[i].data <= iso; i++) v = dia[i].c; return v; }
     function isoMenos(n) { return new Date(agora - n * 864e5).toISOString().slice(0, 10); }
     var fimAno = (new Date().getUTCFullYear() - 1) + "-12-31", tsAno = Date.parse(fimAno + "T23:59:59Z");
-    var janelas = [["4h", antes(h, agora - 4 * 3600e3), agora - 4 * 3600e3, true], ["D", antes(h, agora - 24 * 3600e3), agora - 24 * 3600e3], ["S", diaEm(isoMenos(7)), agora - 7 * 864e5],
+    var janelas = [["D", antes(h, agora - 24 * 3600e3), agora - 24 * 3600e3], ["S", diaEm(isoMenos(7)), agora - 7 * 864e5],
       ["M", diaEm(isoMenos(30)), agora - 30 * 864e5], ["YTD", diaEm(fimAno), tsAno]];
     function moeda(fxAgora, serieFx, inv) {
       return janelas.map(function (j) {

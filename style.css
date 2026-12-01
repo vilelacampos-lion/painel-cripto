@@ -363,3 +363,4 @@ details ul { padding-left: 1.2em; }
 .argola.a1 { left: calc(50% - 27px); } .argola.a2 { left: calc(50% - 5px); }
 @media (max-width: 1100px) { .grid-topo { grid-template-columns: 1fr 1fr; } .vars { flex-wrap: wrap; } }
 @media (max-width: 700px) { .grid-topo { grid-template-columns: 1fr; } }
+.var { padding: 4px 9px; font-size: 12px; }
