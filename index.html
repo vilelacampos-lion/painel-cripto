@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel cripto — leitura de mercado</title>
 <meta name="description" content="Leitura técnica, de derivativos, sentimento e on-chain de BTC, ETH, SOL e XRP, com dados públicos atualizados no seu navegador.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main class="pc">
@@ -27,7 +27,7 @@
 </header>
 
 <section class="grid">
-  <div class="card">
+  <div class="card" id="card-preco">
     <h3>Preço do <span id="px-ativo">—</span></h3>
     <div class="big" id="px-usd">—</div>
     <div class="big" id="px-brl">—</div>
@@ -78,9 +78,14 @@
     <p class="note" id="ouro-nota">—</p>
   </div>
   <div class="card">
-    <h3>Ciclo: Mayer Multiple e Arco-Íris</h3>
+    <h3>Ciclo: Mayer, média de 2 anos e Pi Cycle</h3>
     <div class="tiles" id="tiles-ciclo"></div>
     <p class="note" id="ciclo-nota">—</p>
+  </div>
+  <div class="card">
+    <h3>Modelos de longo prazo: Arco-Íris e Power Law</h3>
+    <div class="tiles" id="tiles-modelos"></div>
+    <p class="note" id="modelos-nota">—</p>
   </div>
   <div class="card">
     <h3>Dominância do BTC</h3>
@@ -138,7 +143,8 @@
       <li><b>Demanda nos EUA:</b> prêmio da Coinbase sobre a OKX. Acima de +0,02%: +1; abaixo de −0,02%: −1; entre os dois: 0.</li>
       <li><b>Sentimento (contrário):</b> Fear &amp; Greed do CoinMarketCap (leitura diária). 20 ou menos: +1; 80 ou mais: −1; entre os dois: 0.</li>
       <li><b>Valuation on-chain (só BTC):</b> MVRV abaixo de 1: +1; STH-MVRV abaixo de 0,9: +0,5; STH-MVRV acima de 1,3: −0,5; MVRV acima de 2,5: −1; demais: 0. Usa o preço ao vivo e custos on-chain de uma referência datada.</li>
-      <li><b>Ciclo (Mayer e Arco-Íris):</b> média de duas notas. Mayer Multiple (preço ÷ média simples de 200 dias): +1 abaixo de 0,8; +0,5 abaixo de 1; 0 até 1,5; −0,5 até 2,4; −1 acima. Arco-Íris (só BTC): +1 em “Liquidação total” e “Compra”; +0,5 em “Acumular”; 0 em “Ainda barato” e “HODL”; −0,5 em “Isso é uma bolha?” e “FOMO aumentando”; −1 em “Venda” e “Bolha máxima”.</li>
+      <li><b>Ciclo (médias e modelos):</b> média das notas disponíveis. Mayer Multiple (preço ÷ média de 200 dias): +1 abaixo de 0,8; +0,5 abaixo de 1; 0 até 1,5; −0,5 até 2,4; −1 acima. Só BTC: média de 2 anos (+1 abaixo dela; 0 na metade de baixo do canal até 5×; −0,5 na metade de cima; −1 acima de 5×); modelos de longo prazo, média de Arco-Íris e Power Law (Arco-Íris: +1 em “Liquidação total” e “Compra”, +0,5 em “Acumular”, 0 em “Ainda barato” e “HODL”, −0,5 em “Isso é uma bolha?” e “FOMO aumentando”, −1 em “Venda” e “Bolha máxima”; Power Law pela posição no corredor: +1 abaixo de 20%, +0,5 até 40%, 0 até 60%, −0,5 até 80%, −1 acima); Pi Cycle só entra perto do sinal de topo (−0,5 acima de 0,9; −1 acionado).</li>
+      <li><b>Power Law:</b> valor justo = 1,0117×10⁻¹⁷ × (dias desde 03/01/2009)^5,82 (Giovanni Santostasi); suporte em 0,355× e resistência em 3,61× o valor justo, as razões do Bitbo. Posição no corredor em escala logarítmica.</li>
       <li><b>Arco-Íris:</b> linha de tendência log10(preço) = 2,6521 × ln(dias desde 09/01/2009) − 18,163, com 9 faixas de 0,15 em log10 ao redor dela. Calibração própria, parecida com a do Blockchain Center, cujos parâmetros não são publicados.</li>
       <li><b>Viés Curto Prazo</b> é a média dos blocos de curto prazo com dado; <b>Viés Médio/Longo Prazo</b> é a média de sentimento, valuation on-chain e ciclo (sem on-chain fora do BTC). A <b>leitura combinada</b> cruza os dois. Faixas: até −0,33 negativo; entre −0,33 e +0,33 neutro; acima de +0,33 positivo. No médio/longo prazo, a partir de +0,5: descontado; abaixo de 0: esticado.</li>
       <li><b>Médias:</b> histórico semanal e mensal da Binance (até nov/2026) e candles diários ao vivo da Coinbase; a semana começa na segunda (UTC). As EMAs partem da média simples dos primeiros candles. O candle em formação entra com o preço atual.</li>
@@ -163,6 +169,6 @@
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

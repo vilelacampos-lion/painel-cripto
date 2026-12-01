@@ -1,12 +1,10 @@
 :root {
-  --bg: #141414; --panel: #1f1f1f; --line: #333; --fg: #ececec; --muted: #9a9a9a;
-  --ok: #5fbf6a; --bad: #e57373; --warn: #e0a83a; --ref: #555;
-  --c0: #4c8df6; --c1: #e8743b; --c2: #3fae8c;
+  --bg: #0a0a0a; --panel: #141414; --line: #2a2a2a; --fg: #ffffff; --muted: #a6a6a6;
+  --ok: #3ccf8e; --bad: #ff5c5c; --warn: #ffd166; --ref: #555;
+  --btc: #f7931a; --btc-escuro: #b35f00;
+  --c0: #f7931a; --c1: #ffffff; --c2: #8c8c8c;
   --serif: "Iowan Old Style", "Georgia", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-@media (prefers-color-scheme: light) {
-  :root { --bg: #f7f6f3; --panel: #fff; --line: #e2e0da; --fg: #1d1d1b; --muted: #6b6b66; --ref: #bbb; --ok: #2e8b3d; --bad: #c0392b; --warn: #b7791f; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.45; }
@@ -66,3 +64,38 @@ details ul { padding-left: 1.2em; }
 .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.35); max-width: 280px; }
 .tip span { display: block; color: var(--muted); }
 footer { text-align: center; }
+
+/* Tema Bitcoin: laranja, branco e preto */
+a { color: var(--btc); }
+#topo { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(120deg, #f7931a 0%, #ff9f2e 58%, #e07f0c 100%); color: #0a0a0a; border-radius: 20px; padding: 28px 28px 30px; box-shadow: 0 18px 40px -22px rgba(247,147,26,.65); }
+#topo::before { content: "₿"; position: absolute; z-index: -1; right: -16px; top: -70px; font: 700 300px/1 var(--sans); color: rgba(255,255,255,.22); transform: rotate(14deg); pointer-events: none; }
+#topo::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, #0a0a0a 0 22px, #fff 22px 44px); }
+#topo h1 { color: #0a0a0a; font-weight: 600; }
+#topo .muted, #topo .sel-l { color: rgba(10,10,10,.75); }
+#topo .lead b { background: #0a0a0a; color: #fff; padding: 0 6px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#topo .aviso { border-color: #0a0a0a; background: rgba(255,255,255,.35); color: #0a0a0a; }
+#topo .seg { border-color: #0a0a0a; }
+#topo .seg button { background: #0a0a0a; color: #fff; border-right-color: #333; }
+#topo .seg button[aria-pressed="true"] { background: #fff; color: #0a0a0a; }
+#topo .btn { background: #fff; color: #0a0a0a; border-color: #0a0a0a; font-weight: 600; }
+#topo .warn { color: #7a2a00; }
+.card { border: 1px solid #262626; border-top: 3px solid var(--btc); border-radius: 16px; }
+.grid-w .card:nth-child(odd) { border-top-color: #fff; }
+.grid-w .card:nth-child(odd) h3 { color: #fff; }
+h2 { display: flex; align-items: center; gap: 10px; }
+h2::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--btc); transform: rotate(45deg); border-radius: 2px; }
+h3 { color: var(--btc); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+#card-preco { background: #fff; color: #0a0a0a; border: 0; border-top: 6px solid var(--btc); box-shadow: 10px 10px 0 -2px var(--btc); --muted: #555; --ok: #0e8a52; --bad: #d12f35; }
+#card-preco h3 { color: var(--btc-escuro); }
+#card-preco #px-brl { color: var(--btc-escuro); }
+#combinada { position: relative; overflow: hidden; background: linear-gradient(90deg, var(--btc) 0 10px, #0f0f0f 10px); border: 1px solid var(--btc); padding-left: 28px; }
+#combinada::after { content: "₿"; position: absolute; right: 18px; bottom: -46px; font: 700 160px/1 var(--sans); color: rgba(247,147,26,.12); pointer-events: none; }
+#combinada .verdict { color: var(--btc); }
+.tile { background: #0d0d0d; border: 1px solid #232323; border-radius: 10px; padding: 9px 11px; }
+th { color: var(--btc); text-transform: uppercase; letter-spacing: .05em; font-size: 11px; }
+tbody tr:hover td { background: rgba(247,147,26,.06); }
+.lv:hover { background: rgba(247,147,26,.08); }
+.lv-now { color: var(--btc); border-color: var(--btc); }
+summary { color: var(--btc); }
+.tip { border-color: var(--btc); }
+button:focus-visible { outline-color: #fff; }
