@@ -183,7 +183,7 @@
       ["M", diaEm(isoMenos(30)), agora - 30 * 864e5], ["YTD", diaEm(fimAno), tsAno]];
     function moeda(fxAgora, serieFx, inv) {
       return janelas.map(function (j) {
-        var pu = j[1], fx = j[3] ? fxAgora : antes(serieFx, j[2]);
+        var pu = j[1], fx = !serieFx ? 1 : j[3] ? fxAgora : antes(serieFx, j[2]);
         if (serieFx && !j[3] && fx != null && inv) fx = 1 / fx;
         if (!ok(pu) || !ok(p) || (serieFx && !ok(fx))) return [j[0], null];
         var agoraM = p * (serieFx ? fxAgora : 1), antesM = pu * (serieFx ? fx : 1);
