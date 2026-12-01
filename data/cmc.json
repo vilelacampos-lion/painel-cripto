@@ -2,5 +2,16 @@
  "fonte": "CoinMarketCap",
  "atualizado": "2026-12-01T02:24:21Z",
  "referente": "2026-12-01",
- "fear_greed": {"atual": 10, "rotulo": "Medo extremo", "ontem": 10, "semana": 9, "mes": 36}
+ "fear_greed": {
+  "atual": 10,
+  "rotulo": "Medo extremo",
+  "ontem": 10,
+  "semana": 9,
+  "mes": 36
+ },
+ "dominancia_btc": {
+  "atual": 58.6,
+  "semana": 58.9,
+  "mes": 59.8
+ }
 }

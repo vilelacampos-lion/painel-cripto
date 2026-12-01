@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel cripto — leitura de mercado</title>
 <meta name="description" content="Leitura técnica, de derivativos, sentimento e on-chain de BTC, ETH, SOL e XRP, com dados públicos atualizados no seu navegador.">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main class="pc">
@@ -21,7 +21,7 @@
     </div>
     <button type="button" class="btn" id="atualizar">Atualizar</button>
   </div>
-  <p class="lead"><b id="lead-nome">—</b>, gráfico <b id="lead-per">—</b>: Viés Curto Prazo <b id="lead-curto">—</b> e Viés Médio/Longo Prazo <b id="lead-longo">—</b>.</p>
+  <p class="lead"><b id="lead-nome">—</b>, gráfico <b id="lead-per">—</b>: Viés Curto Prazo <b id="lead-curto">—</b> e Viés Médio/Longo Prazo <b id="lead-longo">—</b>. Leitura combinada: <b id="lead-comb">—</b>.</p>
   <p class="aviso"><b>Não é recomendação de investimento.</b> Leitura de dados públicos por regras fixas, para estudo. Criptoativos são voláteis e podem perder valor rapidamente; decida com base no seu perfil e, se for o caso, com um profissional.</p>
   <p class="muted" id="status">Carregando dados…</p>
 </header>
@@ -50,6 +50,13 @@
   </div>
 </section>
 
+<section class="card" id="combinada">
+  <h2>Leitura combinada</h2>
+  <div class="verdict" id="comb-lab">—</div>
+  <p id="comb-txt">—</p>
+  <p class="note">Cruza o Viés Curto Prazo (tendência, semanas) com o Viés Médio/Longo Prazo (valor, 3 anos ou mais) e descreve o padrão histórico de cada combinação. Não é recomendação de compra ou venda.</p>
+</section>
+
 <section class="card" id="placar">
   <h2>Placar por bloco</h2>
   <div class="tw"><table>
@@ -57,6 +64,29 @@
     <tbody id="t-placar"></tbody>
   </table></div>
   <p class="note">Os dois blocos técnicos seguem o período escolhido. Bloco sem dado para a moeda fica fora da média. Regras em “Como o placar é calculado”.</p>
+</section>
+
+<section class="grid-w" id="ciclo">
+  <div class="card">
+    <h3>Topo histórico: quanto falta</h3>
+    <div class="tiles" id="tiles-ath"></div>
+    <p class="note">Topos intradiários do CoinGecko. Em reais o topo é outro, porque o dólar também varia.</p>
+  </div>
+  <div class="card">
+    <h3>Ouro e BTC medido em ouro (US$)</h3>
+    <div class="tiles" id="tiles-ouro"></div>
+    <p class="note" id="ouro-nota">—</p>
+  </div>
+  <div class="card">
+    <h3>Ciclo: Mayer Multiple e Arco-Íris</h3>
+    <div class="tiles" id="tiles-ciclo"></div>
+    <p class="note" id="ciclo-nota">—</p>
+  </div>
+  <div class="card">
+    <h3>Dominância do BTC</h3>
+    <div class="tiles" id="tiles-dom"></div>
+    <p class="note">Participação do BTC no valor de mercado total (CoinMarketCap, leitura diária). Subindo, costuma indicar fuga para o BTC; caindo, apetite maior por risco. Não entra no placar.</p>
+  </div>
 </section>
 
 <section class="card" id="grafico">
@@ -108,7 +138,9 @@
       <li><b>Demanda nos EUA:</b> prêmio da Coinbase sobre a OKX. Acima de +0,02%: +1; abaixo de −0,02%: −1; entre os dois: 0.</li>
       <li><b>Sentimento (contrário):</b> Fear &amp; Greed do CoinMarketCap (leitura diária). 20 ou menos: +1; 80 ou mais: −1; entre os dois: 0.</li>
       <li><b>Valuation on-chain (só BTC):</b> MVRV abaixo de 1: +1; STH-MVRV abaixo de 0,9: +0,5; STH-MVRV acima de 1,3: −0,5; MVRV acima de 2,5: −1; demais: 0. Usa o preço ao vivo e custos on-chain de uma referência datada.</li>
-      <li><b>Viés Curto Prazo</b> é a média dos blocos com dado; <b>Viés Médio/Longo Prazo</b> é a média de sentimento e valuation on-chain (só sentimento fora do BTC, quando aparece como inconclusivo). Faixas: até −0,33 negativo; entre −0,33 e +0,33 neutro; acima de +0,33 positivo. No médio/longo prazo, a partir de +0,5: descontado; abaixo de 0: esticado.</li>
+      <li><b>Ciclo (Mayer e Arco-Íris):</b> média de duas notas. Mayer Multiple (preço ÷ média simples de 200 dias): +1 abaixo de 0,8; +0,5 abaixo de 1; 0 até 1,5; −0,5 até 2,4; −1 acima. Arco-Íris (só BTC): +1 em “Liquidação total” e “Compra”; +0,5 em “Acumular”; 0 em “Ainda barato” e “HODL”; −0,5 em “Isso é uma bolha?” e “FOMO aumentando”; −1 em “Venda” e “Bolha máxima”.</li>
+      <li><b>Arco-Íris:</b> linha de tendência log10(preço) = 2,6521 × ln(dias desde 09/01/2009) − 18,163, com 9 faixas de 0,15 em log10 ao redor dela. Calibração própria, parecida com a do Blockchain Center, cujos parâmetros não são publicados.</li>
+      <li><b>Viés Curto Prazo</b> é a média dos blocos de curto prazo com dado; <b>Viés Médio/Longo Prazo</b> é a média de sentimento, valuation on-chain e ciclo (sem on-chain fora do BTC). A <b>leitura combinada</b> cruza os dois. Faixas: até −0,33 negativo; entre −0,33 e +0,33 neutro; acima de +0,33 positivo. No médio/longo prazo, a partir de +0,5: descontado; abaixo de 0: esticado.</li>
       <li><b>Médias:</b> histórico semanal e mensal da Binance (até nov/2026) e candles diários ao vivo da Coinbase; a semana começa na segunda (UTC). As EMAs partem da média simples dos primeiros candles. O candle em formação entra com o preço atual.</li>
     </ul>
   </details>
@@ -116,9 +148,9 @@
     <summary>Fontes</summary>
     <ul>
       <li>Coinbase Exchange: preço e candles diários. OKX: preço em USDT para o prêmio Coinbase.</li>
-      <li>CoinGecko: variações de 24 horas, 7 e 30 dias.</li>
+      <li>CoinGecko: variações de 24 horas, 7 e 30 dias, preço do ouro (PAX Gold) e topos históricos (cópia de 01/12/2026; o site passa a usar o preço atual se ele superar o topo).</li>
       <li>Bybit: open interest e funding dos perpétuos.</li>
-      <li>CoinMarketCap: índice Fear &amp; Greed, copiado uma vez por dia para o site.</li>
+      <li>CoinMarketCap: índice Fear &amp; Greed e dominância do BTC, copiados uma vez por dia para o site.</li>
       <li>AwesomeAPI: dólar comercial em reais.</li>
       <li>Binance: histórico semanal e mensal (cópia de 30/11/2026).</li>
       <li>On-chain do BTC (Realized Price, custos de holders, oferta): Glassnode, MacroMicro e Maketo, em referência datada e atualizada semanalmente.</li>
@@ -131,6 +163,6 @@
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

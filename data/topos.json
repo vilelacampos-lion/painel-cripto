@@ -1,0 +1,10 @@
+{"fonte": "CoinGecko (topos em US$ e R$, intradiários) e Binance PAXG/BTC (BTC em ouro)", "atualizado": "2026-12-01",
+ "ath": {
+  "BTC": {"usd": 126080, "usd_data": "2025-10-06", "brl": 685780, "brl_data": "2025-07-13"},
+  "ETH": {"usd": 4946.05, "usd_data": "2025-08-24", "brl": 26931, "brl_data": "2021-11-08"},
+  "SOL": {"usd": 293.31, "usd_data": "2025-01-19", "brl": 1791.29, "brl_data": "2025-01-19"},
+  "XRP": {"usd": 3.65, "usd_data": "2025-07-17", "brl": 20.48, "brl_data": "2025-01-16"},
+  "OURO": {"usd": 5619.09, "usd_data": "2026-01-28", "nome": "PAX Gold (1 PAXG = 1 onça troy de ouro)"}
+ },
+ "btc_ouro": {"oz": 40.87, "data": "2024-12-17", "nota": "Mínima de 0,02447 PAXG/BTC na Binance = 40,87 onças por BTC"}
+}

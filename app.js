@@ -30,7 +30,7 @@
   var COR = ["var(--c0)", "var(--c1)", "var(--c2)"], CORHEX = ["#4c8df6", "#e8743b", "#3fae8c"];
 
   var st = (function () { var m = (location.hash || "").match(/^#(BTC|ETH|SOL|XRP)-(D|W|M)$/); return { ativo: m ? m[1] : "BTC", periodo: m ? m[2] : "D" }; })();
-  var base = { hist: [], ref: null, mk: {}, fng: null, fx: null, erros: [] };
+  var base = { hist: [], ref: null, topos: null, mk: {}, fng: null, fx: null, erros: [] };
   var porAtivo = {};
 
   // ---------- Busca ----------
@@ -49,11 +49,11 @@
   function carregaBase(primeira) {
     var ids = Object.keys(ATIVOS).map(function (k) { return ATIVOS[k].cg; }).join(",");
     var reqs = [
-      j("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + ids + "&price_change_percentage=24h,7d,30d", true),
+      j("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + ids + ",pax-gold&price_change_percentage=24h,7d,30d", true),
       j("data/cmc.json", true),
       j("https://economia.awesomeapi.com.br/json/last/USD-BRL", true)
     ];
-    if (primeira) reqs.push(j("data/hist.json"), j("data/ref.json"));
+    if (primeira) reqs.push(j("data/hist.json"), j("data/ref.json"), j("data/topos.json"));
     return Promise.allSettled(reqs).then(function (r) {
       base.erros = [];
       if (r[0].status === "fulfilled") { base.mk = {}; r[0].value.forEach(function (m) { base.mk[m.id] = m; }); } else base.erros.push("CoinGecko");
@@ -62,6 +62,7 @@
       if (primeira) {
         if (r[3].status === "fulfilled") base.hist = expandeHist(r[3].value); else base.erros.push("histórico");
         if (r[4].status === "fulfilled") base.ref = r[4].value; else base.erros.push("referência on-chain");
+        if (r[5].status === "fulfilled") base.topos = r[5].value; else base.erros.push("topos históricos");
       }
     });
   }
@@ -130,8 +131,32 @@
 
     var dados = { a: a, A: A, cfg: cfg, p: p, s: s, t: t, o: o, mk: mk, px7: px7, prem: prem, fg: fg, fgLab: fgLab, fgMes: fgMes, fgData: fgData, v: v,
       ytd: ok(fimAno) ? (p / fimAno - 1) * 100 : null, brl: ok(base.fx) && ok(p) ? p * base.fx : null };
+    dados.ci = ciclo(a, p, dados.brl, dia);
     dados.placar = placar(dados); dados.vies = vies(dados.placar);
     return dados;
+  }
+  // Arco-Íris: log10(preço) = 2,6521 × ln(dias desde 09/01/2009) − 18,163; 9 faixas de 0,15 em log10
+  var ARCO = [[-Infinity, -0.20, "Liquidação total"], [-0.20, -0.05, "Compra"], [-0.05, 0.10, "Acumular"], [0.10, 0.25, "Ainda barato"], [0.25, 0.40, "HODL"],
+    [0.40, 0.55, "Isso é uma bolha?"], [0.55, 0.70, "FOMO aumentando"], [0.70, 0.85, "Venda"], [0.85, Infinity, "Bolha máxima"]];
+  function arco(p) {
+    var n = (Date.now() - Date.UTC(2009, 0, 9)) / 864e5, centro = Math.pow(10, 2.6521 * Math.log(n) - 18.163), r = Math.log10(p / centro), i = 0;
+    while (i < ARCO.length - 1 && r >= ARCO[i][1]) i++;
+    var deq = new Date(Date.UTC(2009, 0, 9) + Math.exp((Math.log10(p) + 18.163) / 2.6521) * 864e5);
+    return { idx: i + 1, faixa: ARCO[i][2], centro: centro, pos: (p / centro - 1) * 100, hi: isFinite(ARCO[i][1]) ? centro * Math.pow(10, ARCO[i][1]) : null,
+      dataEq: ("0" + (deq.getUTCMonth() + 1)).slice(-2) + "/" + deq.getUTCFullYear(), nota: i <= 1 ? 1 : i === 2 ? 0.5 : i <= 4 ? 0 : i <= 6 ? -0.5 : -1 };
+  }
+  function br(iso) { return iso ? iso.split("-").reverse().join("/") : ""; }
+  function ciclo(a, p, pBrl, dia) {
+    var T = base.topos || {}, ath = (T.ath || {})[a] || {}, au = (T.ath || {}).OURO || {}, bo = T.btc_ouro || {}, hoje = new Date().toISOString().slice(0, 10);
+    var sm = sma(dia.map(function (r) { return r.c; }), 200), m = ok(sm) && ok(p) ? p / sm : null;
+    function topo(v, d, at) { v = +v; if (!ok(v) || !ok(at)) return null; if (at > v) { v = at; d = hoje; } return { v: v, d: br(d), dd: (at / v - 1) * 100, falta: v - at, alta: (v / at - 1) * 100 }; }
+    var ouro = (base.mk["pax-gold"] || {}).current_price, oz = a === "BTC" && ok(ouro) ? p / ouro : null, ozAth = ok(oz) && ok(+bo.oz) ? Math.max(+bo.oz, oz) : null;
+    var dom = base.fng && base.fng.dominancia_btc ? base.fng.dominancia_btc : {};
+    return { sma200: sm, mayer: m, mayerZona: m == null ? null : m < 0.8 ? "historicamente barato" : m < 1 ? "abaixo da média de 200 dias" : m < 1.5 ? "neutro" : m < 2.4 ? "aquecido" : "sobreaquecido",
+      mayerNota: m == null ? null : m < 0.8 ? 1 : m < 1 ? 0.5 : m < 1.5 ? 0 : m < 2.4 ? -0.5 : -1,
+      arco: a === "BTC" && ok(p) ? arco(p) : null, usd: topo(ath.usd, ath.usd_data, p), brl: topo(ath.brl, ath.brl_data, pBrl), ouro: ouro, ouroTopo: topo(au.usd, au.usd_data, ouro),
+      oz: oz, ozAth: ozAth, ozData: ok(oz) ? br(oz > +bo.oz ? hoje : bo.data) : "", ozDd: ok(ozAth) ? (oz / ozAth - 1) * 100 : null, eqUsd: ok(ozAth) ? ozAth * ouro : null, eqAlta: ok(ozAth) ? (ozAth / oz - 1) * 100 : null,
+      dom: dom.atual, domSem: dom.semana, domMes: dom.mes };
   }
   function itens(a) { return a.filter(Boolean).map(function (x) { return "• " + x; }).join("\n"); }
   function placar(d) {
@@ -157,14 +182,25 @@
     var m = d.v.mvrv, sm = d.v.sth;
     rows.push({ bloco: "Valuation on-chain", sinal: ok(m) ? (m < 1 ? 1 : m > 2.5 ? -1 : sm < 0.9 ? 0.5 : sm > 1.3 ? -0.5 : 0) : null, h: ml,
       leitura: ok(m) ? itens(["MVRV " + dc(m, 2), "STH-MVRV " + dc(sm, 2), "LTH-MVRV " + dc(d.v.lth, 2)]) : d.a === "BTC" ? "Sem dado" : "MVRV acompanhado só para o BTC; fora da média" });
+    var ci = d.ci, notas = [ci.mayerNota, ci.arco ? ci.arco.nota : null].filter(function (x) { return x != null; });
+    rows.push({ bloco: "Ciclo (Mayer e Arco-Íris)", sinal: notas.length ? r2(d3.mean(notas)) : null, h: "Médio/longo prazo",
+      leitura: notas.length ? itens([ok(ci.mayer) ? "Mayer Multiple " + dc(ci.mayer, 2) + " (" + ci.mayerZona + ")" : null,
+        ci.arco ? "Arco-Íris: faixa “" + ci.arco.faixa + "” (" + ci.arco.idx + " de 9), " + dc(Math.abs(ci.arco.pos), 0) + "% " + (ci.arco.pos < 0 ? "abaixo" : "acima") + " da linha de tendência" : "Arco-Íris calculado só para o BTC"]) : "Sem dado" });
     return rows;
   }
   function vies(rows) {
-    var okr = rows.filter(function (r) { return r.sinal != null; }), lg = okr.filter(function (r) { return /longo/.test(r.h); });
-    var c = okr.length ? d3.mean(okr, function (r) { return r.sinal; }) : null, l = lg.length ? d3.mean(lg, function (r) { return r.sinal; }) : null;
-    return { curto: c, n: okr.length, curtoLab: c == null ? "sem dado" : c <= -0.33 ? "negativo" : c >= 0.33 ? "positivo" : "neutro",
+    var okr = rows.filter(function (r) { return r.sinal != null; }), lg = okr.filter(function (r) { return /longo/.test(r.h); }), cr = okr.filter(function (r) { return /Curto/.test(r.h); });
+    var c = cr.length ? d3.mean(cr, function (r) { return r.sinal; }) : null, l = lg.length ? d3.mean(lg, function (r) { return r.sinal; }) : null;
+    var cv = c == null ? null : c <= -0.33 ? -1 : c >= 0.33 ? 1 : 0, lv = l == null || lg.length < 2 ? null : l >= 0.5 ? 1 : l >= 0 ? 0 : -1;
+    var comb = lv == null ? ["Sem leitura de valor confiável", "Só a tendência de curto prazo tem base aqui."]
+      : lv === 1 ? (cv === 1 ? ["Tendência e preço a favor", "Combinação que, historicamente, antecedeu os melhores retornos de longo prazo."]
+        : cv === 0 ? ["Preço descontado, tendência indefinida", "Historicamente, fase de acumulação; a tendência de curto prazo ainda não confirma virada."]
+        : ["Preço descontado, tendência ainda negativa", "Historicamente, fase de acumulação gradual, com risco de novas quedas no curto prazo."])
+      : lv === 0 ? (cv === 1 ? ["Tendência a favor, preço justo", "Sem desconto relevante; a tendência de curto prazo é positiva."] : cv === 0 ? ["Sem vantagem clara de momento", "Nem desconto relevante nem tendência definida."] : ["Tendência negativa, preço justo", "Sem desconto relevante e com tendência de curto prazo negativa."])
+      : (cv === 1 ? ["Tendência a favor, preço esticado", "Historicamente, risco de correção elevado."] : ["Preço esticado sem tendência a favor", "Historicamente, combinação desfavorável."]);
+    return { curto: c, n: cr.length, comb: comb[0], combTxt: comb[1], curtoLab: c == null ? "sem dado" : c <= -0.33 ? "negativo" : c >= 0.33 ? "positivo" : "neutro",
       longo: l, longoLab: l == null ? "sem dado" : lg.length < 2 ? "inconclusivo, só sentimento" : l >= 0.5 ? "descontado" : l >= 0 ? "neutro" : "esticado",
-      longoBase: lg.length > 1 ? "sentimento e valuation on-chain" : "sentimento (sem on-chain para esta moeda)" };
+      longoBase: lg.map(function (r) { return /^Ciclo/.test(r.bloco) ? "ciclo" : /^Sentimento/.test(r.bloco) ? "sentimento" : "valuation on-chain"; }).join(", ").replace(/, ([^,]*)$/, " e $1") };
   }
   function gatilhos(d) {
     var p = d.p, t = d.t, out = [];
@@ -177,6 +213,8 @@
     add("Baixa", "Preço abaixo da média simples de " + t.rl, t.sml, ok(t.sml) ? p < t.sml : null);
     if (d.a === "BTC") add("Baixa", "Preço abaixo do fechamento de 30/06/2026 (fundo do ano)", refv("jun_close"), p < refv("jun_close"));
     add("Oportunidade", "RSI 14 (" + d.cfg.nome + ") abaixo de 30", null, ok(t.rsi) ? t.rsi < 30 : null);
+    add("Oportunidade", "Mayer Multiple abaixo de 0,8", ok(d.ci.sma200) ? d.ci.sma200 * 0.8 : null, ok(d.ci.mayer) ? d.ci.mayer < 0.8 : null);
+    if (d.ci.arco) add("Oportunidade", "Arco-Íris nas faixas “Compra” ou “Liquidação total”", d.ci.arco.centro * Math.pow(10, -0.05), d.ci.arco.idx <= 2);
     if (d.a === "BTC") {
       add("Oportunidade", "MVRV abaixo de 1 (preço abaixo do Realized Price)", refv("rp"), ok(d.v.mvrv) ? d.v.mvrv < 1 : null);
       add("Oportunidade", "Preço abaixo do custo dos holders de longo prazo", refv("lth_rp"), p < refv("lth_rp"));
@@ -187,7 +225,11 @@
     var t = d.t, out = [], f = "Calculado: Binance (histórico) e Coinbase (ao vivo)";
     [["Média simples de " + t.rc, t.smc], ["EMA de " + t.rc, t.emc], ["Média simples de " + t.rl, t.sml], ["EMA de " + t.rl, t.eml], ["Mínima de " + t.rj, t.min], ["Máxima de " + t.rj, t.max]]
       .forEach(function (x) { if (ok(x[1])) out.push({ nivel: x[0], preco: x[1], fonte: f, nota: "" }); });
-    if (d.a === "BTC" && base.ref) base.ref.rows.filter(function (r) { return r.grupo === "nivel" && r.valor != null; }).forEach(function (r) { out.push({ nivel: r.rotulo, preco: +r.valor, fonte: r.fonte + " (" + r.data.split("-").reverse().join("/") + ")", nota: r.nota || "" }); });
+    var fora = ["ema200w", "ma200w", "ema300w", "ma300w", "liq_long_1w", "liq_short_1w", "liq_long_deep"], ci = d.ci;
+    if (ci.usd) out.push({ nivel: "Topo histórico", preco: ci.usd.v, fonte: "CoinGecko (" + ci.usd.d + ")", nota: "" });
+    if (ok(ci.sma200) && d.cfg !== PER.D) out.push({ nivel: "Média simples de 200 dias", preco: ci.sma200, fonte: f, nota: "Base do Mayer Multiple" });
+    if (ci.arco) { out.push({ nivel: "Arco-Íris: linha de tendência", preco: ci.arco.centro, fonte: "Regressão logarítmica do painel", nota: "" }); if (ok(ci.arco.hi)) out.push({ nivel: "Arco-Íris: topo da faixa “" + ci.arco.faixa + "”", preco: ci.arco.hi, fonte: "Regressão logarítmica do painel", nota: "" }); }
+    if (d.a === "BTC" && base.ref) base.ref.rows.filter(function (r) { return r.grupo === "nivel" && r.valor != null && fora.indexOf(r.id) < 0; }).forEach(function (r) { out.push({ nivel: r.rotulo, preco: +r.valor, fonte: r.fonte + " (" + r.data.split("-").reverse().join("/") + ")", nota: r.nota || "" }); });
     out.forEach(function (x) { x.dist = (x.preco / d.p - 1) * 100; });
     return out.sort(function (x, y) { return y.preco - x.preco; });
   }
@@ -287,7 +329,7 @@
     var d = calcula(), A = d.A, t = d.t;
     document.querySelectorAll("[data-ativo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ativo === st.ativo)); });
     document.querySelectorAll("[data-periodo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.periodo === st.periodo)); });
-    txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab);
+    txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);
     txt("px-ativo", d.a); txt("px-usd", usd(d.p)); txt("px-brl", brl(d.brl)); txt("usdbrl", ok(base.fx) ? "R$ " + n3(base.fx) : "—");
     txt("v24", pct(d.mk.price_change_percentage_24h_in_currency), tone(d.mk.price_change_percentage_24h_in_currency));
     txt("v7", pct(d.mk.price_change_percentage_7d_in_currency), tone(d.mk.price_change_percentage_7d_in_currency));
@@ -320,7 +362,20 @@
       tiles("tiles-onc", [["MVRV (preço ÷ Realized Price)", dc(d.v.mvrv, 2)], ["STH-MVRV (holders curtos)", dc(d.v.sth, 2)], ["LTH-MVRV (holders longos)", dc(d.v.lth, 2)],
         ["Distância do Realized Price", pct(d.v.drp)], ["Oferta parada há mais de 1 ano", ok(refv("hodl_1y")) ? n1(refv("hodl_1y")) + "%" : "—"], ["Oferta em prejuízo", ok(refv("supply_loss")) ? n0(refv("supply_loss")) + "%" : "—"]]);
       txt("onc-nota", "Custos on-chain da referência de " + base.ref.atualizado.split("-").reverse().join("/") + ", atualizada semanalmente; os MVRV usam o preço ao vivo.");
-    } else { tiles("tiles-onc", []); txt("onc-nota", "MVRV e custos on-chain acompanhados só para o BTC. Para esta moeda, o Viés Médio/Longo Prazo conta só o sentimento."); }
+    } else { tiles("tiles-onc", []); txt("onc-nota", "MVRV e custos on-chain acompanhados só para o BTC. Para esta moeda, o Viés Médio/Longo Prazo usa sentimento e Mayer Multiple."); }
+    var ci = d.ci, BTC = d.a === "BTC";
+    tiles("tiles-ath", [["Topo em US$" + (ci.usd ? " (" + ci.usd.d + ")" : ""), ci.usd ? usd(ci.usd.v) : "—"], ["Distância do topo em US$", ci.usd ? pct(ci.usd.dd) : "—"],
+      ["Falta até o topo em US$", ci.usd ? usd(ci.usd.falta) : "—"], ["Alta necessária em US$", ci.usd ? pct(ci.usd.alta) : "—"],
+      ["Topo em R$" + (ci.brl ? " (" + ci.brl.d + ")" : ""), ci.brl ? brl(ci.brl.v) : "—"], ["Distância do topo em R$", ci.brl ? pct(ci.brl.dd) : "—"],
+      ["Falta até o topo em R$", ci.brl ? brl(ci.brl.falta) : "—"], ["Alta necessária em R$", ci.brl ? pct(ci.brl.alta) : "—"]]);
+    tiles("tiles-ouro", (BTC ? [["BTC em onças de ouro", ok(ci.oz) ? n2(ci.oz) + " oz" : "—"], ["Recorde em ouro (" + ci.ozData + ")", ok(ci.ozAth) ? n2(ci.ozAth) + " oz" : "—"],
+      ["Distância do recorde em ouro", pct(ci.ozDd)], ["BTC no recorde em ouro, ao ouro de hoje", usd(ci.eqUsd)], ["Alta necessária para isso", pct(ci.eqAlta)]] : [])
+      .concat([["Ouro, 1 onça (PAXG)", usd(ci.ouro)], ["Topo do ouro" + (ci.ouroTopo ? " (" + ci.ouroTopo.d + ")" : ""), ci.ouroTopo ? usd(ci.ouroTopo.v) : "—"], ["Ouro: distância do topo", ci.ouroTopo ? pct(ci.ouroTopo.dd) : "—"]]));
+    txt("ouro-nota", BTC ? "Ouro pelo PAX Gold (1 PAXG = 1 onça troy), em dólar. “BTC no recorde em ouro” é quanto o BTC valeria se voltasse a comprar as mesmas onças do recorde, com o ouro no preço de hoje." : "A relação com o ouro é acompanhada só para o BTC; o ouro aparece como referência.");
+    tiles("tiles-ciclo", [["Mayer Multiple", ok(ci.mayer) ? n2(ci.mayer) : "—"], ["Zona do Mayer", ci.mayerZona || "—"], ["Média simples de 200 dias", usd(ci.sma200)]]
+      .concat(ci.arco ? [["Arco-Íris: faixa", ci.arco.faixa], ["Distância da linha de tendência", pct(ci.arco.pos)], ["Linha de tendência hoje", usd(ci.arco.centro)], ["Faixa atual vai até", usd(ci.arco.hi)], ["Linha valia este preço em", ci.arco.dataEq]] : []));
+    txt("ciclo-nota", BTC ? "Mayer: abaixo de 0,8 historicamente barato; acima de 2,4 sobreaquecido. Arco-Íris com calibração própria (regressão logarítmica desde 2009, 9 faixas); preço abaixo de todas as faixas pode indicar fundo histórico ou que o modelo perdeu aderência." : "Mayer: abaixo de 0,8 historicamente barato; acima de 2,4 sobreaquecido. O Arco-Íris existe só para o BTC.");
+    tiles("tiles-dom", [["Agora", ok(ci.dom) ? n1(ci.dom) + "%" : "—"], ["Há 1 semana", ok(ci.domSem) ? n1(ci.domSem) + "%" : "—"], ["Há 1 mês", ok(ci.domMes) ? n1(ci.domMes) + "%" : "—"]]);
     var erros = base.erros.concat((porAtivo[d.a] || {}).erros || []);
     txt("status", "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) + " (Brasília)." + (erros.length ? " Não carregou: " + erros.join(", ") + "." : ""), erros.length ? "warn" : null);
   }
