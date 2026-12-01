@@ -372,8 +372,50 @@
     });
     if (!feito) agora();
   }
+  // ---------- Blocos encadeados: hash de cada cartão leva o hash do anterior ----------
+  var ultimo = null, tip = null;
+  function fnv(str, seed) { var h = seed >>> 0; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ("0000000" + h.toString(16)).slice(-8); }
+  function hash(str) { return fnv(str, 2166136261) + fnv(str, 3735928559); }
+  function curto(hx) { return hx ? hx.slice(0, 6) + "…" + hx.slice(-6) : "—"; }
+  function blocos(d) {
+    if (!d) return;
+    var prev = tip ? tip.id : "0".repeat(64), conteudo = [
+      [d.a, d.p, (d.vars || {}).eur_preco, d.brl].join("|"),
+      [d.vies.curtoLab, d.vies.curto, d.cfg.nome].join("|"),
+      [d.vies.longoLab, d.vies.longo, d.vies.comb].join("|")];
+    conteudo.forEach(function (c, i) {
+      var hx = hash(prev + "|" + c), el = $("h" + (i + 1)), card = el && el.closest(".bloco");
+      txt("p" + (i + 1), curto(prev));
+      if (el && el.dataset.hx !== hx) { el.dataset.hx = hx; el.textContent = curto(hx); if (card) { card.classList.remove("minerado"); void card.offsetWidth; card.classList.add("minerado"); } }
+      prev = hx;
+    });
+    [["tx-curto", /Curto/], ["tx-longo", /longo/]].forEach(function (x) {
+      var box = $(x[0]); if (!box) return; box.replaceChildren();
+      d.placar.filter(function (r) { return x[1].test(r.h); }).forEach(function (r) {
+        var c = document.createElement("span"), n = document.createElement("span"), v = document.createElement("b");
+        c.className = "txi"; n.textContent = r.bloco;
+        v.textContent = r.sinal == null ? "—" : (r.sinal > 0 ? "+" : r.sinal < 0 ? "−" : "") + String(Math.abs(r.sinal)).replace(".", ",");
+        if (r.sinal) v.className = r.sinal > 0 ? "good" : "bad";
+        c.append(n, v); box.appendChild(c);
+      });
+    });
+  }
+  function rede() {
+    return j("https://mempool.space/api/v1/blocks", true).then(function (l) {
+      if (!Array.isArray(l) || !l.length) return;
+      var b = l[0], novo = !tip || tip.height !== b.height; tip = b;
+      txt("rede-h", "#" + n0(b.height)); txt("rede-hash", curto(b.id));
+      txt("rede-min", String(Math.max(0, Math.round((Date.now() / 1000 - b.timestamp) / 60))));
+      var bar = $("rede-bar"); if (novo && bar) { bar.classList.remove("pulso"); void bar.offsetWidth; bar.classList.add("pulso"); }
+      blocos(ultimo);
+    }).catch(function () { txt("rede-h", "—"); });
+  }
+  rede(); setInterval(function () { if (document.visibilityState === "visible") rede(); }, 60e3);
+  setInterval(function () { if (tip) txt("rede-min", String(Math.max(0, Math.round((Date.now() / 1000 - tip.timestamp) / 60)))); }, 20e3);
+
   function desenha() {
     var d = calcula(), A = d.A, t = d.t;
+    ultimo = d; blocos(d);
     document.querySelectorAll("[data-ativo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ativo === st.ativo)); });
     document.querySelectorAll("[data-periodo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.periodo === st.periodo)); });
     txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); ["lead-curto", "lead-longo"].forEach(function (id, i) { var v = i ? d.vies.longo : d.vies.curto; var e = $(id); if (e) e.dataset.tom = !ok(v) ? "" : v <= -0.33 ? "neg" : v >= 0.33 ? "pos" : "neu"; }); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);

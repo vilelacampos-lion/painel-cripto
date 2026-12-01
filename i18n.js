@@ -169,6 +169,8 @@
     ["Os dados ao vivo são buscados pelo seu próprio navegador, direto nas fontes; o Fear & Greed e a referência on-chain vêm de arquivos do próprio site, atualizados automaticamente. Nenhum dado seu é coletado.", "Live data is fetched by your own browser, directly from the sources; Fear & Greed and the on-chain reference come from the site's own files, updated automatically. None of your data is collected.", "Los datos en vivo los busca tu propio navegador, directo en las fuentes; el Fear & Greed y la referencia on-chain vienen de archivos del propio sitio, actualizados automáticamente. No se recopila ningún dato tuyo."],
     ["Preço e candles da Coinbase. Euro e real pelo câmbio comercial da AwesomeAPI (US$ 1 = ", "Price and candles from Coinbase. Euro and real at AwesomeAPI's commercial rate (US$ 1 = ", "Precio y velas de Coinbase. Euro y real al cambio comercial de AwesomeAPI (US$ 1 = "],
     ["). 4h usa o câmbio de agora; D = 24 horas, S = 7 dias, M = 30 dias, YTD = desde 31/12.", "). 4h uses the current rate; 1D = 24 hours, 1W = 7 days, 1M = 30 days, YTD = since Dec 31.", "). 4h usa el cambio actual; D = 24 horas, S = 7 días, M = 30 días, YTD = desde el 31/12."],
+    ["Rede Bitcoin ao vivo", "Bitcoin network live", "Red Bitcoin en vivo"], ["último bloco", "latest block", "último bloque"], ["minerado há", "mined", "minado hace"],
+    ["Transações deste bloco", "Transactions in this block", "Transacciones de este bloque"], ["anterior", "prev", "anterior"], ["Bloco", "Block", "Bloque"],
     // Rodapé
     ["Não é recomendação de investimento.", "Not investment advice.", "No es una recomendación de inversión."],
     ["Leitura de dados públicos por regras fixas, para estudo. Criptoativos são voláteis e podem perder valor rapidamente; decida com base no seu perfil e, se for o caso, com um profissional.", "A reading of public data using fixed rules, for study. Crypto assets are volatile and can lose value quickly; decide based on your own profile and, if needed, with a professional.", "Lectura de datos públicos con reglas fijas, para estudio. Los criptoactivos son volátiles y pueden perder valor rápidamente; decide según tu perfil y, si corresponde, con un profesional."],
@@ -182,7 +184,7 @@
     ["abaixo", "below", "por debajo"], ["acima", "above", "por encima"]
   ];
   // Só quando o texto inteiro do nó for exatamente isto (rótulos das variações)
-  var EXATO = { D: ["1D", "D"], S: ["1W", "S"], M: ["1M", "M"] };
+  var EXATO = { D: ["1D", "D"], S: ["1W", "S"], M: ["1M", "M"], min: ["min ago", "min"] };
   var IDX = { pt: 0, en: 1, es: 2 }, lang = "pt", busy = false;
   var origem = new WeakMap(), cache = { en: new Map(), es: new Map() };
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }

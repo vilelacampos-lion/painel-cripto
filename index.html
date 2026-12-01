@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
@@ -60,24 +60,32 @@
 </header>
 <div class="ticker" aria-label="Cotações ao vivo"><div class="ticker-track" id="ticker-track"></div></div>
 
+<div class="rede" id="rede-bar" aria-live="polite"><span class="rede-dot"></span><b>Rede Bitcoin ao vivo</b><span class="rede-sep">·</span><span>último bloco</span> <b class="rede-h" id="rede-h">—</b><span class="rede-sep">·</span><span>minerado há</span> <b id="rede-min">—</b> <span>min</span><span class="rede-sep">·</span><code id="rede-hash">—</code></div>
 <section class="grid grid-topo">
-  <div class="card" id="card-preco">
+  <div class="card bloco" id="card-preco">
+    <div class="blk-head"><span class="blk-n">Bloco 1</span><span class="blk-h"><code id="h1">—</code></span><span class="blk-prev"><i>anterior</i> <code id="p1">—</code></span></div>
     <h3>Preço do <span id="px-ativo">—</span></h3>
     <div class="cot"><span class="moeda-tag">USD</span><div class="big" id="px-usd">—</div><div class="vars" id="var-usd"></div></div>
     <div class="cot"><span class="moeda-tag">EUR</span><div class="big" id="px-eur">—</div><div class="vars" id="var-eur"></div></div>
     <div class="cot"><span class="moeda-tag">BRL</span><div class="big" id="px-brl">—</div><div class="vars" id="var-brl"></div></div>
     <p class="note">Preço e candles da Coinbase. Euro e real pelo câmbio comercial da AwesomeAPI (US$ 1 = <b id="usdbrl">—</b>; € 1 = <b id="eurusd">—</b>). 4h usa o câmbio de agora; D = 24 horas, S = 7 dias, M = 30 dias, YTD = desde 31/12.</p>
+    <span class="elo" aria-hidden="true"><i class="trilho"></i><i class="argola a1"></i><i class="argola a2"></i><b></b><b></b><b></b></span>
   </div>
-  <div class="card" id="card-curto">
+  <div class="card bloco" id="card-curto">
+    <div class="blk-head"><span class="blk-n">Bloco 2</span><span class="blk-h"><code id="h2">—</code></span><span class="blk-prev"><i>anterior</i> <code id="p2">—</code></span></div>
     <h3>Viés Curto Prazo</h3>
     <div class="verdict" id="curto-lab">—</div>
     <svg class="gauge" id="g-curto" role="img" aria-label="Viés Curto Prazo de −1 a +1"></svg>
+    <div class="tx"><span class="tx-t">Transações deste bloco</span><div class="tx-l" id="tx-curto"></div></div>
     <p class="muted">Média de <span id="n-blocos">—</span> blocos, gráfico <span id="curto-per">—</span>: <b id="curto-val">—</b> (−1 negativo, +1 positivo). Horizonte de semanas.</p>
+    <span class="elo" aria-hidden="true"><i class="trilho"></i><i class="argola a1"></i><i class="argola a2"></i><b></b><b></b><b></b></span>
   </div>
-  <div class="card" id="card-longo">
+  <div class="card bloco" id="card-longo">
+    <div class="blk-head"><span class="blk-n">Bloco 3</span><span class="blk-h"><code id="h3">—</code></span><span class="blk-prev"><i>anterior</i> <code id="p3">—</code></span></div>
     <h3>Viés Médio/Longo Prazo</h3>
     <div class="verdict" id="longo-lab">—</div>
     <svg class="gauge" id="g-longo" role="img" aria-label="Viés Médio/Longo Prazo de −1 a +1"></svg>
+    <div class="tx"><span class="tx-t">Transações deste bloco</span><div class="tx-l" id="tx-longo"></div></div>
     <p class="muted">Média de <span id="longo-base">—</span>: <b id="longo-val">—</b>. Horizonte de 3 anos ou mais.</p>
   </div>
 </section>
@@ -206,8 +214,8 @@
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 <script src="fx.js?v=1"></script>
-<script src="i18n.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
 </body>
 </html>
