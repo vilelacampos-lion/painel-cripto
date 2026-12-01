@@ -49,7 +49,8 @@
   }).observe(base, { childList: true, characterData: true, subtree: true });
 
   // Rolagem: depois de andar mais de 5 linhas (para cima ou para baixo), gira de novo os números visíveis quando a rolagem para
-  var pos = new WeakMap(), acum = 0, espera = 0;
+  var pos = new WeakMap(), acum = 0, espera = 0, se = document.scrollingElement || document.documentElement;
+  pos.set(se, se.scrollTop);
   function visiveis() {
     var s = new Set(), H = innerHeight, W = innerWidth; coleta(base, s);
     s.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < H && r.right > 0 && r.left < W && r.width > 0) gira(el, true); });
