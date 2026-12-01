@@ -107,7 +107,15 @@
       var v = m.price_change_percentage_24h_in_currency != null ? m.price_change_percentage_24h_in_currency : m.price_change_percentage_24h;
       itens.push('<span class="tk"><b>' + p[0] + "</b>US$ " + px(m.current_price) + (v != null ? ' <span class="' + (v >= 0 ? "good" : "bad") + '">' + (v >= 0 ? "▲ +" : "▼ −") + L.format(Math.abs(v)) + "%</span>" : "") + "</span>");
     });
-    if (d.fx) itens.push('<span class="tk"><b>USD/BRL</b>R$ ' + d.fx.toFixed(3).replace(".", ",") + "</span>");
+    function par(nome, q) {
+      if (!q || !isFinite(q.v)) return;
+      var v = q.p;
+      itens.push('<span class="tk"><b>' + nome + "</b>R$ " + q.v.toFixed(3).replace(".", ",") + (isFinite(v) ? ' <span class="' + (v >= 0 ? "good" : "bad") + '">' + (v >= 0 ? "▲ +" : "▼ −") + L.format(Math.abs(v)) + "%</span>" : "") + "</span>");
+    }
+    var pr = d.pares || {};
+    if (pr.usd) par("USD/BRL", pr.usd); else if (d.fx) par("USD/BRL", { v: d.fx });
+    par("USDT/BRL", d.usdt);
+    par("EUR/BRL", pr.eur);
     var tr = $("ticker-track");
     if (tr && itens.length) tr.innerHTML = itens.join("") + itens.join("");
     if (bt) bt.classList.remove("girando");

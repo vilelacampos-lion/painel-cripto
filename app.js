@@ -51,14 +51,16 @@
     var reqs = [
       j("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=" + ids + ",pax-gold&price_change_percentage=24h,7d,30d", true),
       j("data/cmc.json", true),
-      j("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-USD", true)
+      j("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-USD,EUR-BRL", true)
     ];
     if (primeira) reqs.push(j("data/hist.json"), j("data/ref.json"), j("data/topos.json"), j("https://economia.awesomeapi.com.br/json/daily/USD-BRL/360", true), j("https://economia.awesomeapi.com.br/json/daily/EUR-USD/360", true));
+    var iUsdt = reqs.push(j("https://api.binance.com/api/v3/ticker/24hr?symbol=USDTBRL", true)) - 1;
     return Promise.allSettled(reqs).then(function (r) {
       base.erros = [];
+      base.usdt = r[iUsdt].status === "fulfilled" && r[iUsdt].value.lastPrice ? { v: +r[iUsdt].value.lastPrice, p: +r[iUsdt].value.priceChangePercent } : null;
       if (r[0].status === "fulfilled") { base.mk = {}; r[0].value.forEach(function (m) { base.mk[m.id] = m; }); } else base.erros.push("CoinGecko");
       if (r[1].status === "fulfilled" && r[1].value.fear_greed) base.fng = r[1].value; else base.erros.push("Fear & Greed (CoinMarketCap)");
-      if (r[2].status === "fulfilled") { base.fx = +r[2].value.USDBRL.bid; base.eurusd = r[2].value.EURUSD ? +r[2].value.EURUSD.bid : null; } else base.erros.push("dólar");
+      if (r[2].status === "fulfilled") { base.fx = +r[2].value.USDBRL.bid; base.eurusd = r[2].value.EURUSD ? +r[2].value.EURUSD.bid : null; var q = r[2].value; base.pares = { usd: { v: +q.USDBRL.bid, p: +q.USDBRL.pctChange }, eur: q.EURBRL ? { v: +q.EURBRL.bid, p: +q.EURBRL.pctChange } : null }; } else base.erros.push("dólar");
       if (primeira) {
         if (r[3].status === "fulfilled") base.hist = expandeHist(r[3].value); else base.erros.push("histórico");
         if (r[4].status === "fulfilled") base.ref = r[4].value; else base.erros.push("referência on-chain");
@@ -502,7 +504,7 @@
       rf.textContent = x[3]; t.append(l, v, a, rf); dbox.appendChild(t);
     });
     txt("dom-3m-fonte", ci.dom3mFonte ? "Há 3 meses: " + ci.dom3mFonte + "." : "");
-    try { window.dispatchEvent(new CustomEvent("painel:dados", { detail: { mk: base.mk, fx: base.fx, ativo: d.a, preco: d.p, ids: Object.keys(ATIVOS).map(function (k) { return [k, ATIVOS[k].cg]; }) } })); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent("painel:dados", { detail: { mk: base.mk, fx: base.fx, pares: base.pares, usdt: base.usdt, ativo: d.a, preco: d.p, ids: Object.keys(ATIVOS).map(function (k) { return [k, ATIVOS[k].cg]; }) } })); } catch (e) {}
     var erros = base.erros.concat((porAtivo[d.a] || {}).erros || []);
     txt("status", "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) + " (Brasília)." + (erros.length ? " Não carregou: " + erros.join(", ") + "." : ""), erros.length ? "warn" : null);
   }
