@@ -7,7 +7,17 @@
   "rotulo": "Medo extremo",
   "ontem": 2,
   "semana": 9,
-  "mes": 31
+  "mes": 31,
+  "max_ano": {
+   "valor": 82,
+   "rotulo": "Ganância extrema",
+   "data": "2026-08-26"
+  },
+  "min_ano": {
+   "valor": 2,
+   "rotulo": "Medo extremo",
+   "data": "2026-12-04"
+  }
  },
  "dominancia_btc": {
   "atual": 54.0,

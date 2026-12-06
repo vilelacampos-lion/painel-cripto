@@ -587,3 +587,16 @@ details ul { padding-left: 1.2em; }
 .lq-cruza li.good { border-left-color: #3ccf8e; } .lq-cruza li.bad { border-left-color: #ff5c5c; } .lq-cruza li.warn { border-left-color: #f7931a; }
 @media (max-width: 1000px) { .lq-corpo { grid-template-columns: 1fr; } .lq-cruza li { grid-template-columns: 1fr; gap: 4px; } }
 @media (max-width: 640px) { #lq-cv { height: 360px; } .lq-filtros { flex-direction: column; align-items: flex-start; } .lq-seg { flex-wrap: wrap; } }
+
+/* Fear & Greed */
+.fg-linha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.fg-card { display: flex; flex-direction: column; gap: 10px; }
+.fg-gauge svg { display: block; width: 100%; max-width: 280px; margin: 0 auto; }
+.fg-gauge .fg-num { font: 700 44px/1 var(--mono); fill: #fff; }
+.fg-gauge .fg-lab { font: 500 14px/1 var(--sans); fill: #a3a3a3; }
+.fg-gauge .fg-dot { filter: drop-shadow(0 0 6px rgba(255,255,255,.7)); }
+.fg-lista { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.fg-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: #bdbdbd; }
+.fg-pill { padding: 7px 13px; border-radius: 999px; color: #fff; font: 600 13px/1 var(--sans); white-space: nowrap; box-shadow: 0 6px 16px -8px rgba(0,0,0,.8); }
+.fg-pill.fg-escuro { color: #1a1a1a; }
+@media (max-width: 900px) { .fg-linha { grid-template-columns: 1fr; } }

@@ -547,6 +547,7 @@
     tiles("tiles-modelos", ci.arco && ci.pl ? [["Arco-Íris: faixa", ci.arco.faixa], ["Distância da linha do Arco-Íris", pct(ci.arco.pos)], ["Linha do Arco-Íris hoje", usd(ci.arco.centro)],
       ["Power Law: valor justo", usd(ci.pl.justo)], ["Distância do valor justo", pct(ci.pl.dist)], ["Posição no corredor", n0(ci.pl.pos) + "%"], ["Power Law: suporte", usd(ci.pl.sup)], ["Power Law: resistência", usd(ci.pl.res)], ["Arco-Íris: linha valia este preço em", ci.arco.dataEq]] : []);
     txt("modelos-nota", BTC ? "Os dois modelos dividem o peso no placar. Power Law de Giovanni Santostasi (suporte e resistência proporcionais aos do Bitbo); preço abaixo do suporte invalidaria o modelo. Arco-Íris com calibração própria. Preço perto do piso dos dois pode ser fundo histórico ou sinal de que os modelos estão perdendo aderência." : "Arco-Íris e Power Law existem só para o BTC.");
+    medoGanancia();
     var dbox = $("tiles-dom"); dbox.replaceChildren();
     [["Agora", ci.dom, ci.domOntem, "desde ontem"], ["Há 1 semana", ci.domSem, ci.domSem, "até hoje"], ["Há 1 mês", ci.domMes, ci.domMes, "até hoje"], ["Há 3 meses" + (ci.dom3mData ? " (" + ci.dom3mData + ")" : ""), ci.dom3m, ci.dom3m, "até hoje"]].forEach(function (x) {
       var t = document.createElement("div"), l = document.createElement("span"), v = document.createElement("span"), a = document.createElement("span"), rf = document.createElement("span");
@@ -562,6 +563,40 @@
     try { window.dispatchEvent(new CustomEvent("painel:leitura")); } catch (e) {}
     var erros = base.erros.concat((porAtivo[d.a] || {}).erros || []);
     txt("status", "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) + " (Brasília)." + (erros.length ? " Não carregou: " + erros.join(", ") + "." : ""), erros.length ? "warn" : null);
+  }
+
+  // ---------- Fear & Greed: medidor, valores históricos e máxima e mínima do ano ----------
+  var FGF = [[25, "Medo extremo", "#ea3943"], [46, "Medo", "#ea8c00"], [54, "Neutro", "#f3d42f"], [75, "Ganância", "#93d900"], [100, "Ganância extrema", "#16c784"]];
+  function fgFaixa(v) { for (var i = 0; i < FGF.length; i++) if (v <= FGF[i][0]) return FGF[i]; return FGF[4]; }
+  function medoGanancia() {
+    var F = base.fng && base.fng.fear_greed, g = $("fg-gauge"); if (!g) return;
+    if (!F || !ok(+F.atual)) { g.textContent = "—"; return; }
+    var v = +F.atual, ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), cx = 120, cy = 120, R = 92, ini = 0;
+    svg.setAttribute("viewBox", "0 0 240 150"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Fear & Greed em " + v + ", " + fgFaixa(v)[1]);
+    function pt(x, rr) { var a = Math.PI * (1 - x / 100); return [cx + rr * Math.cos(a), cy - rr * Math.sin(a)]; }
+    FGF.forEach(function (f) {
+      var a = pt(ini + 1.5, R), b = pt(f[0] - 1.5, R), pa = document.createElementNS(ns, "path");
+      pa.setAttribute("d", "M" + a[0] + " " + a[1] + " A " + R + " " + R + " 0 0 1 " + b[0] + " " + b[1]);
+      pa.setAttribute("fill", "none"); pa.setAttribute("stroke", f[2]); pa.setAttribute("stroke-width", "11"); pa.setAttribute("stroke-linecap", "round"); pa.setAttribute("opacity", fgFaixa(v) === f ? "1" : ".35");
+      svg.appendChild(pa); ini = f[0] + 1;
+    });
+    var k = pt(v, R), c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", k[0]); c.setAttribute("cy", k[1]); c.setAttribute("r", "9"); c.setAttribute("fill", "#fff"); c.setAttribute("stroke", "#0a0a0a"); c.setAttribute("stroke-width", "3"); c.setAttribute("class", "fg-dot"); svg.appendChild(c);
+    var t1 = document.createElementNS(ns, "text"); t1.setAttribute("x", cx); t1.setAttribute("y", cy - 14); t1.setAttribute("text-anchor", "middle"); t1.setAttribute("class", "fg-num"); t1.textContent = v; svg.appendChild(t1);
+    var t2 = document.createElementNS(ns, "text"); t2.setAttribute("x", cx); t2.setAttribute("y", cy + 12); t2.setAttribute("text-anchor", "middle"); t2.setAttribute("class", "fg-lab"); t2.textContent = fgFaixa(v)[1]; svg.appendChild(t2);
+    g.replaceChildren(svg);
+    function linhas(id, arr) {
+      var box = $(id); if (!box) return; box.replaceChildren();
+      arr.forEach(function (l) {
+        var row = document.createElement("div"), a = document.createElement("span"), b = document.createElement("b");
+        row.className = "fg-row"; a.textContent = l[0] + (l[2] ? " (" + l[2].split("-").reverse().join("/") + ")" : "");
+        if (!ok(l[1])) b.textContent = "—"; else { var f = fgFaixa(+l[1]); b.textContent = f[1] + " · " + l[1]; b.style.background = f[2]; b.className = "fg-pill" + (+l[1] > 46 && +l[1] <= 54 ? " fg-escuro" : ""); }
+        row.append(a, b); box.appendChild(row);
+      });
+    }
+    linhas("fg-hist", [["Ontem", F.ontem], ["Semana passada", F.semana], ["Mês passado", F.mes]]);
+    var mx = F.max_ano || {}, mn = F.min_ano || {};
+    linhas("fg-ano", [["Máxima anual", mx.valor, mx.data], ["Mínima anual", mn.valor, mn.data]]);
   }
 
   // ---------- Controle ----------
