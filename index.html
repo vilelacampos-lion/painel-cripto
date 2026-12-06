@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
@@ -172,6 +172,35 @@
   <div class="chart" id="chart"></div>
 </section>
 
+<section class="card" id="liquidacoes">
+  <div class="lq-cab">
+    <div><h2>Heatmap de liquidações · <span id="lq-titulo">Binance BTCUSDT</span></h2>
+    <p class="muted">Estimativa própria do painel com dados públicos de futuros da Binance. Faixas brilhantes mostram onde haveria mais posições alavancadas para liquidar se o preço chegasse lá: acima, shorts; abaixo, longs.</p></div>
+    <button type="button" class="lq-bt" id="lq-atualiza" aria-label="Recalcular o heatmap">↻</button>
+  </div>
+  <div class="lq-filtros">
+    <div class="sel-g"><span class="sel-l">Faixa</span><span class="seg lq-seg" role="group" aria-label="Faixa de tempo"><span class="seg-ind" aria-hidden="true"></span><button type="button" data-lq="faixa" data-v="12h" aria-pressed="false">12h</button><button type="button" data-lq="faixa" data-v="24h" aria-pressed="false">24h</button><button type="button" data-lq="faixa" data-v="3d" aria-pressed="false">3 dias</button><button type="button" data-lq="faixa" data-v="1s" aria-pressed="true">1 semana</button><button type="button" data-lq="faixa" data-v="2s" aria-pressed="false">2 semanas</button><button type="button" data-lq="faixa" data-v="1m" aria-pressed="false">1 mês</button></span></div>
+    <div class="sel-g"><span class="sel-l">Alavancagem</span><span class="seg lq-seg" role="group" aria-label="Modelo de alavancagem"><span class="seg-ind" aria-hidden="true"></span><button type="button" data-lq="modelo" data-v="baixa" aria-pressed="false">Moderada</button><button type="button" data-lq="modelo" data-v="padrao" aria-pressed="true">Padrão</button><button type="button" data-lq="modelo" data-v="alta" aria-pressed="false">Agressiva</button></span></div>
+    <div class="sel-g"><span class="sel-l">Cores</span><span class="seg lq-seg" role="group" aria-label="Paleta de cores"><span class="seg-ind" aria-hidden="true"></span><button type="button" data-lq="cor" data-v="viridis" aria-pressed="true">Viridis</button><button type="button" data-lq="cor" data-v="bitcoin" aria-pressed="false">Bitcoin</button></span></div>
+    <label class="sel-g lq-int"><span class="sel-l">Intensidade</span><input type="range" id="lq-int" min="0" max="100" value="55" aria-label="Intensidade das cores"></label>
+  </div>
+  <div class="lq-corpo">
+    <div class="lq-mapa"><canvas id="lq-cv" role="img" aria-label="Heatmap estimado de liquidações: tempo na horizontal, preço na vertical, cor mais forte onde há mais liquidações estimadas"></canvas><p class="lq-status" id="lq-status">Carregando…</p></div>
+    <aside class="lq-lado">
+      <h3>Principais níveis de liquidação</h3>
+      <div id="lq-lista"></div>
+      <h3>Visão geral</h3>
+      <p class="lq-tot-l">Liquidações estimadas em aberto</p>
+      <p class="lq-tot" id="lq-tot">—</p>
+      <div class="lq-barra" aria-hidden="true"><i id="lq-barl"></i></div>
+      <div class="lq-leg"><span class="lq-l">Longs (abaixo) <b id="lq-totl">—</b></span><span class="lq-s">Shorts (acima) <b id="lq-tots">—</b></span></div>
+    </aside>
+  </div>
+  <h3 class="lq-h3">Leitura cruzada com o painel</h3>
+  <ul class="lq-cruza" id="lq-cruza"></ul>
+  <p class="note">Modelo: a cada candle em que o open interest (em moedas) sobe, as novas posições entram no preço típico, divididas entre comprados e vendidos pela proporção de contas long/short da Binance e entre faixas de alavancagem (Moderada: 5× a 50×; Padrão: 10× a 100×; Agressiva: 25× a 100×). Quando o preço passa por um nível, ele é considerado liquidado e some; quando o open interest cai, as posições encolhem na mesma proporção. É uma estimativa, não ordens reais nem dados da CoinGlass. O histórico público de open interest da Binance cobre 30 dias, por isso a maior faixa é de 1 mês. O mapa não entra no placar: as faixas mudam em horas e ainda não foram testadas com histórico.</p>
+</section>
+
 <section class="card" id="gatilhos">
   <h2>Gatilhos: o que mudaria a leitura</h2>
   <p class="muted">Comparados com o preço agora, nas médias do período escolhido. Para valer, confirme no fechamento do candle.</p>
@@ -246,9 +275,10 @@
 </main>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 <script src="fx.js?v=4"></script>
-<script src="i18n.js?v=10"></script>
+<script src="i18n.js?v=11"></script>
+<script src="liq.js?v=1"></script>
 <script src="slot.js?v=4"></script>
 </body>
 </html>

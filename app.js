@@ -261,6 +261,11 @@
         add("Baixa", "Preço abaixo do suporte do Power Law (modelo invalidado)", d.ci.pl.sup, p < d.ci.pl.sup); }
       add("Baixa", "Pi Cycle Top acionado (média de 111 dias acima de 2× a de 350)", d.ci.s2x350, ok(d.ci.pi) ? d.ci.pi >= 1 : null);
     }
+    var lq = window.painelLiq;
+    if (lq && lq.ativo === d.a) {
+      if (lq.acima[0]) add("Alta", "Preço acima da maior faixa de liquidação de shorts (heatmap, " + lq.faixa + ")", lq.acima[0].p, p > lq.acima[0].p);
+      if (lq.abaixo[0]) add("Baixa", "Preço abaixo da maior faixa de liquidação de longs (heatmap, " + lq.faixa + ")", lq.abaixo[0].p, p < lq.abaixo[0].p);
+    }
     if (d.ci.arco) add("Oportunidade", "Arco-Íris nas faixas “Compra” ou “Liquidação total”", d.ci.arco.centro * Math.pow(10, -0.05), d.ci.arco.idx <= 2);
     if (d.a === "BTC") {
       add("Oportunidade", "MVRV abaixo de 1 (preço abaixo do Realized Price)", refv("rp"), ok(d.v.mvrv) ? d.v.mvrv < 1 : null);
@@ -280,6 +285,11 @@
     if (ci.pl) { out.push({ nivel: "Power Law: valor justo", preco: ci.pl.justo, fonte: "Modelo de Santostasi", nota: "" }); out.push({ nivel: "Power Law: suporte", preco: ci.pl.sup, fonte: "Modelo de Santostasi", nota: "" }); }
     if (ci.arco) { out.push({ nivel: "Arco-Íris: linha de tendência", preco: ci.arco.centro, fonte: "Regressão logarítmica do painel", nota: "" }); if (ok(ci.arco.hi)) out.push({ nivel: "Arco-Íris: topo da faixa “" + ci.arco.faixa + "”", preco: ci.arco.hi, fonte: "Regressão logarítmica do painel", nota: "" }); }
     if (d.a === "BTC" && base.ref) base.ref.rows.filter(function (r) { return r.grupo === "nivel" && r.valor != null && fora.indexOf(r.id) < 0; }).forEach(function (r) { out.push({ nivel: r.rotulo, preco: +r.valor, fonte: r.fonte + " (" + r.data.split("-").reverse().join("/") + ")", nota: r.nota || "" }); });
+    var lq = window.painelLiq;
+    if (lq && lq.ativo === d.a) {
+      lq.acima.slice(0, 2).forEach(function (f, i) { out.push({ nivel: "Liquidações de shorts " + (i ? "(2ª faixa)" : "(maior faixa)"), preco: f.p, fonte: "Heatmap do painel, Binance (" + lq.faixa + ")", nota: "Estimativa de US$ " + n1(f.v / 1e6) + " mi", liq: true }); });
+      lq.abaixo.slice(0, 2).forEach(function (f, i) { out.push({ nivel: "Liquidações de longs " + (i ? "(2ª faixa)" : "(maior faixa)"), preco: f.p, fonte: "Heatmap do painel, Binance (" + lq.faixa + ")", nota: "Estimativa de US$ " + n1(f.v / 1e6) + " mi", liq: true }); });
+    }
     out.forEach(function (x) { x.dist = (x.preco / d.p - 1) * 100; });
     return out.sort(function (x, y) { return y.preco - x.preco; });
   }
@@ -548,6 +558,8 @@
     });
     txt("dom-3m-fonte", ci.dom3mFonte ? "Há 3 meses: " + ci.dom3mFonte + "." : "");
     try { window.dispatchEvent(new CustomEvent("painel:dados", { detail: { mk: base.mk, fx: base.fx, pares: base.pares, usdt: base.usdt, ativo: d.a, preco: d.p, ids: Object.keys(ATIVOS).map(function (k) { return [k, ATIVOS[k].cg]; }) } })); } catch (e) {}
+    window.painelUltimo = d; window.painelNiveis = niveis(d).filter(function (x) { return !x.liq; });
+    try { window.dispatchEvent(new CustomEvent("painel:leitura")); } catch (e) {}
     var erros = base.erros.concat((porAtivo[d.a] || {}).erros || []);
     txt("status", "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) + " (Brasília)." + (erros.length ? " Não carregou: " + erros.join(", ") + "." : ""), erros.length ? "warn" : null);
   }
@@ -563,6 +575,7 @@
   document.querySelectorAll("[data-ativo]").forEach(function (b) { b.addEventListener("click", function () { st.ativo = b.dataset.ativo; vai(false); }); });
   document.querySelectorAll("[data-periodo]").forEach(function (b) { b.addEventListener("click", function () { st.periodo = b.dataset.periodo; vai(false); }); });
   $("atualizar").addEventListener("click", function () { carregaBase(false).then(function () { return vai(true); }); });
+  window.addEventListener("painel:liq", function () { if (porAtivo[st.ativo]) desenha(); });
   var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (porAtivo[st.ativo]) desenha(); }, 200); });
   setInterval(function () { if (document.visibilityState === "visible") carregaBase(false).then(function () { return vai(true); }); }, 5 * 60e3);
   carregaBase(true).then(function () { return vai(true); }).catch(function (e) { txt("status", "Erro ao carregar: " + e.message, "bad"); });
