@@ -1,6 +1,6 @@
 {
- "atualizado": "2026-11-30",
- "sha": "0a4ace9d5357814b530083cdaf7ce8efce6c0a48f6517ae84aa74c90c33e103b",
+ "atualizado": "2026-12-05",
+ "sha": "f998921b6941b5edf656d1b0af0363b35da0d468be769bcea3ff1092e17b0f71",
  "rows": [
   {
    "grupo": "nivel",
@@ -42,10 +42,10 @@
    "grupo": "nivel",
    "id": "rp",
    "rotulo": "Realized Price (custo médio de toda a oferta)",
-   "valor": 52978,
+   "valor": 51899,
    "unidade": "USD",
-   "data": "2026-11-28",
-   "fonte": "Maketo (Glassnode 53,2 mil em 24/11; Bitfinex 53,1 mil)",
+   "data": "2026-12-05",
+   "fonte": "Maketo (única fonte lida nesta semana)",
    "nota": "Fundos de ciclo vieram abaixo dele",
    "faixa_min": null,
    "faixa_max": null
@@ -54,10 +54,10 @@
    "grupo": "nivel",
    "id": "lth_rp",
    "rotulo": "Custo médio holders de longo prazo (>155d)",
-   "valor": 48217,
+   "valor": 47783,
    "unidade": "USD",
-   "data": "2026-11-29",
-   "fonte": "MacroMicro (Maketo 48.223)",
+   "data": "2026-12-05",
+   "fonte": "Maketo (\"Long-term holders\")",
    "nota": "LTH realized price",
    "faixa_min": null,
    "faixa_max": null
@@ -126,11 +126,11 @@
    "grupo": "metrica",
    "id": "lth_sopr",
    "rotulo": "LTH-SOPR (venda dos holders longos)",
-   "valor": 0.76,
+   "valor": 0.86,
    "unidade": "x",
-   "data": "2026-11-24",
-   "fonte": "CryptoBriefing / KuCoin",
-   "nota": "<1 = vendendo no prejuízo",
+   "data": "2026-12-01",
+   "fonte": "Axel Adler Jr (brief de 01/12)",
+   "nota": "<1 = vendendo no prejuízo; fonte diferente da leitura anterior (0,76, CryptoBriefing), pode diferir na suavização",
    "faixa_min": null,
    "faixa_max": null
   },
