@@ -637,7 +637,7 @@ details ul { padding-left: 1.2em; }
 #indicadores { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 .etf-ch { position: relative; min-height: 220px; }
 .etf-ch svg { display: block; width: 100%; height: auto; overflow: visible; }
-.etf-ch rect.pos { fill: var(--btc); } .etf-ch rect.neg { fill: var(--bad); }
+.etf-ch rect.pos { fill: var(--ok); } .etf-ch rect.neg { fill: var(--bad); }
 .etf-ch .ax text, .etf-ch text.xl { fill: var(--muted); font: 500 10.5px var(--mono); }
 .etf-ch .ax line { stroke: #1f1f1f; } .etf-ch line.zero { stroke: #3a3a3a; }
 .etf-tip { position: absolute; top: 0; background: #0b0b0b; border: 1px solid var(--btc); border-radius: 8px; padding: 6px 9px; font: 600 12px var(--mono); pointer-events: none; }
