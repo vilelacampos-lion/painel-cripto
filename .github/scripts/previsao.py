@@ -13,7 +13,7 @@ agora = datetime.now(timezone.utc)
 
 def get(url, **q):
     if q: url += "?" + urllib.parse.urlencode(q)
-    req = urllib.request.Request(url, headers={"User-Agent": "painel-cripto/1.0", "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"User-Agent": "painel-cripto/1.0 (+https://github.com/vilelacampos-lion/painel-cripto)"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
@@ -61,13 +61,23 @@ RE_ALTA = re.compile(r"\b(reach|hit)\b", re.I)
 RE_BAIXA = re.compile(r"\b(dip|drop|fall)\b", re.I)
 RE_VALOR = re.compile(r"\$\s?([\d][\d,\.]*)\s*([kK])?")
 
+SLUGS = ["when-will-bitcoin-hit-100k", "what-price-will-bitcoin-hit-before-2027", "what-price-will-bitcoin-hit-before-2028",
+         "what-price-will-bitcoin-hit-in-2027", "what-price-will-bitcoin-hit-in-december-2026"]
+
 def polymarket():
-    eventos, off = [], 0
-    while off < 2000:
-        lote = get(GAMMA, tag_slug="bitcoin", closed="false", active="true", limit=200, offset=off)
-        if not lote: break
-        eventos += lote; off += len(lote)
-        if len(lote) < 200: break
+    eventos, off, falhas = [], 0, []
+    for slug in SLUGS:
+        try: eventos += get(GAMMA, slug=slug)
+        except Exception as e: falhas.append(f"{slug}: {e}")
+    try:
+        while off < 1500:
+            lote = get(GAMMA, tag_slug="bitcoin", closed="false", active="true", limit=100, offset=off)
+            if not lote: break
+            eventos += lote; off += len(lote)
+            if len(lote) < 100: break
+    except Exception as e: falhas.append(f"tag bitcoin: {e}")
+    if falhas: print("Polymarket:", "; ".join(falhas), file=sys.stderr)
+    print(f"Polymarket: {len(eventos)} eventos lidos", file=sys.stderr)
     linhas = {}
     for ev in eventos:
         if not re.search(r"bitcoin", ev.get("title", ""), re.I): continue
