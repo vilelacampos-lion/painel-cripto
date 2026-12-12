@@ -1,0 +1,85 @@
+{
+ "atualizado": "2026-12-12T10:43:23+00:00",
+ "fontes": {
+  "Polymarket": {
+   "ok": false,
+   "erro": "HTTP Error 406: Not Acceptable"
+  },
+  "Kalshi": {
+   "ok": true,
+   "em": "2026-12-12T10:43:23+00:00"
+  }
+ },
+ "linhas": [
+  {
+   "fonte": "Kalshi",
+   "id": "KXBTCMAXY-26DEC31-99999.99",
+   "dir": "alta",
+   "alvo": 100000,
+   "prazo": "2026-12-31",
+   "p": 0.005,
+   "vol": 2180403.97,
+   "titulo": "Will Bitcoin be above $99,999.99 by Dec 31, 2026 at 11:59 PM ET?",
+   "url": "https://kalshi.com/markets/kxbtcmaxy"
+  },
+  {
+   "fonte": "Kalshi",
+   "id": "KXBTCMINY-27JAN01-40000.00",
+   "dir": "baixa",
+   "alvo": 40000,
+   "prazo": "2026-12-31",
+   "p": 0.265,
+   "vol": 3057304.73,
+   "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
+   "url": "https://kalshi.com/markets/kxbtcminy"
+  },
+  {
+   "fonte": "Kalshi",
+   "id": "KXBTCMINY-27JAN01-35000.00",
+   "dir": "baixa",
+   "alvo": 35000,
+   "prazo": "2026-12-31",
+   "p": 0.125,
+   "vol": 349808.89,
+   "titulo": "Will Bitcoin be below $35000.00 by Jan 1, 2027 at 12:00am ET?",
+   "url": "https://kalshi.com/markets/kxbtcminy"
+  },
+  {
+   "fonte": "Kalshi",
+   "id": "KXBTCMINY-27JAN01-30000.00",
+   "dir": "baixa",
+   "alvo": 30000,
+   "prazo": "2026-12-31",
+   "p": 0.065,
+   "vol": 255295.48,
+   "titulo": "Will Bitcoin be below $30000.00 by Jan 1, 2027 at 12:00am ET?",
+   "url": "https://kalshi.com/markets/kxbtcminy"
+  }
+ ],
+ "hist": {
+  "KXBTCMAXY-26DEC31-99999.99": [
+   [
+    "2026-12-12",
+    0.005
+   ]
+  ],
+  "KXBTCMINY-27JAN01-40000.00": [
+   [
+    "2026-12-12",
+    0.265
+   ]
+  ],
+  "KXBTCMINY-27JAN01-35000.00": [
+   [
+    "2026-12-12",
+    0.125
+   ]
+  ],
+  "KXBTCMINY-27JAN01-30000.00": [
+   [
+    "2026-12-12",
+    0.065
+   ]
+  ]
+ }
+}
