@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   if (!("MutationObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var PULA = "script,style,svg,canvas,textarea,input,select,option,.cadeia,.satoshi,.idioma-menu";
+  var PULA = "script,style,svg,canvas,textarea,input,select,option,.cadeia,.satoshi,.idioma-menu,.pv-pt";
   var DIG = /\d/, LINHAS15 = 300, ult = new WeakMap(), ativos = new Map(), pend = new Set(), ag = false, uq = 0;
 
   function alvo(no) {
