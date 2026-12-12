@@ -25,13 +25,14 @@
   function linhasDe(dir, alvo) { return (dados.linhas || []).filter(function (l) { return l.dir === dir && l.alvo === alvo; }); }
 
   function bloco(dir, alvo) {
-    var ls = linhasDe(dir, alvo), box = el("div", "pv-bloco");
+    var ls = linhasDe(dir, alvo), box = el("div", "pv-bloco" + (dir === "alta" ? " pv-largo" : ""));
     var cab = el("div", "pv-cab");
     cab.append(el("span", "pv-dir " + (dir === "alta" ? "up" : "dn"), dir === "alta" ? "↑ Tocar" : "↓ Tocar"), el("b", "pv-alvo", mil(alvo)));
     if (preco) cab.appendChild(el("span", "pv-dist", (dir === "alta" ? "precisa subir " : "precisa cair ") + sinal((alvo / preco - 1) * 100, 1) + "%"));
     box.appendChild(cab);
     if (!ls.length) { box.appendChild(el("p", "pv-vazio", "Sem mercado aberto para este preço.")); return box; }
     var prazos = Array.from(new Set(ls.map(function (l) { return l.prazo; }))).sort().slice(0, 5);
+    var cx = el("div", "pv-prazos"); box.appendChild(cx);
     prazos.forEach(function (pz) {
       var g = el("div", "pv-prazo");
       var t = el("div", "pv-pt"); t.append(el("span", null, "até " + dataBR(pz)), el("span", "pv-dias", dias(pz) + " dias")); g.appendChild(t);
@@ -40,12 +41,13 @@
         r.appendChild(el("span", "pv-f", f));
         var barra = el("span", "pv-barra"), i = el("i"); i.style.setProperty("--w", l ? Math.max(0.6, l.p * 100) + "%" : "0%"); barra.appendChild(i); r.appendChild(barra);
         r.appendChild(el("b", "pv-p", l ? pc(l.p) : "—"));
-        var d = l ? delta(l) : null, dv = el("span", "pv-d" + (d == null ? "" : Math.abs(d) < 0.5 ? "" : d > 0 ? (dir === "alta" ? " up" : " dn") : (dir === "alta" ? " dn" : " up")), d == null ? (l ? "" : "sem contrato") : sinal(d, 1) + " p.p. 7d");
+        if (!l) r.classList.add("pv-sem");
+        var d = l ? delta(l) : null, dv = el("span", "pv-d" + (d == null ? "" : Math.abs(d) < 0.5 ? "" : d > 0 ? (dir === "alta" ? " up" : " dn") : (dir === "alta" ? " dn" : " up")), d == null ? "" : sinal(d, 1) + " p.p. 7d");
         r.appendChild(dv);
         if (l) { r.title = l.titulo || ""; }
         g.appendChild(r);
       });
-      box.appendChild(g);
+      cx.appendChild(g);
     });
     return box;
   }
