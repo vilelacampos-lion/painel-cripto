@@ -646,3 +646,6 @@ details ul { padding-left: 1.2em; }
 .poly-tr { height: 10px; border-radius: 5px; background: #1c1c1c; overflow: hidden; }
 .poly-tr i { display: block; height: 100%; background: var(--btc); border-radius: 5px; }
 .poly-row b { text-align: right; }
+
+/* Topo histórico, ouro, ciclo e modelos: um abaixo do outro, em largura total */
+#ciclo { grid-template-columns: 1fr; }
