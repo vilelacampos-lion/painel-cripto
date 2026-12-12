@@ -31,7 +31,7 @@
     if (preco) cab.appendChild(el("span", "pv-dist", (dir === "alta" ? "precisa subir " : "precisa cair ") + sinal((alvo / preco - 1) * 100, 1) + "%"));
     box.appendChild(cab);
     if (!ls.length) { box.appendChild(el("p", "pv-vazio", "Sem mercado aberto para este preço.")); return box; }
-    var prazos = Array.from(new Set(ls.map(function (l) { return l.prazo; }))).sort().slice(0, 4);
+    var prazos = Array.from(new Set(ls.map(function (l) { return l.prazo; }))).sort().slice(0, 5);
     prazos.forEach(function (pz) {
       var g = el("div", "pv-prazo");
       var t = el("div", "pv-pt"); t.append(el("span", null, "até " + dataBR(pz)), el("span", "pv-dias", dias(pz) + " dias")); g.appendChild(t);
@@ -85,14 +85,14 @@
     // 4. Heatmap de liquidações
     var lq = window.painelLiq;
     if (lq && lq.ativo === "BTC" && lq.abaixo && lq.abaixo.length && preco) {
-      var l1 = lq.abaixo[0], k40 = maisProx("baixa", 40000);
+      var l1 = lq.abaixo[0], k40 = maisProx("baixa", 40000), a40 = k40 ? linhasDe("baixa", 40000).filter(function (l) { return l.prazo === k40.prazo; }) : [];
       out.push(["Heatmap de liquidações (" + lq.faixa + ")", "A maior faixa estimada de longs está em US$ " + Math.round(l1.p).toLocaleString("pt-BR") + " (" + sinal((l1.p / preco - 1) * 100, 1) + "%). " +
         (l1.p > 40000 ? "Ela fica entre o preço e US$ 40 mil: para chegar lá o BTC precisa atravessá-la, e liquidações forçadas nessa faixa podem acelerar a queda. Se ela for varrida sem o preço afundar, é sinal de que os vendedores perderam força." : "Ela fica abaixo de US$ 40 mil: um toque em 40 mil ainda não dispararia a maior cascata estimada.") +
-        (k40 ? " Aposta em US$ 40 mil até " + dataBR(k40.prazo) + ": " + pc(k40.p) + "." : ""), "warn"]);
+        (a40.length ? " Aposta em US$ 40 mil até " + dataBR(k40.prazo) + ": " + a40.map(function (l) { return l.fonte + " " + pc(l.p); }).join(" · ") + "." : ""), "warn"]);
     }
     // 5. Placar
     var d = window.painelUltimo;
-    if (d && d.a === "BTC" && d.vies && dn) out.push(["Viés Curto Prazo do placar", d.vies.curtoLab + (d.vies.curto <= -0.33 ? ": placar técnico e apostas apontam para o mesmo lado, mais risco de baixa no curto prazo." : d.vies.curto >= 0.33 ? ": o placar técnico melhorou, mas as apostas ainda pagam caro a proteção de baixa. Divergência a observar." : ": placar neutro; as apostas é que carregam o viés."), ""]);
+    if (d && d.a === "BTC" && d.vies && dn) out.push(["Viés Curto Prazo do placar", d.vies.curtoLab.charAt(0).toUpperCase() + d.vies.curtoLab.slice(1) + (d.vies.curto <= -0.33 ? ": placar técnico e apostas apontam para o mesmo lado, mais risco de baixa no curto prazo." : d.vies.curto >= 0.33 ? ": o placar técnico melhorou, mas as apostas ainda pagam caro a proteção de baixa. Divergência a observar." : ": o placar técnico não aponta direção; quem carrega o viés de baixa são as apostas."), ""]);
     box.replaceChildren();
     out.forEach(function (l) {
       var li = el("li", l[2] || null); li.append(el("b", null, l[0]), el("span", null, l[1])); box.appendChild(li);
