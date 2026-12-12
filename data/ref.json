@@ -169,6 +169,18 @@
    "nota": "3,75–4,00% → 4,00–4,25%; 5,4% para alta de 0,5 p.p.",
    "faixa_min": null,
    "faixa_max": null
+  },
+  {
+   "grupo": "nivel",
+   "id": "cvdd",
+   "rotulo": "CVDD (piso on-chain dos ciclos)",
+   "valor": 49316,
+   "unidade": "USD",
+   "data": "2026-12-09",
+   "fonte": "Glassnode (via CryptoBriefing); CryptoQuant 47.491 em 05/12; CoinGlass 50.406 em 07/12",
+   "nota": "Os fundos de 2011, 2015, 2018 e 2022 ficaram acima dele; em dez/2026 o preço fechou abaixo pela primeira vez",
+   "faixa_min": null,
+   "faixa_max": null
   }
  ]
 }

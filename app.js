@@ -413,7 +413,9 @@
     var series = [["c", "Preço"], ["a", "Média simples de " + d.t.rc], ["b", "Média simples de " + d.t.rl]];
     series.forEach(function (s, i) { var sp = document.createElement("span"), sw = document.createElement("i"); sw.className = "sw"; sw.style.background = COR[i]; sp.append(sw, document.createTextNode(s[1])); leg.appendChild(sp); });
     var logy = st.periodo !== "D", w = el.clientWidth || 700, h = 320, m = { t: 12, r: 106, b: 26, l: 88 };
-    var vals = []; rows.forEach(function (r) { [r.c, r.a, r.b].forEach(function (v) { if (ok(v) && v > 0) vals.push(v); }); });
+    var cv = d.a === "BTC" ? refRow("cvdd") : null, cvv = cv && ok(+cv.valor) ? +cv.valor : null;
+    if (cvv) { var spc = document.createElement("span"), swc = document.createElement("i"); swc.className = "sw"; swc.style.background = "#3ccf8e"; spc.append(swc, document.createTextNode("CVDD (" + cv.data.split("-").reverse().join("/") + ")")); leg.appendChild(spc); }
+    var vals = []; rows.forEach(function (r) { [r.c, r.a, r.b].forEach(function (v) { if (ok(v) && v > 0) vals.push(v); }); }); if (cvv) vals.push(cvv);
     var ex = d3.extent(vals), y = logy ? d3.scaleLog().domain([ex[0] / 1.08, ex[1] * 1.08]) : d3.scaleLinear().domain(ex).nice();
     y.range([h - m.b, m.t]);
     var x = d3.scaleUtc().domain(d3.extent(rows, function (r) { return r.dt; })).range([m.l, w - m.r]);
@@ -430,8 +432,10 @@
       var ln = d3.line().defined(function (r) { return ok(r[s[0]]) && r[s[0]] > 0; }).x(function (r) { return x(r.dt); }).y(function (r) { return y(r[s[0]]); });
       linhas.append("path").datum(rows).attr("d", ln).style("fill", "none").style("stroke", COR[i]).style("stroke-width", i ? 1.4 : 1.7).style("stroke-dasharray", i === 0 ? null : i === 1 ? "5 3" : "2 3");
     });
+    if (cvv) linhas.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(cvv)).attr("y2", y(cvv)).style("stroke", "#3ccf8e").style("stroke-width", 1.4).style("stroke-dasharray", "7 4");
     var last = rows[rows.length - 1], tags = [];
     series.forEach(function (s, i) { var v = last[s[0]]; if (ok(v) && v > 0) tags.push({ v: v, y: y(v), cor: CORHEX[i] }); });
+    if (cvv) tags.push({ v: cvv, y: y(cvv), cor: "#3ccf8e" });
     tags.sort(function (p, q) { return p.y - q.y; });
     for (var k = 1; k < tags.length; k++) if (tags[k].y - tags[k - 1].y < 19) tags[k].y = tags[k - 1].y + 19;
     var etqs = svg.append("g").attr("class", "etqs");
@@ -440,14 +444,14 @@
     tags.forEach(function (tt) {
       var g = etqs.append("g").attr("transform", "translate(" + (w - m.r + 4) + "," + tt.y + ")");
       g.append("rect").attr("y", -9).attr("width", m.r - 6).attr("height", 18).attr("rx", 3).style("fill", tt.cor);
-      g.append("text").attr("x", 6).attr("y", 4).style("fill", tt.cor === "#ffffff" ? "#0a0a0a" : "#fff").style("font-size", "11px").style("font-weight", "600").text("US$ " + px(tt.v));
+      g.append("text").attr("x", 6).attr("y", 4).style("fill", tt.cor === "#ffffff" || tt.cor === "#3ccf8e" ? "#0a0a0a" : "#fff").style("font-size", "11px").style("font-weight", "600").text("US$ " + px(tt.v));
     });
     var guide = svg.append("line").attr("y1", m.t).attr("y2", h - m.b).style("stroke", "var(--ref)").style("display", "none");
     var bis = d3.bisector(function (r) { return r.dt; }).center;
     svg.on("mousemove pointerdown", function (ev) {
       var pt = d3.pointer(ev, svg.node()), sx = pt[0] * (w / (svg.node().getBoundingClientRect().width || w)), r = rows[bis(rows, x.invert(sx))];
       if (!r) return; guide.attr("x1", x(r.dt)).attr("x2", x(r.dt)).style("display", null);
-      showTip(ev, [r.data.split("-").reverse().join("/"), "Preço: " + usd(r.c), series[1][1] + ": " + usd(r.a), series[2][1] + ": " + usd(r.b)]);
+      showTip(ev, [r.data.split("-").reverse().join("/"), "Preço: " + usd(r.c), series[1][1] + ": " + usd(r.a), series[2][1] + ": " + usd(r.b)].concat(cvv ? ["CVDD hoje: " + usd(cvv)] : []));
     }).on("mouseleave", function () { hideTip(); guide.style("display", "none"); });
   }
   function mapa(d) {
