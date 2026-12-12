@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 <meta name="theme-color" content="#0a0a0a">
 </head>
 <body>
@@ -211,6 +211,16 @@
   <p class="note">Modelo: a cada candle em que o open interest (em moedas) sobe, as novas posições entram no preço típico, divididas entre comprados e vendidos pela proporção de contas long/short da Binance e entre faixas de alavancagem (Moderada: 5× a 50×; Padrão: 10× a 100×; Agressiva: 25× a 100×). Quando o preço passa por um nível, ele é considerado liquidado e some; quando o open interest cai, as posições encolhem na mesma proporção. É uma estimativa, não ordens reais nem dados da CoinGlass. O histórico público de open interest da Binance cobre 30 dias, por isso a maior faixa é de 1 mês. O mapa não entra no placar: as faixas mudam em horas e ainda não foram testadas com histórico.</p>
 </section>
 
+<section class="card" id="apostas">
+  <h2>Apostas: Polymarket × Kalshi</h2>
+  <p class="muted">Quanto os mercados de previsão pagam para o BTC tocar cada preço até a data. Cada contrato paga US$ 1 se acontecer; o preço do contrato é a probabilidade implícita.</p>
+  <div class="pv-leg"><span class="pv-polymarket"><i></i>Polymarket</span><span class="pv-kalshi"><i></i>Kalshi</span><span class="pv-status" id="pv-status">Carregando…</span></div>
+  <div class="pv-grade" id="pv-grade"></div>
+  <h3 class="lq-h3">Leitura cruzada com o painel</h3>
+  <ul class="lq-cruza" id="pv-cruza"></ul>
+  <p class="note">Basta um toque no preço a qualquer momento até a data, não precisa fechar lá. Polymarket: eventos “When will Bitcoin hit $100k?” e “What price will Bitcoin hit”, apurados em um candle de 1 minuto. Kalshi: “How high/low will Bitcoin get” e “When will Bitcoin cross $100k again?”, apurados pelo índice CF Benchmarks (BRTI). Probabilidade = meio do spread entre compra e venda quando ele é de até 10 centavos; senão, o último negócio. Leitura a cada 2 horas pelas APIs públicas das duas casas. Cuidados: são apostas, não previsões de analistas; prazos curtos ficam sensíveis a poucos dias de volatilidade; contratos com pouco volume oscilam muito; a Kalshi é regulada nos EUA e a Polymarket é liquidada em cripto, com públicos diferentes. Não entra no placar. Fontes: <a href="https://polymarket.com/event/when-will-bitcoin-hit-100k" target="_blank" rel="noopener">Polymarket</a> e <a href="https://kalshi.com/markets/kxbtcminy" target="_blank" rel="noopener">Kalshi</a>.</p>
+</section>
+
 <section class="card" id="gatilhos">
   <h2>Gatilhos: o que mudaria a leitura</h2>
   <p class="muted">Comparados com o preço agora, nas médias do período escolhido. Para valer, confirme no fechamento do candle.</p>
@@ -287,8 +297,9 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="app.js?v=18"></script>
 <script src="fx.js?v=4"></script>
-<script src="i18n.js?v=12"></script>
+<script src="i18n.js?v=13"></script>
 <script src="liq.js?v=1"></script>
+<script src="prev.js?v=1"></script>
 <script src="slot.js?v=4"></script>
 </body>
 </html>
