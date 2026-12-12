@@ -1,13 +1,13 @@
 {
- "atualizado": "2026-12-12T10:43:23+00:00",
+ "atualizado": "2026-12-12T10:44:44+00:00",
  "fontes": {
   "Polymarket": {
-   "ok": false,
-   "erro": "HTTP Error 406: Not Acceptable"
+   "ok": true,
+   "em": "2026-12-12T10:44:44+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2026-12-12T10:43:23+00:00"
+   "em": "2026-12-12T10:44:44+00:00"
   }
  },
  "linhas": [
@@ -23,6 +23,61 @@
    "url": "https://kalshi.com/markets/kxbtcmaxy"
   },
   {
+   "fonte": "Polymarket",
+   "id": "701496",
+   "dir": "alta",
+   "alvo": 100000,
+   "prazo": "2026-12-31",
+   "p": 0.005,
+   "vol": 5276727.989190001,
+   "titulo": "Will Bitcoin reach $100,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+  },
+  {
+   "fonte": "Polymarket",
+   "id": "3748064",
+   "dir": "alta",
+   "alvo": 100000,
+   "prazo": "2027-03-31",
+   "p": 0.08,
+   "vol": 46869.650969999995,
+   "titulo": "Will Bitcoin hit $100k by March 31, 2027?",
+   "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
+  },
+  {
+   "fonte": "Polymarket",
+   "id": "3748065",
+   "dir": "alta",
+   "alvo": 100000,
+   "prazo": "2027-06-30",
+   "p": 0.14,
+   "vol": 26434.711861,
+   "titulo": "Will Bitcoin hit $100k by June 30, 2027?",
+   "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
+  },
+  {
+   "fonte": "Polymarket",
+   "id": "3748066",
+   "dir": "alta",
+   "alvo": 100000,
+   "prazo": "2027-09-30",
+   "p": 0.225,
+   "vol": 35468.72597199999,
+   "titulo": "Will Bitcoin hit $100k by September 30, 2027?",
+   "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
+  },
+  {
+   "fonte": "Polymarket",
+   "id": "3748067",
+   "dir": "alta",
+   "alvo": 100000,
+   "prazo": "2027-12-31",
+   "p": 0.265,
+   "vol": 30009.054722000004,
+   "titulo": "Will Bitcoin hit $100k by December 31, 2027?",
+   "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
+  },
+  {
    "fonte": "Kalshi",
    "id": "KXBTCMINY-27JAN01-40000.00",
    "dir": "baixa",
@@ -32,6 +87,17 @@
    "vol": 3057304.73,
    "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
+  },
+  {
+   "fonte": "Polymarket",
+   "id": "1339768",
+   "dir": "baixa",
+   "alvo": 40000,
+   "prazo": "2026-12-31",
+   "p": 0.27,
+   "vol": 7011411.1206910005,
+   "titulo": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
   {
    "fonte": "Kalshi",
@@ -45,6 +111,17 @@
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
   {
+   "fonte": "Polymarket",
+   "id": "701503",
+   "dir": "baixa",
+   "alvo": 35000,
+   "prazo": "2026-12-31",
+   "p": 0.0975,
+   "vol": 6877638.464579999,
+   "titulo": "Will Bitcoin dip to $35,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+  },
+  {
    "fonte": "Kalshi",
    "id": "KXBTCMINY-27JAN01-30000.00",
    "dir": "baixa",
@@ -54,6 +131,17 @@
    "vol": 255295.48,
    "titulo": "Will Bitcoin be below $30000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
+  },
+  {
+   "fonte": "Polymarket",
+   "id": "1339769",
+   "dir": "baixa",
+   "alvo": 30000,
+   "prazo": "2026-12-31",
+   "p": 0.0455,
+   "vol": 2487729.4744989993,
+   "titulo": "Will Bitcoin dip to $30,000 by December 31, 2026?",
+   "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   }
  ],
  "hist": {
@@ -79,6 +167,54 @@
    [
     "2026-12-12",
     0.065
+   ]
+  ],
+  "701496": [
+   [
+    "2026-12-12",
+    0.005
+   ]
+  ],
+  "3748064": [
+   [
+    "2026-12-12",
+    0.08
+   ]
+  ],
+  "3748065": [
+   [
+    "2026-12-12",
+    0.14
+   ]
+  ],
+  "3748066": [
+   [
+    "2026-12-12",
+    0.225
+   ]
+  ],
+  "3748067": [
+   [
+    "2026-12-12",
+    0.265
+   ]
+  ],
+  "1339768": [
+   [
+    "2026-12-12",
+    0.27
+   ]
+  ],
+  "701503": [
+   [
+    "2026-12-12",
+    0.0975
+   ]
+  ],
+  "1339769": [
+   [
+    "2026-12-12",
+    0.0455
    ]
   ]
  }
