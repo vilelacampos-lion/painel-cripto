@@ -1,6 +1,6 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-12T02:23:46Z",
+ "atualizado": "2026-12-12T11:30:19Z",
  "referente": "2026-12-12",
  "fear_greed": {
   "atual": 5,
@@ -20,12 +20,155 @@
   }
  },
  "dominancia_btc": {
-  "atual": 55.3,
+  "atual": 55.5,
   "ontem": 55.2,
   "semana": 54.9,
   "mes": 60.6,
   "tres_meses": 57.7,
   "tres_meses_data": "2026-08-31",
   "tres_meses_fonte": "valor aproximado da Mudrex (fim de ago/2026), até o site completar 90 dias de leituras diárias do CoinMarketCap"
+ },
+ "mercado": {
+  "funding_pct": 0.00066899,
+  "oi_total": 270279999999.99997
+ },
+ "macro": {
+  "liquidez": "liquidity_tightening",
+  "liquidez_pt": "Apertando",
+  "corr_nasdaq": 0.4134,
+  "estado": "headwind",
+  "eventos": [
+   {
+    "evento": "Fed Bowman Speech",
+    "ts": "2026-12-15T12:00:00Z",
+    "importancia": 2
+   },
+   {
+    "evento": "Producer Price Index MoM (Nov)",
+    "ts": "2026-12-15T13:30:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "Core PCE Price Index MoM (Nov)",
+    "ts": "2026-12-23T13:30:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "Continuing Jobless Claims (Dec/12)",
+    "ts": "2026-12-24T13:30:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "Initial Jobless Claims (Dec/19)",
+    "ts": "2026-12-24T13:30:00Z",
+    "importancia": 3
+   }
+  ]
+ },
+ "etf_diario_btc": [
+  {
+   "data": "2026-12-01",
+   "fluxo": -314400000.0
+  },
+  {
+   "data": "2026-12-02",
+   "fluxo": 190200000.0
+  },
+  {
+   "data": "2026-12-03",
+   "fluxo": -715600000.0
+  },
+  {
+   "data": "2026-12-04",
+   "fluxo": -535700000.0
+  },
+  {
+   "data": "2026-12-07",
+   "fluxo": 214000000.0
+  },
+  {
+   "data": "2026-12-08",
+   "fluxo": 418200000.0
+  },
+  {
+   "data": "2026-12-09",
+   "fluxo": 177100000.0
+  },
+  {
+   "data": "2026-12-10",
+   "fluxo": -40800000.0
+  },
+  {
+   "data": "2026-12-11",
+   "fluxo": -197200000.0
+  }
+ ],
+ "deep": {
+  "BTC": {
+   "perp_relation": "unconfirmed_rally",
+   "perp_pt": "Alta sem confirmação",
+   "oi_7d": 3.9127,
+   "funding": 0.000791,
+   "etf_1d": -197200000.0,
+   "etf_5d": 571300000.0,
+   "etf_streak": -2,
+   "etf_as_of": "2026-12-11",
+   "cb_premium": -0.0603,
+   "liq_acima": 49069.02,
+   "liq_abaixo": 45505.25,
+   "suporte": 46369.25,
+   "resistencia": 49069.02,
+   "poly": {
+    "titulo": "What price will Bitcoin hit in 2026?",
+    "fim": "2027-01-01",
+    "dips": [
+     {
+      "preco": 30000.0,
+      "p": 0.048
+     },
+     {
+      "preco": 35000.0,
+      "p": 0.0975
+     },
+     {
+      "preco": 40000.0,
+      "p": 0.2675
+     },
+     {
+      "preco": 45000.0,
+      "p": 0.685
+     }
+    ]
+   },
+   "as_of": "2026-12-12T11:26:50Z"
+  },
+  "ETH": {
+   "etf_1d": -3000000.0,
+   "etf_5d": -21700000.0,
+   "oi_7d": 8.75,
+   "funding_txt": "neutral and trending stable versus the prior three daily observations",
+   "poly": {
+    "pergunta": "Will Ethereum reach $1,750 by December 31, 2026?",
+    "p": 0.245,
+    "preco": 1750.0,
+    "dir": "reach",
+    "fim": "2027-01-01T05:00:00Z"
+   },
+   "as_of": "2026-12-12T11:28:47Z"
+  },
+  "SOL": {
+   "etf_1d": 0.0,
+   "etf_5d": -14600000.0,
+   "oi_7d": 2.58,
+   "funding_txt": "mild positive and trending rising versus the prior three daily observations",
+   "poly": {
+    "pergunta": null,
+    "p": null,
+    "preco": null,
+    "dir": "reach",
+    "fim": null
+   },
+   "as_of": "2026-12-12T11:28:46Z"
+  }
  }
 }

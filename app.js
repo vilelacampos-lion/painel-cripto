@@ -137,7 +137,8 @@
     var v = {};
     if (a === "BTC" && base.ref) { var rp = refv("rp"), sth = refv("sth_rp"), lth = refv("lth_rp"); v = { mvrv: p / rp, sth: p / sth, lth: p / lth, drp: (p / rp - 1) * 100 }; }
 
-    var dados = { a: a, A: A, cfg: cfg, p: p, s: s, t: t, o: o, mk: mk, px7: px7, prem: prem, fg: fg, fgLab: fgLab, fgMes: fgMes, fgData: fgData, v: v,
+    var C = base.fng || {}, dp = (C.deep || {})[a] || {}, mac = C.macro || {}, merc = C.mercado || {};
+    var dados = { a: a, A: A, cfg: cfg, p: p, s: s, t: t, o: o, mk: mk, px7: px7, prem: prem, fg: fg, fgLab: fgLab, fgMes: fgMes, fgData: fgData, v: v, dp: dp, mac: mac, merc: merc,
       ytd: ok(fimAno) ? (p / fimAno - 1) * 100 : null, brl: ok(base.fx) && ok(p) ? p * base.fx : null };
     dados.ci = ciclo(a, p, dados.brl, dia);
     dados.vars = variacoes(p, o, dia);
@@ -205,16 +206,24 @@
       leitura: ok(t.smc) ? itens(["Preço " + lado(t.smc) + " da média simples de " + t.rc + " (" + usd(t.smc) + ")", "EMA de " + t.rc + " em " + usd(t.emc), ok(t.rsi) ? "RSI 14 (" + d.cfg.nome + ") em " + dc(t.rsi, 1) + (t.rsi < 30 ? ", sobrevendido" : t.rsi > 70 ? ", sobrecomprado" : "") : null]) : "Histórico insuficiente para a média de " + t.rc });
     rows.push({ bloco: "Técnico (" + t.rl + ")", sinal: faixa(t.sml, t.eml), h: cp,
       leitura: ok(t.sml) ? itens(["Preço " + lado(t.sml) + " da média simples de " + t.rl + " (" + usd(t.sml) + ")", "EMA de " + t.rl + " em " + usd(t.eml), ok(t.macd) ? "Histograma MACD (" + d.cfg.nome + ") em " + sign(t.macd) + px(Math.abs(t.macd)) : null]) : "Histórico insuficiente para a média de " + t.rl });
-    var rel = null, relPt = null;
-    if (ok(d.o.oi7) && ok(d.px7)) {
-      var up = d.px7 > 0, oiUp = d.o.oi7 > 0;
-      rel = !up && oiUp ? -1 : !up && !oiUp ? -1 : 1;
-      relPt = !up && oiUp ? "Vendidos pressionando" : !up && !oiUp ? "Comprados saindo" : up && !oiUp ? "Vendidos recomprando" : "Comprados entrando";
-    }
-    d.perp = relPt;
-    rows.push({ bloco: "Derivativos", sinal: rel, h: cp, leitura: rel != null ? itens([relPt, "Preço " + pct(d.px7) + " e open interest " + pct(d.o.oi7) + " em 7 dias", ok(d.o.funding) ? "Funding " + dc(d.o.funding, 4) + "% por período (Bybit)" : null]) : "Sem dado de derivativos" });
-    rows.push({ bloco: "Demanda nos EUA", sinal: ok(d.prem) ? (d.prem > 0.02 ? 1 : d.prem < -0.02 ? -1 : 0) : null, h: cp,
-      leitura: ok(d.prem) ? itens(["Prêmio Coinbase de " + pct(d.prem, 3), d.prem < -0.02 ? "Compradores dos EUA pagando menos que o resto do mercado" : d.prem > 0.02 ? "Compradores dos EUA pagando mais que o resto do mercado" : "Sem diferença relevante"]) : "Sem dado" });
+    // Derivativos, Fluxo institucional e Macro e liquidez: mesmas regras e mesmas fontes do painel privado (relatórios do CoinMarketCap, cópia diária em data/cmc.json)
+    var PT = { shorts_pressing: "Vendidos pressionando", longs_unwinding: "Comprados saindo", shorts_covering: "Vendidos recomprando", longs_building: "Comprados entrando" };
+    var dp = d.dp || {}, relK = null, oi7 = ok(dp.oi_7d) ? +dp.oi_7d : d.o.oi7, oiFonte = ok(dp.oi_7d) ? "CMC" : "Bybit";
+    if (d.a === "BTC" && dp.perp_relation) relK = dp.perp_relation;
+    else if (ok(oi7) && ok(d.px7)) { var up = d.px7 > 0, oiUp = oi7 > 0; relK = !up && oiUp ? "shorts_pressing" : !up ? "longs_unwinding" : !oiUp ? "shorts_covering" : "longs_building"; }
+    var rel = !relK ? null : (relK === "shorts_pressing" || relK === "longs_unwinding") ? -1 : (relK === "shorts_covering" || relK === "longs_building") ? 1 : 0;
+    var relPt = relK ? (PT[relK] || dp.perp_pt || String(relK).replace(/_/g, " ")) : null;
+    d.perp = relPt; d.oi7 = oi7;
+    rows.push({ bloco: "Derivativos", sinal: rel, h: cp, leitura: rel != null ? itens([relPt, ok(oi7) ? "Open interest " + pct(oi7) + " em 7 dias (" + oiFonte + ")" : null, ok(d.merc.funding_pct) ? "Funding médio do mercado em " + dc(d.merc.funding_pct, 4) + "%" : ok(d.o.funding) ? "Funding " + dc(d.o.funding, 4) + "% por período (Bybit)" : null]) : "Sem dado de derivativos" });
+    var e5 = ok(dp.etf_5d) ? +dp.etf_5d : null, cbp = ok(dp.cb_premium) ? +dp.cb_premium : d.prem, flx = null;
+    if (d.a === "BTC") flx = e5 == null || !ok(cbp) ? null : (e5 < 0 && cbp < 0) ? -1 : (e5 > 0 && cbp > 0) ? 1 : 0;
+    else if (e5 != null) flx = e5 < 0 ? -1 : e5 > 0 ? 1 : 0;
+    d.cbp = cbp;
+    rows.push({ bloco: "Fluxo institucional", sinal: flx, h: cp, leitura: e5 != null ? itens(["ETFs " + (e5 < 0 ? "−" : "+") + "US$ " + n0(Math.abs(e5) / 1e6) + " mi em 5 pregões", d.a === "BTC" ? "Prêmio Coinbase " + (ok(cbp) ? pct(cbp, 3) : "—") : null])
+      : d.a === "XRP" ? "Sem fluxo de ETF acompanhado para XRP nesta fonte" : "Sem dado de ETFs" });
+    var lq = d.mac.liquidez || "";
+    rows.push({ bloco: "Macro e liquidez", sinal: !lq ? null : /tight/.test(lq) ? -1 : /eas/.test(lq) ? 1 : 0, h: cp,
+      leitura: lq ? itens(["Liquidez do mercado: " + (d.mac.liquidez_pt || "—"), ok(d.mac.corr_nasdaq) ? "Correlação BTC × Nasdaq (30 dias): " + dc(d.mac.corr_nasdaq, 2) : null]) : "Sem dado" });
     rows.push({ bloco: "Sentimento (contrário)", sinal: ok(d.fg) ? (d.fg <= 20 ? 1 : d.fg >= 80 ? -1 : 0) : null, h: ml,
       leitura: ok(d.fg) ? itens(["Fear & Greed do CoinMarketCap em " + d.fg + " (" + d.fgLab + "), leitura de " + d.fgData, ok(d.fgMes) ? "Há um mês: " + d.fgMes : null]) : "Sem dado" });
     var m = d.v.mvrv, sm = d.v.sth;
@@ -346,6 +355,55 @@
     new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting && !grafVisivel) { grafVisivel = true; animaGrafico(); } else if (!en.isIntersecting) grafVisivel = false; });
     }, { threshold: 0.35 }).observe(document.getElementById("grafico"));
+  }
+  function refRow(id) { return base.ref && base.ref.rows ? base.ref.rows.filter(function (r) { return r.id === id; })[0] || null : null; }
+  function etfGrafico(d) {
+    var el = $("etf-ch"), C = base.fng || {}, rows = (C.etf_diario_btc || []).slice(-30); if (!el) return;
+    el.replaceChildren();
+    if (d.a !== "BTC") { txt("etf-nota", d.a === "XRP" ? "Sem fluxo de ETF acompanhado para o XRP nesta fonte." : "O fluxo diário fica só para o BTC; para esta moeda, a soma de 5 pregões está em “Fluxo institucional e macro”."); return; }
+    txt("etf-nota", "Fluxo líquido diário dos ETFs spot de BTC nos EUA, só pregões já liquidados (CoinMarketCap, cópia diária). Passe o mouse ou toque nas barras.");
+    if (!rows.length) { el.textContent = "Sem dado."; return; }
+    var w = el.clientWidth || 320, h = 220, m = { t: 18, r: 8, b: 28, l: 46 };
+    var svg = d3.select(el).append("svg").attr("viewBox", "0 0 " + w + " " + h).attr("role", "img").attr("aria-label", "Fluxo líquido diário dos ETFs spot de bitcoin, em milhões de dólares");
+    var x = d3.scaleBand().domain(rows.map(function (r) { return r.data; })).range([m.l, w - m.r]).padding(0.25);
+    var ext = d3.extent(rows, function (r) { return r.fluxo / 1e6; });
+    var y = d3.scaleLinear().domain([Math.min(0, ext[0]), Math.max(0, ext[1])]).nice().range([h - m.b, m.t]);
+    svg.append("g").attr("class", "ax").attr("transform", "translate(" + m.l + ",0)").call(d3.axisLeft(y).ticks(4).tickFormat(function (v) { return n0(v); })).call(function (g) { g.select(".domain").remove(); });
+    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("class", "zero");
+    var tip = document.createElement("div"); tip.className = "etf-tip"; tip.hidden = true; el.appendChild(tip);
+    svg.selectAll("rect").data(rows).join("rect").attr("x", function (r) { return x(r.data); }).attr("width", x.bandwidth())
+      .attr("y", function (r) { return y(Math.max(0, r.fluxo / 1e6)); }).attr("height", function (r) { return Math.abs(y(r.fluxo / 1e6) - y(0)); })
+      .attr("class", function (r) { return r.fluxo < 0 ? "neg" : "pos"; })
+      .on("mouseenter click", function (ev, r) { tip.textContent = r.data.split("-").reverse().join("/") + ": " + (r.fluxo < 0 ? "−" : "+") + "US$ " + n1(Math.abs(r.fluxo) / 1e6) + " mi"; tip.hidden = false; tip.style.left = Math.min(x(r.data), w - 180) + "px"; })
+      .on("mouseleave", function () { tip.hidden = true; });
+    var every = Math.ceil(rows.length / Math.max(1, Math.floor((w - m.l) / 52)));
+    svg.selectAll("text.xl").data(rows.filter(function (r, i) { return i % every === 0; })).join("text").attr("class", "xl")
+      .attr("x", function (r) { return x(r.data) + x.bandwidth() / 2; }).attr("y", h - 8).attr("text-anchor", "middle").text(function (r) { var p = r.data.split("-"); return p[2] + "/" + p[1]; });
+  }
+  function polyBarras(d) {
+    var el = $("poly-bars"); if (!el) return; el.replaceChildren();
+    var dp = d.dp || {}, P = dp.poly || {}, rows = [];
+    if (d.a === "BTC" && P.dips) rows = P.dips.slice().sort(function (a, b) { return b.preco - a.preco; }).map(function (x) { return { rot: "≤ " + usd(x.preco), p: x.p * 100 }; });
+    else if (P.p != null && P.preco != null) rows = [{ rot: (P.dir === "dip" ? "≤ " : "≥ ") + usd(P.preco), p: P.p * 100 }];
+    if (!rows.length) { el.textContent = "Sem mercado acompanhado para esta moeda agora."; return; }
+    rows.forEach(function (r) {
+      var row = document.createElement("div"), a = document.createElement("span"), tr = document.createElement("span"), fl = document.createElement("i"), c = document.createElement("b");
+      row.className = "poly-row"; a.textContent = r.rot; tr.className = "poly-tr"; fl.style.width = Math.max(1, r.p) + "%"; tr.appendChild(fl);
+      c.textContent = n1(r.p) + "%"; row.append(a, tr, c); el.appendChild(row);
+    });
+    var tit = d.a === "BTC" ? P.titulo : P.pergunta, fim = P.fim ? String(P.fim).slice(0, 10).split("-").reverse().join("/") : null;
+    txt("poly-nota", (tit ? "“" + tit + "”" + (fim ? ", vence em " + fim : "") + ". " : "") + "Mercados de previsão refletem apostas, não fundamentos. Fonte: Polymarket, via relatório do CoinMarketCap (cópia diária).");
+  }
+  function agenda() {
+    var C = base.fng || {}, ev = ((C.macro || {}).eventos || []).filter(function (e) { return Date.parse(e.ts) > Date.now() - 36e5; });
+    var tb = $("t-agenda"); if (!tb) return; tb.replaceChildren();
+    if (!ev.length) { var tr0 = document.createElement("tr"), td0 = document.createElement("td"); td0.colSpan = 3; td0.textContent = "Sem eventos na agenda copiada."; tr0.appendChild(td0); tb.appendChild(tr0); return; }
+    ev.forEach(function (e) {
+      var tr = document.createElement("tr"), dt = new Date(e.ts);
+      [dt.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }), e.evento, e.importancia === 3 ? "Alta" : e.importancia === 2 ? "Média" : "Baixa"]
+        .forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
   }
   function grafico(d) {
     var el = $("chart"), leg = $("leg"); el.replaceChildren(); leg.replaceChildren();
@@ -524,11 +582,21 @@
     tiles("tiles-tec", [["RSI 14 (" + d.cfg.nome + ")", ok(t.rsi) ? dc(t.rsi, 1) : "—"], ["Histograma MACD", ok(t.macd) ? sign(t.macd) + px(Math.abs(t.macd)) : "—", tone(t.macd)],
       ["Média simples de " + t.rc, usd(t.smc)], ["EMA de " + t.rc, usd(t.emc)], ["Média simples de " + t.rl, usd(t.sml)], ["EMA de " + t.rl, usd(t.eml)],
       ["Preço ÷ média curta", ok(t.smc) ? n2(d.p / t.smc) : "—"], ["Mínima de " + t.rj, usd(t.min)]]);
-    tiles("tiles-der", [["Posicionamento em perpétuos", d.perp || "—"], ["Open interest em 7 dias", pct(d.o.oi7), tone(d.o.oi7)], ["Funding por período", ok(d.o.funding) ? dc(d.o.funding, 4) + "%" : "—"],
-      ["Prêmio Coinbase", pct(d.prem, 3), tone(d.prem)], ["Fear & Greed (CoinMarketCap)", ok(d.fg) ? String(d.fg) : "—"], ["Fear & Greed há 1 mês", ok(d.fgMes) ? String(d.fgMes) : "—"]]);
+    var M = d.merc || {}, F0 = base.fng && base.fng.fear_greed, dp = d.dp || {}, mac = d.mac || {}, BTC0 = d.a === "BTC";
+    tiles("tiles-der", [["Fear & Greed (mercado)", ok(d.fg) ? String(d.fg) : "—"], ["Fear & Greed há 1 mês", ok(d.fgMes) ? String(d.fgMes) : "—"],
+      ["Posicionamento em perpétuos", d.perp || "—"], ["Open interest em 7 dias", pct(d.oi7), tone(d.oi7)], ["Funding médio (mercado)", ok(M.funding_pct) ? dc(M.funding_pct, 4) + "%" : "—"]]);
+    function mi(v) { return ok(v) ? (v < 0 ? "−" : "+") + "US$ " + n1(Math.abs(v) / 1e6) + " mi" : "—"; }
+    var fed = refRow("fed_hike");
+    tiles("tiles-flx", (d.a !== "XRP" ? [["ETFs: fluxo de 5 pregões", mi(dp.etf_5d), tone(dp.etf_5d)]] : [])
+      .concat(BTC0 ? [["Sequência de pregões", ok(dp.etf_streak) ? (dp.etf_streak > 0 ? "+" : dp.etf_streak < 0 ? "−" : "") + Math.abs(dp.etf_streak) : "—", tone(dp.etf_streak)], ["Prêmio Coinbase", pct(d.cbp, 3), tone(d.cbp)]] : [])
+      .concat([["Regime de liquidez (mercado)", mac.liquidez_pt || "—"], ["Correlação BTC × Nasdaq (30d)", ok(mac.corr_nasdaq) ? n2(mac.corr_nasdaq) : "—"],
+        ["Prob. de alta do Fed" + (fed ? " (" + fed.data.split("-").reverse().join("/") + ")" : ""), fed && ok(fed.valor) ? n1(fed.valor) + "%" : "—"]]));
+    txt("flx-nota", d.a === "XRP" ? "Para o XRP não há fluxo de ETF acompanhado nesta fonte." : "ETFs, prêmio Coinbase e liquidez do relatório do CoinMarketCap" + (dp.etf_as_of ? " (pregões até " + dp.etf_as_of.split("-").reverse().join("/") + ")" : "") + ", copiados uma vez por dia. Fed pela referência semanal (CME).");
+    etfGrafico(d); polyBarras(d); agenda();
     if (d.a === "BTC" && base.ref) {
       tiles("tiles-onc", [["MVRV (preço ÷ Realized Price)", dc(d.v.mvrv, 2)], ["STH-MVRV (holders curtos)", dc(d.v.sth, 2)], ["LTH-MVRV (holders longos)", dc(d.v.lth, 2)],
-        ["Distância do Realized Price", pct(d.v.drp)], ["Oferta parada há mais de 1 ano", ok(refv("hodl_1y")) ? n1(refv("hodl_1y")) + "%" : "—"], ["Oferta em prejuízo", ok(refv("supply_loss")) ? n0(refv("supply_loss")) + "%" : "—"]]);
+        ["Distância do Realized Price", pct(d.v.drp)], ["Oferta parada há mais de 1 ano", ok(refv("hodl_1y")) ? n1(refv("hodl_1y")) + "%" : "—"], ["Oferta em prejuízo", ok(refv("supply_loss")) ? n0(refv("supply_loss")) + "%" : "—"],
+        ["Stablecoins vs pico de 2026", ok(refv("stable_now")) && ok(refv("stable_peak")) ? pct((refv("stable_now") / refv("stable_peak") - 1) * 100) : "—", ok(refv("stable_now")) && ok(refv("stable_peak")) ? tone(refv("stable_now") - refv("stable_peak")) : null]]);
       txt("onc-nota", "Custos on-chain da referência de " + base.ref.atualizado.split("-").reverse().join("/") + ", atualizada semanalmente; os MVRV usam o preço ao vivo.");
     } else { tiles("tiles-onc", []); txt("onc-nota", "MVRV e custos on-chain acompanhados só para o BTC. Para esta moeda, o Viés Médio/Longo Prazo usa sentimento e Mayer Multiple."); }
     var ci = d.ci, BTC = d.a === "BTC";

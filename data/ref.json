@@ -157,6 +157,18 @@
    "nota": "",
    "faixa_min": null,
    "faixa_max": null
+  },
+  {
+   "grupo": "metrica",
+   "id": "fed_hike",
+   "rotulo": "Probabilidade de alta de 0,25 p.p. no FOMC 8–9/12",
+   "valor": 94.6,
+   "unidade": "%",
+   "data": "2026-12-04",
+   "fonte": "CME Group (vídeo de 04/12, após o payroll)",
+   "nota": "3,75–4,00% → 4,00–4,25%; 5,4% para alta de 0,5 p.p.",
+   "faixa_min": null,
+   "faixa_max": null
   }
  ]
 }
