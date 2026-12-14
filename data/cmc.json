@@ -1,13 +1,13 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-13T02:25:31Z",
- "referente": "2026-12-13",
+ "atualizado": "2026-12-14T02:24:28Z",
+ "referente": "2026-12-14",
  "fear_greed": {
-  "atual": 5,
+  "atual": 6,
   "rotulo": "Medo extremo",
   "ontem": 5,
   "semana": 3,
-  "mes": 18,
+  "mes": 14,
   "max_ano": {
    "valor": 82,
    "rotulo": "Ganância extrema",
@@ -20,27 +20,27 @@
   }
  },
  "dominancia_btc": {
-  "atual": 55.6,
-  "ontem": 55.2,
-  "semana": 54.0,
-  "mes": 60.1,
+  "atual": 55.3,
+  "ontem": 55.5,
+  "semana": 54.8,
+  "mes": 59.6,
   "tres_meses": 57.7,
   "tres_meses_data": "2026-08-31",
   "tres_meses_fonte": "valor aproximado da Mudrex (fim de ago/2026), até o site completar 90 dias de leituras diárias do CoinMarketCap"
  },
  "mercado": {
-  "funding_pct": 0.0014268,
-  "oi_total": 261660000000.00003
+  "funding_pct": 0.00051961,
+  "oi_total": 264540000000.00003
  },
  "macro": {
   "liquidez": "liquidity_tightening",
   "liquidez_pt": "Apertando",
-  "corr_nasdaq": 0.4136,
-  "estado": "headwind",
+  "corr_nasdaq": 0.4355,
+  "estado": "quiet",
   "eventos": [
    {
-    "evento": "Fed Bowman Speech",
-    "ts": "2026-12-15T12:00:00Z",
+    "evento": "Fed Musalem Speech",
+    "ts": "2026-12-14T13:30:00Z",
     "importancia": 2
    },
    {
@@ -105,62 +105,62 @@
  ],
  "deep": {
   "BTC": {
-   "perp_relation": "unconfirmed_rally",
-   "perp_pt": "Alta sem confirmação",
-   "oi_7d": 0.4812,
-   "funding": 0.001558,
+   "perp_relation": "flat",
+   "perp_pt": "flat",
+   "oi_7d": -5.4815,
+   "funding": -0.000788,
    "etf_1d": -197200000.0,
    "etf_5d": 571300000.0,
    "etf_streak": -2,
    "etf_as_of": "2026-12-11",
-   "cb_premium": -0.0376,
-   "liq_acima": 49023.37,
-   "liq_abaixo": 45508.25,
+   "cb_premium": -0.0689,
+   "liq_acima": 49160.1,
+   "liq_abaixo": 46222.5,
    "suporte": 46646.18,
-   "resistencia": 49023.37,
+   "resistencia": 49160.1,
    "poly": {
     "titulo": "What price will Bitcoin hit in 2026?",
     "fim": "2027-01-01",
     "dips": [
      {
       "preco": 30000.0,
-      "p": 0.0465
+      "p": 0.0545
      },
      {
       "preco": 35000.0,
-      "p": 0.1015
+      "p": 0.1035
      },
      {
       "preco": 40000.0,
-      "p": 0.253
+      "p": 0.2595
      },
      {
       "preco": 45000.0,
-      "p": 0.655
+      "p": 0.685
      }
     ]
    },
-   "as_of": "2026-12-13T02:23:45Z"
+   "as_of": "2026-12-14T02:21:28Z"
   },
   "ETH": {
    "etf_1d": -3000000.0,
    "etf_5d": -21700000.0,
-   "oi_7d": 1.31,
+   "oi_7d": 3.05,
    "funding_txt": "neutral and trending falling versus the prior three daily observations",
    "poly": {
     "pergunta": "Will Ethereum reach $1,750 by December 31, 2026?",
-    "p": 0.19,
+    "p": 0.185,
     "preco": 1750.0,
     "dir": "reach",
     "fim": "2027-01-01T05:00:00Z"
    },
-   "as_of": "2026-12-13T02:23:41Z"
+   "as_of": "2026-12-14T02:23:38Z"
   },
   "SOL": {
    "etf_1d": 0.0,
    "etf_5d": -14600000.0,
-   "oi_7d": -4.14,
-   "funding_txt": "neutral and trending rising versus the prior three daily observations",
+   "oi_7d": 0.05,
+   "funding_txt": "neutral and trending falling versus the prior three daily observations",
    "poly": {
     "pergunta": "Will Solana reach $70 by December 31, 2026?",
     "p": 0.235,
@@ -168,7 +168,7 @@
     "dir": "reach",
     "fim": "2027-01-01T05:00:00Z"
    },
-   "as_of": "2026-12-13T02:23:42Z"
+   "as_of": "2026-12-14T02:23:36Z"
   }
  }
 }
