@@ -12,6 +12,13 @@ def secoes(html):
 
 def html_painel(caminho):
     txt = open(caminho, encoding="utf-8").read()
+    try:  # JSON inteiro (ex.: documento salvo com out_dir, em várias linhas)
+        obj = json.loads(txt)
+        d = obj.get("data", obj) if isinstance(obj, dict) else None
+        if isinstance(d, dict) and isinstance(d.get("text"), str):
+            return d["text"]
+    except ValueError:
+        pass
     for linha in txt.splitlines():
         i = linha.find("{")
         if i < 0:
