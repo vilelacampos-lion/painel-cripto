@@ -11,22 +11,24 @@
   "max_ano": {
    "valor": 82,
    "rotulo": "Ganância extrema",
-   "data": "2026-08-26"
+   "data": "2026-08-27"
   },
   "min_ano": {
    "valor": 2,
    "rotulo": "Medo extremo",
-   "data": "2026-12-04"
-  }
+   "data": "2026-12-05"
+  },
+  "data": "2026-12-15"
  },
  "dominancia_btc": {
-  "atual": 54.9,
-  "ontem": 55.3,
-  "semana": 55.4,
+  "atual": 54.8,
+  "ontem": 55.1,
+  "semana": 54.8,
   "mes": 59.6,
   "tres_meses": 57.7,
   "tres_meses_data": "2026-08-31",
-  "tres_meses_fonte": "valor aproximado da Mudrex (fim de ago/2026), até o site completar 90 dias de leituras diárias do CoinMarketCap"
+  "tres_meses_fonte": "valor aproximado da Mudrex (fim de ago/2026), até o site completar 90 dias de leituras diárias do CoinMarketCap",
+  "data": "2026-12-15"
  },
  "mercado": {
   "funding_pct": -0.001034,
