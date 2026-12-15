@@ -134,13 +134,13 @@
     <div class="tile fg-card"><span class="l">Valores históricos</span><div class="fg-lista" id="fg-hist"></div></div>
     <div class="tile fg-card"><span class="l">Máxima e mínima do ano</span><div class="fg-lista" id="fg-ano"></div></div>
   </div>
-  <p class="note">Índice de 0 a 100 do CoinMarketCap, calculado uma vez por dia: até 25, medo extremo; até 46, medo; até 54, neutro; até 75, ganância; acima, ganância extrema. No placar ele entra ao contrário: medo extremo (20 ou menos) soma +1, ganância extrema (80 ou mais) soma −1. Fonte: <a href="https://coinmarketcap.com/pt-br/charts/fear-and-greed-index/" target="_blank" rel="noopener">CoinMarketCap</a>.</p>
+  <p class="note">Índice de 0 a 100 do CoinMarketCap, calculado uma vez por dia: até 25, medo extremo; até 46, medo; até 54, neutro; até 75, ganância; acima, ganância extrema. No placar ele entra ao contrário: medo extremo (20 ou menos) soma +1, ganância extrema (80 ou mais) soma −1. Fonte: <a href="https://coinmarketcap.com/pt-br/charts/fear-and-greed-index/" target="_blank" rel="noopener">CoinMarketCap</a>. <span class="cmc-data" id="fg-data"></span></p>
 </section>
 
 <section class="card" id="dominancia">
   <h2>Dominância do BTC</h2>
   <div class="dom-linha" id="tiles-dom"></div>
-  <p class="note">Participação do BTC no valor de mercado total (CoinMarketCap, leitura diária). As setas mostram quanto a dominância andou de cada data até agora, em pontos percentuais. Subindo, costuma indicar fuga para o BTC e altcoins mais fracas; caindo, apetite maior por risco. <span id="dom-3m-fonte"></span> Não entra no placar.</p>
+  <p class="note">Participação do BTC no valor de mercado total (CoinMarketCap, leitura diária). As setas mostram quanto a dominância andou de cada data até agora, em pontos percentuais. Subindo, costuma indicar fuga para o BTC e altcoins mais fracas; caindo, apetite maior por risco. <span id="dom-3m-fonte"></span> Não entra no placar. <span class="cmc-data" id="dom-data"></span></p>
 </section>
 
 <section class="card" id="placar">
@@ -250,12 +250,13 @@
   <div class="card">
     <h3>Sentimento e alavancagem</h3>
     <div class="tiles" id="tiles-der"></div>
-    <p class="note">Fear &amp; Greed e funding médio do CoinMarketCap; posicionamento e open interest dos relatórios do CoinMarketCap (cópia diária), ou da Bybit ao vivo quando a moeda não tem relatório.</p>
+    <p class="note">Fear &amp; Greed e funding médio do CoinMarketCap; posicionamento e open interest dos relatórios do CoinMarketCap (cópia diária), ou da Bybit ao vivo quando a moeda não tem relatório. <span class="cmc-data" id="der-data"></span></p>
   </div>
   <div class="card">
     <h3>Fluxo institucional e macro</h3>
     <div class="tiles" id="tiles-flx"></div>
     <p class="note" id="flx-nota">—</p>
+    <p class="note cmc-data" id="flx-data"></p>
   </div>
 </section>
 
@@ -264,11 +265,13 @@
     <h3>ETFs spot nos EUA: fluxo diário (US$ mi)</h3>
     <div class="etf-ch" id="etf-ch"></div>
     <p class="note" id="etf-nota">—</p>
+    <p class="note cmc-data" id="etf-data"></p>
   </div>
   <div class="card">
     <h3>Polymarket: chance de tocar cada preço até o vencimento</h3>
     <div class="poly-bars" id="poly-bars"></div>
     <p class="note" id="poly-nota">Mercados de previsão refletem apostas, não fundamentos.</p>
+    <p class="note cmc-data" id="poly-data"></p>
   </div>
 </section>
 
@@ -278,7 +281,7 @@
     <thead><tr><th>Quando (horário de Brasília)</th><th>Evento</th><th>Importância</th></tr></thead>
     <tbody id="t-agenda"></tbody>
   </table></div>
-  <p class="note">Agenda do relatório de BTC do CoinMarketCap, copiada uma vez por dia. A probabilidade do Fed vem da referência semanal, com a data ao lado.</p>
+  <p class="note">Agenda do relatório de BTC do CoinMarketCap, copiada uma vez por dia. A probabilidade do Fed vem da referência semanal, com a data ao lado. <span class="cmc-data" id="agenda-data"></span></p>
 </section>
 
 <section class="card" id="metodo">

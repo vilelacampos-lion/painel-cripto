@@ -29,7 +29,9 @@
   };
   var COR = ["var(--c0)", "var(--c1)", "var(--c2)"], CORHEX = ["#f7931a", "#ffffff", "#8c8c8c"];
 
-  var st = (function () { var m = (location.hash || "").match(/^#(BTC|ETH|SOL|XRP)-(D|W|M)$/); return { ativo: m ? m[1] : "BTC", periodo: m ? m[2] : "D" }; })();
+  // Moedas ligadas no seletor. ETH, SOL e XRP estão desativados por enquanto (15/12/2026); para religar, volte a pô-los aqui.
+  var ATIVOS_ON = ["BTC"];
+  var st = (function () { var m = (location.hash || "").match(/^#(BTC|ETH|SOL|XRP)-(D|W|M)$/); return { ativo: m && ATIVOS_ON.indexOf(m[1]) >= 0 ? m[1] : "BTC", periodo: m ? m[2] : "D" }; })();
   var base = { hist: [], ref: null, topos: null, mk: {}, fng: null, fx: null, eurusd: null, fxh: { brl: [], eur: [] }, erros: [] };
   var porAtivo = {};
 
@@ -547,9 +549,24 @@
   rede(); setInterval(function () { if (document.visibilityState === "visible") rede(); }, 60e3);
   setInterval(function () { if (tip) txt("rede-min", String(Math.max(0, Math.round((Date.now() / 1000 - tip.timestamp) / 60)))); }, 20e3);
 
+  // Data de cada bloco que vem do CoinMarketCap (data/cmc.json). Sem data própria, vale a da leitura global (referente).
+  function dCmc(v) {
+    if (!v) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v.split("-").reverse().join("/");
+    var t = new Date(v); return isNaN(t) ? null : t.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  }
+  function datasCmc() {
+    var C = base.fng || {}, r = C.referente, fg = dCmc((C.fear_greed || {}).data || r), dom = dCmc((C.dominancia_btc || {}).data || r),
+      fu = dCmc((C.mercado || {}).data || r), rel = dCmc(((C.deep || {}).BTC || {}).as_of);
+    function de(x) { return x ? "Dados do CoinMarketCap de " + x + "." : ""; }
+    txt("fg-data", de(fg)); txt("dom-data", de(dom)); txt("flx-data", de(rel)); txt("etf-data", de(rel)); txt("poly-data", de(rel)); txt("agenda-data", de(rel));
+    var der = [fg && "Fear & Greed de " + fg, fu && "funding de " + fu, rel && "relatório de BTC de " + rel].filter(Boolean);
+    txt("der-data", der.length ? "Dados do CoinMarketCap: " + der.join(" · ") + "." : "");
+  }
+
   function desenha() {
     var d = calcula(), A = d.A, t = d.t;
-    ultimo = d; blocos(d); mcap(d);
+    ultimo = d; blocos(d); mcap(d); datasCmc();
     document.querySelectorAll("[data-ativo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.ativo === st.ativo)); });
     document.querySelectorAll("[data-periodo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.periodo === st.periodo)); });
     txt("lead-nome", A.nome); txt("lead-per", d.cfg.nome); txt("lead-curto", d.vies.curtoLab); txt("lead-longo", d.vies.longoLab); txt("lead-comb", d.vies.comb); ["lead-curto", "lead-longo"].forEach(function (id, i) { var v = i ? d.vies.longo : d.vies.curto; var e = $(id); if (e) { e.dataset.tom = !ok(v) ? "" : v <= -0.33 ? "neg" : v >= 0.33 ? "pos" : "neu"; var ln = e.closest(".hx-linha"); if (ln && ok(v)) ln.style.setProperty("--v", ((Math.max(-1, Math.min(1, v)) + 1) / 2).toFixed(3)); } }); txt("comb-lab", d.vies.comb); txt("comb-txt", d.vies.combTxt);
@@ -679,7 +696,10 @@
     txt("status", "Carregando " + st.ativo + "…");
     return carregaAtivo(st.ativo).then(desenha);
   }
-  document.querySelectorAll("[data-ativo]").forEach(function (b) { b.addEventListener("click", function () { st.ativo = b.dataset.ativo; vai(false); }); });
+  document.querySelectorAll("[data-ativo]").forEach(function (b) {
+    if (ATIVOS_ON.indexOf(b.dataset.ativo) < 0) { b.hidden = true; b.style.display = "none"; return; }
+    b.addEventListener("click", function () { st.ativo = b.dataset.ativo; vai(false); });
+  });
   document.querySelectorAll("[data-periodo]").forEach(function (b) { b.addEventListener("click", function () { st.periodo = b.dataset.periodo; vai(false); }); });
   $("atualizar").addEventListener("click", function () { carregaBase(false).then(function () { return vai(true); }); });
   window.addEventListener("painel:liq", function () { if (porAtivo[st.ativo]) desenha(); });

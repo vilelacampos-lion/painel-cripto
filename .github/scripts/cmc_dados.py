@@ -3,10 +3,16 @@ pela tarefa agendada diária. Usa as mesmas regras dos carregadores do painel pr
 eth_deep, sol_deep), para que o placar do site e o do painel leiam os mesmos números.
 
 Uso: python .github/scripts/cmc_dados.py --global g.txt [--btc b.txt] [--eth e.txt] [--sol s.txt]
-Cada arquivo pode ser a saída crua da ferramenta (a primeira linha é o JSON). Arquivo ausente ou com
-erro mantém o bloco anterior de data/cmc.json."""
-import argparse, json, re, sys
+Cada arquivo pode ser a saída crua da ferramenta (a primeira linha é o JSON) ou só os campos que este
+script lê. Arquivo ausente ou com erro mantém o bloco anterior de data/cmc.json.
+
+Desde 15/12/2026 o Fear & Greed e a dominância vêm da API pública (sem chave) do CoinMarketCap, numa
+GitHub Action diária: python .github/scripts/cmc_dados.py --publico. A tarefa agendada manda no --global
+só open interest e funding, e no --btc o relatório de BTC. ETH e SOL estão desativados por enquanto."""
+import argparse, json, re, sys, time, urllib.error, urllib.request
 from datetime import date, datetime, timedelta, timezone
+
+PUBLICA = "https://pro-api.coinmarketcap.com/public-api"
 
 CMC, DOM = "data/cmc.json", "data/dom_hist.json"
 ROT = {"extreme fear": "Medo extremo", "fear": "Medo", "neutral": "Neutro", "greed": "Ganância", "extreme greed": "Ganância extrema"}
@@ -74,23 +80,116 @@ def bloco_global(g, velho, hist):
         hb = b.get("history") or {}
         atual = n(b.get("current"))
         dom.update({"atual": round(atual, 1), "ontem": r1(n(hb.get("yesterday"))), "semana": r1(n(hb.get("last_week"))), "mes": r1(n(hb.get("last_month")))})
-        hoje = date.today().isoformat()
-        hist[:] = [x for x in hist if x["d"] != hoje] + [{"d": hoje, "v": round(atual, 2)}]
-        hist[:] = hist[-120:]
-        velhos = [x for x in hist if (date.today() - date.fromisoformat(x["d"])).days >= 88]
-        if velhos:
-            alvo = date.today() - timedelta(days=90)
-            x = min(velhos, key=lambda x: abs((date.fromisoformat(x["d"]) - alvo).days))
-            dom.update({"tres_meses": round(x["v"], 1), "tres_meses_data": x["d"], "tres_meses_fonte": "CoinMarketCap (leitura diária guardada pelo site)"})
+        guarda_dom(dom, atual, hist)
     lev = g.get("leverage") or {}
-    mercado = {"funding_pct": n(((lev.get("funding_rate") or {}).get("average") or {}).get("current")),
-               "oi_total": n(((lev.get("open_interest") or {}).get("total") or {}).get("current"))}
+    mercado = dict(velho.get("mercado") or {})
+    novo_m = {"funding_pct": n(((lev.get("funding_rate") or {}).get("average") or {}).get("current")),
+              "oi_total": n(((lev.get("open_interest") or {}).get("total") or {}).get("current"))}
+    if any(v is not None for v in novo_m.values()):
+        mercado.update({k: v for k, v in novo_m.items() if v is not None})
+        mercado["data"] = date.today().isoformat()
     ref = None
-    try:
-        ref = datetime.strptime(" ".join(str(g.get("last_updated")).split()[:3]), "%d %B %Y").date().isoformat()
-    except ValueError:
-        pass
+    if cur.get("index") is not None:
+        try:
+            ref = datetime.strptime(" ".join(str(g.get("last_updated")).split()[:3]), "%d %B %Y").date().isoformat()
+            fg["data"] = ref
+        except ValueError:
+            pass
     return fg, dom, mercado, ref
+
+
+def guarda_dom(dom, atual, hist):
+    """Guarda a leitura de hoje em data/dom_hist.json e completa a dominância de 3 meses com ela."""
+    hoje = date.today().isoformat()
+    dom["data"] = hoje
+    hist[:] = [x for x in hist if x["d"] != hoje] + [{"d": hoje, "v": round(atual, 2)}]
+    hist[:] = hist[-120:]
+    velhos = [x for x in hist if (date.today() - date.fromisoformat(x["d"])).days >= 88]
+    if velhos:
+        alvo = date.today() - timedelta(days=90)
+        x = min(velhos, key=lambda x: abs((date.fromisoformat(x["d"]) - alvo).days))
+        dom.update({"tres_meses": round(x["v"], 1), "tres_meses_data": x["d"], "tres_meses_fonte": "CoinMarketCap (leitura diária guardada pelo site)"})
+
+
+def baixa(caminho, **q):
+    """GET na API pública (sem chave) do CoinMarketCap, com nova tentativa se ela pedir para esperar (429)."""
+    url = PUBLICA + caminho + ("?" + "&".join(f"{k}={v}" for k, v in q.items()) if q else "")
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "painel-cripto/1.0 (+https://github.com/vilelacampos-lion/painel-cripto)"})
+    for espera in (1, 2, 4, 8, None):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                j = json.load(r)
+            st = j.get("status") or {}
+            if str(st.get("error_code", "0")) not in ("0", "None"):
+                raise ValueError(st.get("error_message") or st.get("error_code"))
+            return j.get("data")
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or espera is None:
+                raise
+            time.sleep(espera)
+
+
+def bloco_publico(velho, hist):
+    """Fear & Greed e dominância da API pública. Devolve (fear_greed, dominancia_btc, referente, erros)."""
+    erros = []
+    fg, dom, ref = dict(velho.get("fear_greed") or {}), dict(velho.get("dominancia_btc") or {}), velho.get("referente")
+    try:
+        serie = baixa("/v3/fear-and-greed/historical", limit=400) or []
+        dias = {}
+        for x in serie:
+            d = datetime.fromtimestamp(int(x["timestamp"]), timezone.utc).date()
+            dias.setdefault(d, x)
+        if not dias:
+            raise ValueError("histórico vazio")
+        ult = max(dias)
+        try:
+            agora = baixa("/v3/fear-and-greed/latest") or {}
+            if agora.get("value") is not None:
+                d = datetime.fromisoformat(str(agora.get("update_time")).replace("Z", "+00:00")).date()
+                dias[d] = {"value": agora["value"], "value_classification": agora.get("value_classification")}
+                ult = max(ult, d)
+        except Exception as e:
+            erros.append(f"fear&greed latest: {e}")
+
+        def em(k):
+            x = dias.get(ult - timedelta(days=k))
+            return int(x["value"]) if x else None
+
+        def rot(x):
+            return ROT.get(str(x.get("value_classification", "")).lower(), x.get("value_classification"))
+
+        cur = dias[ult]
+        fg.update({"atual": int(cur["value"]), "rotulo": rot(cur), "ontem": em(1), "semana": em(7), "mes": em(30), "data": ult.isoformat()})
+        ano = [(d, x) for d, x in dias.items() if (ult - d).days < 365]
+        for chave, f in (("max_ano", max), ("min_ano", min)):
+            d, x = f(ano, key=lambda t: (int(t[1]["value"]), t[0] if f is max else -t[0].toordinal()))
+            fg[chave] = {"valor": int(x["value"]), "rotulo": rot(x), "data": d.isoformat()}
+        ref = ult.isoformat()
+    except Exception as e:
+        erros.append(f"fear&greed: {e}")
+    try:
+        g = baixa("/v1/global-metrics/quotes/latest", convert="USD") or {}
+        atual = n(g.get("btc_dominance"))
+        if atual is None:
+            raise ValueError("sem btc_dominance")
+        hoje = date.today()
+
+        def antes(k):
+            xs = [x for x in hist if (hoje - date.fromisoformat(x["d"])).days >= k]
+            if not xs:
+                return None
+            x = min(xs, key=lambda x: abs((hoje - date.fromisoformat(x["d"])).days - k))
+            return r1(x["v"]) if abs((hoje - date.fromisoformat(x["d"])).days - k) <= 2 else None
+
+        dom.update({"atual": round(atual, 1), "ontem": r1(n(g.get("btc_dominance_yesterday")))})
+        for chave, k in (("semana", 7), ("mes", 30)):
+            v = antes(k)
+            if v is not None:
+                dom[chave] = v
+        guarda_dom(dom, atual, hist)
+    except Exception as e:
+        erros.append(f"dominância: {e}")
+    return fg, dom, ref, erros
 
 
 def r1(v):
@@ -159,6 +258,7 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ("global", "btc", "eth", "sol"):
         ap.add_argument("--" + k)
+    ap.add_argument("--publico", action="store_true", help="Fear & Greed e dominância da API pública (GitHub Action)")
     a = ap.parse_args()
     try:
         velho = json.load(open(CMC, encoding="utf-8"))
@@ -170,6 +270,22 @@ def main():
         hist = []
     novo = dict(velho)
     novo["fonte"] = "CoinMarketCap"
+    if a.publico:
+        fg, dom, ref, erros = bloco_publico(velho, hist)
+        novo.update({"fear_greed": fg, "dominancia_btc": dom})
+        if ref:
+            novo["referente"] = ref
+        for e in erros:
+            print(e, file=sys.stderr)
+        graves = [e for e in erros if e.startswith(("fear&greed:", "dominância:"))]
+        if len(graves) == 2:
+            sys.exit("API pública do CoinMarketCap: nada atualizado")
+        json.dump(novo, open(CMC, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump(hist, open(DOM, "w", encoding="utf-8"), ensure_ascii=False)
+        print("ok: público", "| F&G", fg.get("atual"), fg.get("data"), "| dominância", dom.get("atual"), dom.get("data"))
+        if graves:
+            sys.exit("Parte não atualizada (o resto foi gravado): " + "; ".join(graves))
+        return
     g = le(a.__dict__["global"])
     if g:
         try:

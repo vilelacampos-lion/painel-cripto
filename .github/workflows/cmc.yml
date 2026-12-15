@@ -1,0 +1,33 @@
+# Fear & Greed e dominância do BTC pela API pública (sem chave) do CoinMarketCap, uma vez por dia,
+# antes da tarefa agendada das 23h23 (Brasília). Não gasta os créditos da conta do CoinMarketCap.
+# Open interest, funding e o relatório de BTC continuam vindo da tarefa agendada.
+name: CoinMarketCap público
+on:
+  schedule:
+    - cron: "41 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cmc
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Coletar Fear & Greed e dominância
+        run: python .github/scripts/cmc_dados.py --publico
+      - name: Salvar no repositório
+        if: always()
+        run: |
+          git config user.name "cmc-publico"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/cmc.json data/dom_hist.json
+          git diff --cached --quiet && { echo "Nada mudou"; exit 0; }
+          git commit -m "CoinMarketCap público $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
