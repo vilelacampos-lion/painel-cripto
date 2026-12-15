@@ -163,7 +163,8 @@ def bloco_publico(velho, hist):
         ano = [(d, x) for d, x in dias.items() if (ult - d).days < 365]
         for chave, f in (("max_ano", max), ("min_ano", min)):
             d, x = f(ano, key=lambda t: (int(t[1]["value"]), t[0] if f is max else -t[0].toordinal()))
-            fg[chave] = {"valor": int(x["value"]), "rotulo": rot(x), "data": d.isoformat()}
+            # mesma convenção do painel (dia_antes): o retrato das 00:00 UTC é do dia anterior
+            fg[chave] = {"valor": int(x["value"]), "rotulo": rot(x), "data": (d - timedelta(days=1)).isoformat()}
         ref = ult.isoformat()
     except Exception as e:
         erros.append(f"fear&greed: {e}")
