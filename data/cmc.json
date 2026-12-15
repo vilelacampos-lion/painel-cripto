@@ -1,13 +1,13 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-14T02:24:28Z",
- "referente": "2026-12-14",
+ "atualizado": "2026-12-15T02:25:18Z",
+ "referente": "2026-12-15",
  "fear_greed": {
-  "atual": 6,
+  "atual": 5,
   "rotulo": "Medo extremo",
   "ontem": 5,
   "semana": 3,
-  "mes": 14,
+  "mes": 13,
   "max_ano": {
    "valor": 82,
    "rotulo": "Ganância extrema",
@@ -20,32 +20,37 @@
   }
  },
  "dominancia_btc": {
-  "atual": 55.3,
-  "ontem": 55.5,
-  "semana": 54.8,
+  "atual": 54.9,
+  "ontem": 55.3,
+  "semana": 55.4,
   "mes": 59.6,
   "tres_meses": 57.7,
   "tres_meses_data": "2026-08-31",
   "tres_meses_fonte": "valor aproximado da Mudrex (fim de ago/2026), até o site completar 90 dias de leituras diárias do CoinMarketCap"
  },
  "mercado": {
-  "funding_pct": 0.00051961,
-  "oi_total": 264540000000.00003
+  "funding_pct": -0.001034,
+  "oi_total": 260410000000.00003
  },
  "macro": {
   "liquidez": "liquidity_tightening",
   "liquidez_pt": "Apertando",
-  "corr_nasdaq": 0.4355,
+  "corr_nasdaq": 0.4397,
   "estado": "quiet",
   "eventos": [
    {
-    "evento": "Fed Musalem Speech",
-    "ts": "2026-12-14T13:30:00Z",
+    "evento": "Fed Bowman Speech",
+    "ts": "2026-12-15T12:00:00Z",
     "importancia": 2
    },
    {
     "evento": "Producer Price Index MoM (Nov)",
     "ts": "2026-12-15T13:30:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "ADP Employment Change (Dec)",
+    "ts": "2026-12-22T13:15:00Z",
     "importancia": 3
    },
    {
@@ -57,19 +62,10 @@
     "evento": "Continuing Jobless Claims (Dec/12)",
     "ts": "2026-12-24T13:30:00Z",
     "importancia": 3
-   },
-   {
-    "evento": "Initial Jobless Claims (Dec/19)",
-    "ts": "2026-12-24T13:30:00Z",
-    "importancia": 3
    }
   ]
  },
  "etf_diario_btc": [
-  {
-   "data": "2026-12-01",
-   "fluxo": -314400000.0
-  },
   {
    "data": "2026-12-02",
    "fluxo": 190200000.0
@@ -101,74 +97,82 @@
   {
    "data": "2026-12-11",
    "fluxo": -197200000.0
+  },
+  {
+   "data": "2026-12-14",
+   "fluxo": -135100000.0
   }
  ],
  "deep": {
   "BTC": {
-   "perp_relation": "flat",
-   "perp_pt": "flat",
-   "oi_7d": -5.4815,
-   "funding": -0.000788,
-   "etf_1d": -197200000.0,
-   "etf_5d": 571300000.0,
-   "etf_streak": -2,
-   "etf_as_of": "2026-12-11",
-   "cb_premium": -0.0689,
-   "liq_acima": 49160.1,
-   "liq_abaixo": 46222.5,
-   "suporte": 46646.18,
-   "resistencia": 49160.1,
+   "perp_relation": "deleveraging",
+   "perp_pt": "deleveraging",
+   "oi_7d": -6.0291,
+   "funding": 0.003582,
+   "etf_1d": -135100000.0,
+   "etf_5d": 222200000.0,
+   "etf_streak": -3,
+   "etf_as_of": "2026-12-14",
+   "cb_premium": -0.0824,
+   "liq_acima": 49375.14,
+   "liq_abaixo": 45015.4,
+   "suporte": 40863.93,
+   "resistencia": 46646.18,
    "poly": {
     "titulo": "What price will Bitcoin hit in 2026?",
     "fim": "2027-01-01",
     "dips": [
      {
+      "preco": 25000.0,
+      "p": 0.0315
+     },
+     {
       "preco": 30000.0,
-      "p": 0.0545
+      "p": 0.066
      },
      {
       "preco": 35000.0,
-      "p": 0.1035
+      "p": 0.1405
      },
      {
       "preco": 40000.0,
-      "p": 0.2595
+      "p": 0.3665
      },
      {
       "preco": 45000.0,
-      "p": 0.685
+      "p": 0.924
      }
     ]
    },
-   "as_of": "2026-12-14T02:21:28Z"
+   "as_of": "2026-12-15T02:23:45Z"
   },
   "ETH": {
-   "etf_1d": -3000000.0,
-   "etf_5d": -21700000.0,
-   "oi_7d": 3.05,
-   "funding_txt": "neutral and trending falling versus the prior three daily observations",
+   "etf_1d": -36900000.0,
+   "etf_5d": -25000000.0,
+   "oi_7d": -1.11,
+   "funding_txt": "mild negative and trending falling versus the prior three daily observations",
    "poly": {
     "pergunta": "Will Ethereum reach $1,750 by December 31, 2026?",
-    "p": 0.185,
+    "p": 0.075,
     "preco": 1750.0,
     "dir": "reach",
     "fim": "2027-01-01T05:00:00Z"
    },
-   "as_of": "2026-12-14T02:23:38Z"
+   "as_of": "2026-12-15T02:23:43Z"
   },
   "SOL": {
-   "etf_1d": 0.0,
-   "etf_5d": -14600000.0,
-   "oi_7d": 0.05,
-   "funding_txt": "neutral and trending falling versus the prior three daily observations",
+   "etf_1d": 500.0,
+   "etf_5d": -14100000.0,
+   "oi_7d": -5.36,
+   "funding_txt": "mild negative and trending falling versus the prior three daily observations",
    "poly": {
     "pergunta": "Will Solana reach $70 by December 31, 2026?",
-    "p": 0.235,
+    "p": 0.165,
     "preco": 70.0,
     "dir": "reach",
     "fim": "2027-01-01T05:00:00Z"
    },
-   "as_of": "2026-12-14T02:23:36Z"
+   "as_of": "2026-12-15T02:23:43Z"
   }
  }
 }
