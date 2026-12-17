@@ -1,6 +1,6 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-16T02:23:50Z",
+ "atualizado": "2026-12-17T02:24:10Z",
  "referente": "2026-12-16",
  "fear_greed": {
   "atual": 4,
@@ -31,16 +31,31 @@
   "data": "2026-12-17"
  },
  "mercado": {
-  "funding_pct": 0.0068893,
-  "oi_total": 286360000000.0,
-  "data": "2026-12-15"
+  "funding_pct": 0.0060134,
+  "oi_total": 289600000000.0,
+  "data": "2026-12-16"
  },
  "macro": {
   "liquidez": "liquidity_tightening",
   "liquidez_pt": "Apertando",
-  "corr_nasdaq": 0.4326,
+  "corr_nasdaq": 0.4409,
   "estado": "headwind",
   "eventos": [
+   {
+    "evento": "Continuing Jobless Claims (Dec/05)",
+    "ts": "2026-12-17T13:30:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "Initial Jobless Claims (Dec/12)",
+    "ts": "2026-12-17T13:30:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "Jobless Claims 4-Week Average (Dec/12)",
+    "ts": "2026-12-17T13:30:00Z",
+    "importancia": 3
+   },
    {
     "evento": "ADP Employment Change (Dec)",
     "ts": "2026-12-22T13:15:00Z",
@@ -50,29 +65,10 @@
     "evento": "Core PCE Price Index MoM (Nov)",
     "ts": "2026-12-23T13:30:00Z",
     "importancia": 3
-   },
-   {
-    "evento": "Continuing Jobless Claims (Dec/12)",
-    "ts": "2026-12-24T13:30:00Z",
-    "importancia": 3
-   },
-   {
-    "evento": "Initial Jobless Claims (Dec/19)",
-    "ts": "2026-12-24T13:30:00Z",
-    "importancia": 3
-   },
-   {
-    "evento": "Jobless Claims 4-Week Average (Dec/19)",
-    "ts": "2026-12-24T13:30:00Z",
-    "importancia": 3
    }
   ]
  },
  "etf_diario_btc": [
-  {
-   "data": "2026-12-03",
-   "fluxo": -715600000.0
-  },
   {
    "data": "2026-12-04",
    "fluxo": -535700000.0
@@ -103,47 +99,47 @@
   },
   {
    "data": "2026-12-15",
-   "fluxo": -110100000.0
+   "fluxo": -250800000.0
+  },
+  {
+   "data": "2026-12-16",
+   "fluxo": -160800000.0
   }
  ],
  "deep": {
   "BTC": {
    "perp_relation": "deleveraging",
    "perp_pt": "deleveraging",
-   "oi_7d": -4.866,
-   "funding": 0.004599,
-   "etf_1d": -110100000.0,
-   "etf_5d": -460000000.0,
-   "etf_streak": -4,
-   "etf_as_of": "2026-12-15",
-   "cb_premium": -0.155,
-   "liq_acima": 48928.6,
-   "liq_abaixo": 43490.2,
-   "suporte": 43490.2,
-   "resistencia": 45651.2,
+   "oi_7d": -3.284,
+   "funding": 0.006901,
+   "etf_1d": -160800000.0,
+   "etf_5d": -938600000.0,
+   "etf_streak": -5,
+   "etf_as_of": "2026-12-16",
+   "cb_premium": -0.1272,
+   "liq_acima": 48956.37,
+   "liq_abaixo": 43464.42,
+   "suporte": 43646.75,
+   "resistencia": 48517.93,
    "poly": {
     "titulo": "What price will Bitcoin hit in 2026?",
     "fim": "2027-01-01",
     "dips": [
      {
-      "preco": 25000.0,
-      "p": 0.0355
-     },
-     {
       "preco": 30000.0,
-      "p": 0.067
+      "p": 0.0485
      },
      {
       "preco": 35000.0,
-      "p": 0.1645
+      "p": 0.1265
      },
      {
       "preco": 40000.0,
-      "p": 0.4425
+      "p": 0.398
      }
     ]
    },
-   "as_of": "2026-12-16T02:07:47Z"
+   "as_of": "2026-12-17T02:10:22Z"
   },
   "ETH": {
    "etf_1d": -36900000.0,
