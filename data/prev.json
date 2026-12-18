@@ -1,13 +1,13 @@
 {
- "atualizado": "2026-12-17T22:45:20+00:00",
+ "atualizado": "2026-12-18T01:11:26+00:00",
  "fontes": {
   "Polymarket": {
    "ok": true,
-   "em": "2026-12-17T22:45:20+00:00"
+   "em": "2026-12-18T01:11:26+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2026-12-17T22:45:20+00:00"
+   "em": "2026-12-18T01:11:26+00:00"
   }
  },
  "linhas": [
@@ -18,7 +18,7 @@
    "alvo": 100000,
    "prazo": "2026-12-31",
    "p": 0.005,
-   "vol": 2189363.16,
+   "vol": 2189375.31,
    "titulo": "Will Bitcoin be above $99,999.99 by Dec 31, 2026 at 11:59 PM ET?",
    "url": "https://kalshi.com/markets/kxbtcmaxy"
   },
@@ -28,8 +28,8 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2026-12-31",
-   "p": 0.0025,
-   "vol": 5440245.128227,
+   "p": 0.0035,
+   "vol": 5441092.128227,
    "titulo": "Will Bitcoin reach $100,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -40,7 +40,7 @@
    "alvo": 100000,
    "prazo": "2027-03-31",
    "p": 0.05,
-   "vol": 47141.99359,
+   "vol": 47503.825019,
    "titulo": "Will Bitcoin hit $100k by March 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
   },
@@ -72,7 +72,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-12-31",
-   "p": 0.225,
+   "p": 0.22,
    "vol": 36732.886805,
    "titulo": "Will Bitcoin hit $100k by December 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -83,8 +83,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.36,
-   "vol": 3277968.39,
+   "p": 0.365,
+   "vol": 3280609.79,
    "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -94,8 +94,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.3505,
-   "vol": 7834929.153139,
+   "p": 0.3765,
+   "vol": 7839649.876163,
    "titulo": "Will Bitcoin dip to $40,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -105,8 +105,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2026-12-31",
-   "p": 0.115,
-   "vol": 488963.02,
+   "p": 0.125,
+   "vol": 492425.36,
    "titulo": "Will Bitcoin be below $35000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -116,8 +116,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2026-12-31",
-   "p": 0.1145,
-   "vol": 7520012.364975,
+   "p": 0.1215,
+   "vol": 7525417.611973,
    "titulo": "Will Bitcoin dip to $35,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -128,7 +128,7 @@
    "alvo": 30000,
    "prazo": "2026-12-31",
    "p": 0.045,
-   "vol": 309104.85,
+   "vol": 309488.51,
    "titulo": "Will Bitcoin be below $30000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -138,8 +138,8 @@
    "dir": "baixa",
    "alvo": 30000,
    "prazo": "2026-12-31",
-   "p": 0.041,
-   "vol": 3124004.763965,
+   "p": 0.045,
+   "vol": 3124627.056172,
    "titulo": "Will Bitcoin dip to $30,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   }
@@ -169,6 +169,10 @@
    [
     "2026-12-17",
     0.005
+   ],
+   [
+    "2026-12-18",
+    0.005
    ]
   ],
   "KXBTCMINY-27JAN01-40000.00": [
@@ -195,6 +199,10 @@
    [
     "2026-12-17",
     0.36
+   ],
+   [
+    "2026-12-18",
+    0.365
    ]
   ],
   "KXBTCMINY-27JAN01-35000.00": [
@@ -221,6 +229,10 @@
    [
     "2026-12-17",
     0.115
+   ],
+   [
+    "2026-12-18",
+    0.125
    ]
   ],
   "KXBTCMINY-27JAN01-30000.00": [
@@ -246,6 +258,10 @@
    ],
    [
     "2026-12-17",
+    0.045
+   ],
+   [
+    "2026-12-18",
     0.045
    ]
   ],
@@ -273,6 +289,10 @@
    [
     "2026-12-17",
     0.0025
+   ],
+   [
+    "2026-12-18",
+    0.0035
    ]
   ],
   "3748064": [
@@ -298,6 +318,10 @@
    ],
    [
     "2026-12-17",
+    0.05
+   ],
+   [
+    "2026-12-18",
     0.05
    ]
   ],
@@ -325,6 +349,10 @@
    [
     "2026-12-17",
     0.095
+   ],
+   [
+    "2026-12-18",
+    0.095
    ]
   ],
   "3748066": [
@@ -350,6 +378,10 @@
    ],
    [
     "2026-12-17",
+    0.145
+   ],
+   [
+    "2026-12-18",
     0.145
    ]
   ],
@@ -377,6 +409,10 @@
    [
     "2026-12-17",
     0.225
+   ],
+   [
+    "2026-12-18",
+    0.22
    ]
   ],
   "1339768": [
@@ -403,6 +439,10 @@
    [
     "2026-12-17",
     0.3505
+   ],
+   [
+    "2026-12-18",
+    0.3765
    ]
   ],
   "701503": [
@@ -429,6 +469,10 @@
    [
     "2026-12-17",
     0.1145
+   ],
+   [
+    "2026-12-18",
+    0.1215
    ]
   ],
   "1339769": [
@@ -455,6 +499,10 @@
    [
     "2026-12-17",
     0.041
+   ],
+   [
+    "2026-12-18",
+    0.045
    ]
   ]
  }
