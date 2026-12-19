@@ -1,13 +1,13 @@
 {
- "atualizado": "2026-12-19T18:52:14+00:00",
+ "atualizado": "2026-12-19T20:46:03+00:00",
  "fontes": {
   "Polymarket": {
    "ok": true,
-   "em": "2026-12-19T18:52:14+00:00"
+   "em": "2026-12-19T20:46:03+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2026-12-19T18:52:14+00:00"
+   "em": "2026-12-19T20:46:03+00:00"
   }
  },
  "linhas": [
@@ -18,7 +18,7 @@
    "alvo": 100000,
    "prazo": "2026-12-31",
    "p": 0.005,
-   "vol": 2190685.0,
+   "vol": 2190694.35,
    "titulo": "Will Bitcoin be above $99,999.99 by Dec 31, 2026 at 11:59 PM ET?",
    "url": "https://kalshi.com/markets/kxbtcmaxy"
   },
@@ -29,7 +29,7 @@
    "alvo": 100000,
    "prazo": "2026-12-31",
    "p": 0.0015,
-   "vol": 5465672.520227,
+   "vol": 5468672.520227,
    "titulo": "Will Bitcoin reach $100,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -84,7 +84,7 @@
    "alvo": 40000,
    "prazo": "2026-12-31",
    "p": 0.195,
-   "vol": 3375556.45,
+   "vol": 3377235.35,
    "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -94,8 +94,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.2195,
-   "vol": 7982257.747253,
+   "p": 0.2175,
+   "vol": 7990438.477748,
    "titulo": "Will Bitcoin dip to $40,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -106,7 +106,7 @@
    "alvo": 35000,
    "prazo": "2026-12-31",
    "p": 0.065,
-   "vol": 544030.57,
+   "vol": 544622.6,
    "titulo": "Will Bitcoin be below $35000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -116,8 +116,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2026-12-31",
-   "p": 0.065,
-   "vol": 7720964.92539,
+   "p": 0.064,
+   "vol": 7730959.996714,
    "titulo": "Will Bitcoin dip to $35,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -128,7 +128,7 @@
    "alvo": 30000,
    "prazo": "2026-12-31",
    "p": 0.035,
-   "vol": 317046.96,
+   "vol": 317072.39,
    "titulo": "Will Bitcoin be below $30000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -482,7 +482,7 @@
    ],
    [
     "2026-12-19",
-    0.2195
+    0.2175
    ]
   ],
   "701503": [
@@ -516,7 +516,7 @@
    ],
    [
     "2026-12-19",
-    0.065
+    0.064
    ]
   ],
   "1339769": [
