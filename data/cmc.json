@@ -1,6 +1,6 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-19T02:25:16Z",
+ "atualizado": "2026-12-20T02:23:58Z",
  "referente": "2026-12-20",
  "fear_greed": {
   "atual": 8,
@@ -31,9 +31,9 @@
   "data": "2026-12-20"
  },
  "mercado": {
-  "funding_pct": 0.0084656,
-  "oi_total": 293160000000.0,
-  "data": "2026-12-18"
+  "funding_pct": 0.0081043,
+  "oi_total": 271730000000.00003,
+  "data": "2026-12-19"
  },
  "macro": {
   "liquidez": "liquidity_tightening",
@@ -103,22 +103,22 @@
   },
   {
    "data": "2026-12-18",
-   "fluxo": -8300000.0
+   "fluxo": 12600000.0
   }
  ],
  "deep": {
   "BTC": {
-   "perp_relation": "shorts_pressing",
-   "perp_pt": "Vendidos pressionando",
-   "oi_7d": 2.863,
-   "funding": 0.008469,
-   "etf_1d": -8300000.0,
-   "etf_5d": -923300000.0,
-   "etf_streak": -7,
+   "perp_relation": "deleveraging",
+   "perp_pt": "deleveraging",
+   "oi_7d": -1.5481,
+   "funding": 0.009304,
+   "etf_1d": 12600000.0,
+   "etf_5d": -902400000.0,
+   "etf_streak": 1,
    "etf_as_of": "2026-12-18",
-   "cb_premium": -0.0983,
+   "cb_premium": -0.0666,
    "liq_acima": 48969.1,
-   "liq_abaixo": 46130.95,
+   "liq_abaixo": 43626.7,
    "suporte": 45651.2,
    "resistencia": 48517.93,
    "poly": {
@@ -127,15 +127,15 @@
     "dips": [
      {
       "preco": 35000.0,
-      "p": 0.0565
+      "p": 0.0535
      },
      {
       "preco": 40000.0,
-      "p": 0.2125
+      "p": 0.2105
      }
     ]
    },
-   "as_of": "2026-12-19T02:23:55Z"
+   "as_of": "2026-12-20T02:15:26Z"
   },
   "ETH": {
    "etf_1d": -36900000.0,
