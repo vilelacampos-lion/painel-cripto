@@ -1,6 +1,6 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-20T02:23:58Z",
+ "atualizado": "2026-12-21T02:26:32Z",
  "referente": "2026-12-20",
  "fear_greed": {
   "atual": 8,
@@ -31,14 +31,14 @@
   "data": "2026-12-20"
  },
  "mercado": {
-  "funding_pct": 0.0081043,
-  "oi_total": 271730000000.00003,
-  "data": "2026-12-19"
+  "funding_pct": 0.0038718,
+  "oi_total": 272899999999.99997,
+  "data": "2026-12-20"
  },
  "macro": {
-  "liquidez": "liquidity_tightening",
-  "liquidez_pt": "Apertando",
-  "corr_nasdaq": 0.4457,
+  "liquidez": "neutral",
+  "liquidez_pt": "neutro",
+  "corr_nasdaq": 0.4412,
   "estado": "headwind",
   "eventos": [
    {
@@ -110,32 +110,32 @@
   "BTC": {
    "perp_relation": "deleveraging",
    "perp_pt": "deleveraging",
-   "oi_7d": -1.5481,
-   "funding": 0.009304,
+   "oi_7d": -1.2418,
+   "funding": 0.000881,
    "etf_1d": 12600000.0,
    "etf_5d": -902400000.0,
    "etf_streak": 1,
    "etf_as_of": "2026-12-18",
-   "cb_premium": -0.0666,
-   "liq_acima": 48969.1,
-   "liq_abaixo": 43626.7,
-   "suporte": 45651.2,
-   "resistencia": 48517.93,
+   "cb_premium": -0.084,
+   "liq_acima": 47513.58,
+   "liq_abaixo": 43619.58,
+   "suporte": 43619.58,
+   "resistencia": 47513.58,
    "poly": {
     "titulo": "What price will Bitcoin hit in 2026?",
     "fim": "2027-01-01",
     "dips": [
      {
       "preco": 35000.0,
-      "p": 0.0535
+      "p": 0.0645
      },
      {
       "preco": 40000.0,
-      "p": 0.2105
+      "p": 0.2425
      }
     ]
    },
-   "as_of": "2026-12-20T02:15:26Z"
+   "as_of": "2026-12-21T02:24:04Z"
   },
   "ETH": {
    "etf_1d": -36900000.0,
