@@ -1,13 +1,13 @@
 {
- "atualizado": "2026-12-21T09:14:17+00:00",
+ "atualizado": "2026-12-21T11:01:50+00:00",
  "fontes": {
   "Polymarket": {
    "ok": true,
-   "em": "2026-12-21T09:14:17+00:00"
+   "em": "2026-12-21T11:01:50+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2026-12-21T09:14:17+00:00"
+   "em": "2026-12-21T11:01:50+00:00"
   }
  },
  "linhas": [
@@ -29,7 +29,7 @@
    "alvo": 100000,
    "prazo": "2026-12-31",
    "p": 0.0015,
-   "vol": 5490254.714727,
+   "vol": 5490256.934727,
    "titulo": "Will Bitcoin reach $100,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -50,7 +50,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-06-30",
-   "p": 0.11,
+   "p": 0.105,
    "vol": 32552.066139,
    "titulo": "Will Bitcoin hit $100k by June 30, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -61,7 +61,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-09-30",
-   "p": 0.165,
+   "p": 0.16,
    "vol": 40508.880895,
    "titulo": "Will Bitcoin hit $100k by September 30, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -72,7 +72,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-12-31",
-   "p": 0.25,
+   "p": 0.24,
    "vol": 36940.29908,
    "titulo": "Will Bitcoin hit $100k by December 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -83,8 +83,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.255,
-   "vol": 3397030.88,
+   "p": 0.265,
+   "vol": 3397277.1,
    "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -94,8 +94,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.289,
-   "vol": 8077844.796856,
+   "p": 0.3055,
+   "vol": 8078848.209731,
    "titulo": "Will Bitcoin dip to $40,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -105,8 +105,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2026-12-31",
-   "p": 0.075,
-   "vol": 547435.77,
+   "p": 0.085,
+   "vol": 549153.47,
    "titulo": "Will Bitcoin be below $35000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -116,8 +116,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2026-12-31",
-   "p": 0.0795,
-   "vol": 7870993.849676,
+   "p": 0.092,
+   "vol": 7882837.399181,
    "titulo": "Will Bitcoin dip to $35,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -128,7 +128,7 @@
    "alvo": 30000,
    "prazo": "2026-12-31",
    "p": 0.035,
-   "vol": 318731.71,
+   "vol": 318801.96,
    "titulo": "Will Bitcoin be below $30000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -138,7 +138,7 @@
    "dir": "baixa",
    "alvo": 30000,
    "prazo": "2026-12-31",
-   "p": 0.036,
+   "p": 0.0365,
    "vol": 3289008.312766,
    "titulo": "Will Bitcoin dip to $30,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
@@ -226,7 +226,7 @@
    ],
    [
     "2026-12-21",
-    0.255
+    0.265
    ]
   ],
   "KXBTCMINY-27JAN01-35000.00": [
@@ -268,7 +268,7 @@
    ],
    [
     "2026-12-21",
-    0.075
+    0.085
    ]
   ],
   "KXBTCMINY-27JAN01-30000.00": [
@@ -436,7 +436,7 @@
    ],
    [
     "2026-12-21",
-    0.11
+    0.105
    ]
   ],
   "3748066": [
@@ -478,7 +478,7 @@
    ],
    [
     "2026-12-21",
-    0.165
+    0.16
    ]
   ],
   "3748067": [
@@ -520,7 +520,7 @@
    ],
    [
     "2026-12-21",
-    0.25
+    0.24
    ]
   ],
   "1339768": [
@@ -562,7 +562,7 @@
    ],
    [
     "2026-12-21",
-    0.289
+    0.3055
    ]
   ],
   "701503": [
@@ -604,7 +604,7 @@
    ],
    [
     "2026-12-21",
-    0.0795
+    0.092
    ]
   ],
   "1339769": [
@@ -646,7 +646,7 @@
    ],
    [
     "2026-12-21",
-    0.036
+    0.0365
    ]
   ]
  }
