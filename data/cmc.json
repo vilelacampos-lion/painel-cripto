@@ -1,6 +1,6 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-21T02:26:32Z",
+ "atualizado": "2026-12-22T02:23:47Z",
  "referente": "2026-12-21",
  "fear_greed": {
   "atual": 8,
@@ -31,15 +31,15 @@
   "data": "2026-12-21"
  },
  "mercado": {
-  "funding_pct": 0.0038718,
-  "oi_total": 272899999999.99997,
-  "data": "2026-12-20"
+  "funding_pct": 0.0017299,
+  "oi_total": 259029999999.99997,
+  "data": "2026-12-21"
  },
  "macro": {
   "liquidez": "neutral",
   "liquidez_pt": "neutro",
-  "corr_nasdaq": 0.4412,
-  "estado": "headwind",
+  "corr_nasdaq": 0.4287,
+  "estado": "quiet",
   "eventos": [
    {
     "evento": "ADP Employment Change (Dec)",
@@ -69,10 +69,6 @@
   ]
  },
  "etf_diario_btc": [
-  {
-   "data": "2026-12-08",
-   "fluxo": 418200000.0
-  },
   {
    "data": "2026-12-09",
    "fluxo": 177100000.0
@@ -104,38 +100,46 @@
   {
    "data": "2026-12-18",
    "fluxo": 12600000.0
+  },
+  {
+   "data": "2026-12-21",
+   "fluxo": -91100000.0
   }
  ],
  "deep": {
   "BTC": {
-   "perp_relation": "deleveraging",
-   "perp_pt": "deleveraging",
-   "oi_7d": -1.2418,
-   "funding": 0.000881,
-   "etf_1d": 12600000.0,
-   "etf_5d": -902400000.0,
-   "etf_streak": 1,
-   "etf_as_of": "2026-12-18",
-   "cb_premium": -0.084,
-   "liq_acima": 47513.58,
-   "liq_abaixo": 43619.58,
-   "suporte": 43619.58,
-   "resistencia": 47513.58,
+   "perp_relation": "trend_confirmed",
+   "perp_pt": "trend confirmed",
+   "oi_7d": 3.3373,
+   "funding": 0.005165,
+   "etf_1d": -91100000.0,
+   "etf_5d": -700300000.0,
+   "etf_streak": -1,
+   "etf_as_of": "2026-12-21",
+   "cb_premium": -0.115,
+   "liq_acima": 47613.37,
+   "liq_abaixo": 43604.57,
+   "suporte": 43967.32,
+   "resistencia": 46440.79,
    "poly": {
     "titulo": "What price will Bitcoin hit in 2026?",
     "fim": "2027-01-01",
     "dips": [
      {
+      "preco": 30000.0,
+      "p": 0.031
+     },
+     {
       "preco": 35000.0,
-      "p": 0.0645
+      "p": 0.063
      },
      {
       "preco": 40000.0,
-      "p": 0.2425
+      "p": 0.268
      }
     ]
    },
-   "as_of": "2026-12-21T02:24:04Z"
+   "as_of": "2026-12-22T02:09:07Z"
   },
   "ETH": {
    "etf_1d": -36900000.0,
