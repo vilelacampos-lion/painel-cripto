@@ -1,6 +1,6 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-23T02:25:23Z",
+ "atualizado": "2026-12-24T02:25:26Z",
  "referente": "2026-12-23",
  "fear_greed": {
   "atual": 8,
@@ -31,48 +31,44 @@
   "data": "2026-12-23"
  },
  "mercado": {
-  "funding_pct": 0.0105,
-  "oi_total": 294870000000.0,
-  "data": "2026-12-22"
+  "funding_pct": 0.0081742,
+  "oi_total": 285200000000.0,
+  "data": "2026-12-23"
  },
  "macro": {
-  "liquidez": "neutral",
-  "liquidez_pt": "neutro",
-  "corr_nasdaq": 0.3615,
-  "estado": "quiet",
+  "liquidez": "liquidity_tightening",
+  "liquidez_pt": "Apertando",
+  "corr_nasdaq": 0.347,
+  "estado": "headwind",
   "eventos": [
-   {
-    "evento": "Core PCE Price Index MoM (Nov)",
-    "ts": "2026-12-23T13:30:00Z",
-    "importancia": 3
-   },
-   {
-    "evento": "Continuing Jobless Claims (Dec/12)",
-    "ts": "2026-12-24T13:30:00Z",
-    "importancia": 3
-   },
-   {
-    "evento": "Initial Jobless Claims (Dec/19)",
-    "ts": "2026-12-24T13:30:00Z",
-    "importancia": 3
-   },
-   {
-    "evento": "Jobless Claims 4-Week Average (Dec/19)",
-    "ts": "2026-12-24T13:30:00Z",
-    "importancia": 3
-   },
    {
     "evento": "Fed Cook Speech",
     "ts": "2026-12-24T14:30:00Z",
     "importancia": 2
+   },
+   {
+    "evento": "FOMC Minutes",
+    "ts": "2026-12-30T19:00:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "Continuing Jobless Claims (Dec/19)",
+    "ts": "2026-12-31T13:30:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "Initial Jobless Claims (Dec/26)",
+    "ts": "2026-12-31T13:30:00Z",
+    "importancia": 3
+   },
+   {
+    "evento": "Jobless Claims 4-Week Average (Dec/26)",
+    "ts": "2026-12-31T13:30:00Z",
+    "importancia": 3
    }
   ]
  },
  "etf_diario_btc": [
-  {
-   "data": "2026-12-10",
-   "fluxo": -40800000.0
-  },
   {
    "data": "2026-12-11",
    "fluxo": -197200000.0
@@ -103,22 +99,26 @@
   },
   {
    "data": "2026-12-22",
-   "fluxo": -85600000.0
+   "fluxo": -77300000.0
+  },
+  {
+   "data": "2026-12-23",
+   "fluxo": -38900000.0
   }
  ],
  "deep": {
   "BTC": {
-   "perp_relation": "trend_confirmed",
-   "perp_pt": "trend confirmed",
-   "oi_7d": 4.9981,
-   "funding": 0.010547,
-   "etf_1d": -85600000.0,
-   "etf_5d": -660600000.0,
-   "etf_streak": -2,
-   "etf_as_of": "2026-12-22",
-   "cb_premium": -0.1256,
-   "liq_acima": 47577.85,
-   "liq_abaixo": 43594.7,
+   "perp_relation": "unconfirmed_rally",
+   "perp_pt": "Alta sem confirmação",
+   "oi_7d": 2.1646,
+   "funding": 0.009058,
+   "etf_1d": -38900000.0,
+   "etf_5d": -409600000.0,
+   "etf_streak": -3,
+   "etf_as_of": "2026-12-23",
+   "cb_premium": -0.1378,
+   "liq_acima": 47609.38,
+   "liq_abaixo": 43625.04,
    "suporte": 45651.2,
    "resistencia": 48517.93,
    "poly": {
@@ -126,7 +126,7 @@
     "fim": null,
     "dips": []
    },
-   "as_of": "2026-12-23T02:23:52Z"
+   "as_of": "2026-12-24T02:23:45Z"
   },
   "ETH": {
    "etf_1d": -36900000.0,
