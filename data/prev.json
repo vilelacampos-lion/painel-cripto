@@ -1,13 +1,13 @@
 {
- "atualizado": "2026-12-27T20:46:44+00:00",
+ "atualizado": "2026-12-27T22:46:38+00:00",
  "fontes": {
   "Polymarket": {
    "ok": true,
-   "em": "2026-12-27T20:46:44+00:00"
+   "em": "2026-12-27T22:46:38+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2026-12-27T20:46:44+00:00"
+   "em": "2026-12-27T22:46:38+00:00"
   }
  },
  "linhas": [
@@ -83,8 +83,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.015,
-   "vol": 3717659.56,
+   "p": 0.02,
+   "vol": 3724804.59,
    "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -94,8 +94,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.021,
-   "vol": 9137807.913341,
+   "p": 0.0215,
+   "vol": 9140850.803562,
    "titulo": "Will Bitcoin dip to $40,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -106,7 +106,7 @@
    "alvo": 35000,
    "prazo": "2026-12-31",
    "p": 0.015,
-   "vol": 645980.16,
+   "vol": 647158.56,
    "titulo": "Will Bitcoin be below $35000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -117,7 +117,7 @@
    "alvo": 35000,
    "prazo": "2026-12-31",
    "p": 0.0045,
-   "vol": 8533117.902431,
+   "vol": 8533417.902431,
    "titulo": "Will Bitcoin dip to $35,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -138,8 +138,8 @@
    "dir": "baixa",
    "alvo": 30000,
    "prazo": "2026-12-31",
-   "p": 0.0035,
-   "vol": 3783773.975328,
+   "p": 0.005,
+   "vol": 3784165.915328,
    "titulo": "Will Bitcoin dip to $30,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   }
@@ -208,7 +208,7 @@
    ],
    [
     "2026-12-27",
-    0.015
+    0.02
    ]
   ],
   "KXBTCMINY-27JAN01-35000.00": [
@@ -736,7 +736,7 @@
    ],
    [
     "2026-12-27",
-    0.021
+    0.0215
    ]
   ],
   "701503": [
@@ -868,7 +868,7 @@
    ],
    [
     "2026-12-27",
-    0.0035
+    0.005
    ]
   ],
   "KXBTCMAX100-26-DEC": [
