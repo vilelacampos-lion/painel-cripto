@@ -1,6 +1,6 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2026-12-27T02:24:29Z",
+ "atualizado": "2026-12-28T02:23:54Z",
  "referente": "2026-12-27",
  "fear_greed": {
   "atual": 13,
@@ -31,9 +31,9 @@
   "data": "2026-12-27"
  },
  "mercado": {
-  "funding_pct": 0.0038457,
-  "oi_total": 260380000000.0,
-  "data": "2026-12-26"
+  "funding_pct": 0.0029241,
+  "oi_total": 266380000000.0,
+  "data": "2026-12-27"
  },
  "macro": {
   "liquidez": "liquidity_tightening",
