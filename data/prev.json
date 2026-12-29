@@ -1,13 +1,13 @@
 {
- "atualizado": "2026-12-29T11:00:01+00:00",
+ "atualizado": "2026-12-29T13:11:14+00:00",
  "fontes": {
   "Polymarket": {
    "ok": true,
-   "em": "2026-12-29T11:00:01+00:00"
+   "em": "2026-12-29T13:11:14+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2026-12-29T11:00:01+00:00"
+   "em": "2026-12-29T13:11:14+00:00"
   }
  },
  "linhas": [
@@ -72,8 +72,8 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-12-31",
-   "p": 0.275,
-   "vol": 39684.630567,
+   "p": 0.27,
+   "vol": 42046.07279,
    "titulo": "Will Bitcoin hit $100k by December 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
   },
@@ -84,7 +84,7 @@
    "alvo": 40000,
    "prazo": "2026-12-31",
    "p": 0.015,
-   "vol": 3789718.57,
+   "vol": 3794795.31,
    "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -94,8 +94,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.014,
-   "vol": 9365836.034756,
+   "p": 0.016,
+   "vol": 9366013.714756,
    "titulo": "Will Bitcoin dip to $40,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -116,8 +116,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2026-12-31",
-   "p": 0.0025,
-   "vol": 8646063.771629,
+   "p": 0.0045,
+   "vol": 8647242.182629,
    "titulo": "Will Bitcoin dip to $35,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -139,7 +139,7 @@
    "alvo": 30000,
    "prazo": "2026-12-31",
    "p": 0.0025,
-   "vol": 3801748.192828,
+   "vol": 3802050.572828,
    "titulo": "Will Bitcoin dip to $30,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   }
@@ -734,7 +734,7 @@
    ],
    [
     "2026-12-29",
-    0.275
+    0.27
    ]
   ],
   "1339768": [
@@ -808,7 +808,7 @@
    ],
    [
     "2026-12-29",
-    0.014
+    0.016
    ]
   ],
   "701503": [
@@ -882,7 +882,7 @@
    ],
    [
     "2026-12-29",
-    0.0025
+    0.0045
    ]
   ],
   "1339769": [
