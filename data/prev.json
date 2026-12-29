@@ -1,13 +1,13 @@
 {
- "atualizado": "2026-12-29T07:33:31+00:00",
+ "atualizado": "2026-12-29T09:07:43+00:00",
  "fontes": {
   "Polymarket": {
    "ok": true,
-   "em": "2026-12-29T07:33:31+00:00"
+   "em": "2026-12-29T09:07:43+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2026-12-29T07:33:31+00:00"
+   "em": "2026-12-29T09:07:43+00:00"
   }
  },
  "linhas": [
@@ -61,7 +61,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-09-30",
-   "p": 0.17,
+   "p": 0.165,
    "vol": 41030.677549,
    "titulo": "Will Bitcoin hit $100k by September 30, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -72,7 +72,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-12-31",
-   "p": 0.27,
+   "p": 0.275,
    "vol": 39684.630567,
    "titulo": "Will Bitcoin hit $100k by December 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -84,7 +84,7 @@
    "alvo": 40000,
    "prazo": "2026-12-31",
    "p": 0.015,
-   "vol": 3781442.17,
+   "vol": 3786836.83,
    "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -94,8 +94,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2026-12-31",
-   "p": 0.0115,
-   "vol": 9331389.183937,
+   "p": 0.0165,
+   "vol": 9365278.441673,
    "titulo": "Will Bitcoin dip to $40,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -116,8 +116,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2026-12-31",
-   "p": 0.0035,
-   "vol": 8606179.701629,
+   "p": 0.003,
+   "vol": 8606291.861629,
    "titulo": "Will Bitcoin dip to $35,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -139,7 +139,7 @@
    "alvo": 30000,
    "prazo": "2026-12-31",
    "p": 0.0025,
-   "vol": 3800645.142828,
+   "vol": 3800659.152828,
    "titulo": "Will Bitcoin dip to $30,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   }
@@ -660,7 +660,7 @@
    ],
    [
     "2026-12-29",
-    0.17
+    0.165
    ]
   ],
   "3748067": [
@@ -734,7 +734,7 @@
    ],
    [
     "2026-12-29",
-    0.27
+    0.275
    ]
   ],
   "1339768": [
@@ -808,7 +808,7 @@
    ],
    [
     "2026-12-29",
-    0.0115
+    0.0165
    ]
   ],
   "701503": [
@@ -882,7 +882,7 @@
    ],
    [
     "2026-12-29",
-    0.0035
+    0.003
    ]
   ],
   "1339769": [
