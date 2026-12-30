@@ -1,13 +1,13 @@
 {
- "atualizado": "2026-12-30T07:21:49+00:00",
+ "atualizado": "2026-12-30T08:59:56+00:00",
  "fontes": {
   "Polymarket": {
    "ok": true,
-   "em": "2026-12-30T07:21:49+00:00"
+   "em": "2026-12-30T08:59:56+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2026-12-30T07:21:49+00:00"
+   "em": "2026-12-30T08:59:56+00:00"
   }
  },
  "linhas": [
@@ -39,7 +39,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-03-31",
-   "p": 0.036,
+   "p": 0.0365,
    "vol": 55100.168094,
    "titulo": "Will Bitcoin hit $100k by March 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -61,7 +61,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-09-30",
-   "p": 0.165,
+   "p": 0.16,
    "vol": 41030.677549,
    "titulo": "Will Bitcoin hit $100k by September 30, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -73,7 +73,7 @@
    "alvo": 100000,
    "prazo": "2027-12-31",
    "p": 0.28,
-   "vol": 42342.067605,
+   "vol": 42822.400939,
    "titulo": "Will Bitcoin hit $100k by December 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
   },
@@ -84,7 +84,7 @@
    "alvo": 40000,
    "prazo": "2026-12-31",
    "p": 0.005,
-   "vol": 3824855.09,
+   "vol": 3825014.09,
    "titulo": "Will Bitcoin be below $40000.00 by Jan 1, 2027 at 12:00am ET?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -116,8 +116,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2026-12-31",
-   "p": 0.0015,
-   "vol": 8660469.382629,
+   "p": 0.0025,
+   "vol": 8662134.182629,
    "titulo": "Will Bitcoin dip to $35,000 by December 31, 2026?",
    "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
   },
@@ -532,7 +532,7 @@
    ],
    [
     "2026-12-30",
-    0.036
+    0.0365
    ]
   ],
   "3748065": [
@@ -688,7 +688,7 @@
    ],
    [
     "2026-12-30",
-    0.165
+    0.16
    ]
   ],
   "3748067": [
@@ -922,7 +922,7 @@
    ],
    [
     "2026-12-30",
-    0.0015
+    0.0025
    ]
   ],
   "1339769": [
