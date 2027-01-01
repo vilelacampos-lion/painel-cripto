@@ -1,13 +1,13 @@
 {
- "atualizado": "2027-01-01T12:51:01+00:00",
+ "atualizado": "2027-01-01T21:20:39+00:00",
  "fontes": {
   "Polymarket": {
    "ok": true,
-   "em": "2027-01-01T12:51:01+00:00"
+   "em": "2027-01-01T21:20:39+00:00"
   },
   "Kalshi": {
    "ok": true,
-   "em": "2027-01-01T12:51:01+00:00"
+   "em": "2027-01-01T21:20:39+00:00"
   }
  },
  "linhas": [
@@ -17,8 +17,8 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-03-31",
-   "p": 0.035,
-   "vol": 55110.403485,
+   "p": 0.036,
+   "vol": 55132.142616,
    "titulo": "Will Bitcoin hit $100k by March 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
   },
@@ -28,7 +28,7 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-06-30",
-   "p": 0.115,
+   "p": 0.105,
    "vol": 33516.31262,
    "titulo": "Will Bitcoin hit $100k by June 30, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
@@ -40,7 +40,7 @@
    "alvo": 100000,
    "prazo": "2027-09-30",
    "p": 0.175,
-   "vol": 41030.677549,
+   "vol": 41040.940707,
    "titulo": "Will Bitcoin hit $100k by September 30, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
   },
@@ -50,8 +50,8 @@
    "dir": "alta",
    "alvo": 100000,
    "prazo": "2027-12-31",
-   "p": 0.25,
-   "vol": 47606.270659,
+   "p": 0.245,
+   "vol": 47725.655276,
    "titulo": "Will Bitcoin hit $100k by December 31, 2027?",
    "url": "https://polymarket.com/event/when-will-bitcoin-hit-100k"
   },
@@ -61,8 +61,8 @@
    "dir": "baixa",
    "alvo": 40000,
    "prazo": "2027-12-31",
-   "p": 0.67,
-   "vol": 692.53,
+   "p": 0.715,
+   "vol": 811.42,
    "titulo": "Will BTC trimmed mean be below $40000.00 by 11:59 PM ET on Dec 31, 2027?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -72,8 +72,8 @@
    "dir": "baixa",
    "alvo": 35000,
    "prazo": "2027-12-31",
-   "p": 0.5,
-   "vol": 632.22,
+   "p": 0.53,
+   "vol": 1775.66,
    "titulo": "Will BTC trimmed mean be below $35000.00 by 11:59 PM ET on Dec 31, 2027?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   },
@@ -83,8 +83,8 @@
    "dir": "baixa",
    "alvo": 30000,
    "prazo": "2027-12-31",
-   "p": 0.315,
-   "vol": 201.42,
+   "p": 0.325,
+   "vol": 278.46,
    "titulo": "Will BTC trimmed mean be below $30000.00 by 11:59 PM ET on Dec 31, 2027?",
    "url": "https://kalshi.com/markets/kxbtcminy"
   }
@@ -173,7 +173,7 @@
    ],
    [
     "2027-01-01",
-    0.035
+    0.036
    ]
   ],
   "3748065": [
@@ -259,7 +259,7 @@
    ],
    [
     "2027-01-01",
-    0.115
+    0.105
    ]
   ],
   "3748066": [
@@ -431,25 +431,25 @@
    ],
    [
     "2027-01-01",
-    0.25
+    0.245
    ]
   ],
   "KXBTCMINY-BTC-27DEC31-4000000": [
    [
     "2027-01-01",
-    0.67
+    0.715
    ]
   ],
   "KXBTCMINY-BTC-27DEC31-3500000": [
    [
     "2027-01-01",
-    0.5
+    0.53
    ]
   ],
   "KXBTCMINY-BTC-27DEC31-3000000": [
    [
     "2027-01-01",
-    0.315
+    0.325
    ]
   ]
  }
