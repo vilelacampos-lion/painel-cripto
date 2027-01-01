@@ -1,12 +1,12 @@
 {
  "fonte": "CoinMarketCap",
  "atualizado": "2027-01-01T02:24:05Z",
- "referente": "2026-12-31",
+ "referente": "2027-01-01",
  "fear_greed": {
-  "atual": 16,
+  "atual": 15,
   "rotulo": "Medo extremo",
   "ontem": 14,
-  "semana": 11,
+  "semana": 12,
   "mes": 10,
   "max_ano": {
    "valor": 82,
@@ -18,17 +18,17 @@
    "rotulo": "Medo extremo",
    "data": "2026-12-04"
   },
-  "data": "2026-12-31"
+  "data": "2027-01-01"
  },
  "dominancia_btc": {
-  "atual": 55.9,
-  "ontem": 55.4,
-  "semana": 54.8,
-  "mes": 58.7,
+  "atual": 55.5,
+  "ontem": 56.0,
+  "semana": 55.5,
+  "mes": 58.6,
   "tres_meses": 57.7,
   "tres_meses_data": "2026-08-31",
   "tres_meses_fonte": "valor aproximado da Mudrex (fim de ago/2026), até o site completar 90 dias de leituras diárias do CoinMarketCap",
-  "data": "2026-12-31"
+  "data": "2027-01-01"
  },
  "mercado": {
   "funding_pct": 0.00038818,
