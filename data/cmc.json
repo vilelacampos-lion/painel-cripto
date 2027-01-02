@@ -1,6 +1,6 @@
 {
  "fonte": "CoinMarketCap",
- "atualizado": "2027-01-01T02:24:05Z",
+ "atualizado": "2027-01-02T02:24:10Z",
  "referente": "2027-01-01",
  "fear_greed": {
   "atual": 15,
@@ -31,20 +31,25 @@
   "data": "2027-01-01"
  },
  "mercado": {
-  "funding_pct": 0.00038818,
-  "oi_total": 270560000000.0,
-  "data": "2026-12-31"
+  "funding_pct": -0.0017352,
+  "oi_total": 282030000000.0,
+  "data": "2027-01-01"
  },
  "macro": {
   "liquidez": null,
   "liquidez_pt": null,
   "corr_nasdaq": null,
-  "estado": "stress",
+  "estado": "quiet",
   "eventos": [
    {
     "evento": "ADP Employment Change (Dec)",
     "ts": "2027-01-06T13:15:00Z",
     "importancia": 3
+   },
+   {
+    "evento": "Fed Bowman Speech",
+    "ts": "2027-01-06T22:00:00Z",
+    "importancia": 2
    },
    {
     "evento": "Continuing Jobless Claims (Dec/26)",
@@ -59,11 +64,6 @@
    {
     "evento": "Jobless Claims 4-Week Average (Jan/02)",
     "ts": "2027-01-07T13:30:00Z",
-    "importancia": 3
-   },
-   {
-    "evento": "Non Farm Payrolls (Dec)",
-    "ts": "2027-01-08T13:30:00Z",
     "importancia": 3
    }
   ]
@@ -103,30 +103,47 @@
   },
   {
    "data": "2026-12-31",
-   "fluxo": 0.0
+   "fluxo": -32400000.0
   }
  ],
  "deep": {
   "BTC": {
-   "perp_relation": "flat",
-   "perp_pt": "flat",
-   "oi_7d": -9.0863,
-   "funding": -0.003636,
-   "etf_1d": 0.0,
-   "etf_5d": 470000000.0,
-   "etf_streak": 0,
+   "perp_relation": "deleveraging",
+   "perp_pt": "deleveraging",
+   "oi_7d": -5.7419,
+   "funding": -0.008006,
+   "etf_1d": -32400000.0,
+   "etf_5d": 437600000.0,
+   "etf_streak": -1,
    "etf_as_of": "2026-12-31",
-   "cb_premium": -0.129,
-   "liq_acima": 49802.24,
-   "liq_abaixo": 47365.47,
-   "suporte": 47671.19,
-   "resistencia": 60655.29,
+   "cb_premium": -0.1328,
+   "liq_acima": 49791.76,
+   "liq_abaixo": 46529.56,
+   "suporte": 46182.97,
+   "resistencia": 48690.9,
    "poly": {
-    "titulo": null,
-    "fim": null,
-    "dips": []
+    "titulo": "What price will Bitcoin hit in January?",
+    "fim": "2027-02-01",
+    "dips": [
+     {
+      "preco": 37500.0,
+      "p": 0.235
+     },
+     {
+      "preco": 40000.0,
+      "p": 0.365
+     },
+     {
+      "preco": 42500.0,
+      "p": 0.545
+     },
+     {
+      "preco": 45000.0,
+      "p": 0.775
+     }
+    ]
    },
-   "as_of": "2027-01-01T02:09:06Z"
+   "as_of": "2027-01-02T02:09:08Z"
   },
   "ETH": {
    "etf_1d": -36900000.0,
